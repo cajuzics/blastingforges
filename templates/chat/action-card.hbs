@@ -90,8 +90,12 @@
 
     <div class="bf-card-buttons" data-roller-only>
       <button type="button" class="bf-trick-toggle {{#if state.isTrick}}active{{/if}}" data-card-action="trick">{{localize "BLASTING.Card.checkIt"}}</button>
-      {{#if traitOptions.middleFinger.usesLeft}}
+      {{#if traitOptions.middleFinger}}
+      {{#if traitOptions.middleFinger.spent}}
+      <span class="bf-chip bf-spent" data-tooltip="BLASTING.Trait.option.middleFingerSpent"><i class="fa-solid fa-hand-middle-finger"></i> {{localize "BLASTING.Trait.option.spentThisRun"}}</span>
+      {{else}}
       <button type="button" class="bf-middle-finger" data-card-action="middleFinger" data-tooltip="BLASTING.Trait.option.middleFingerHint"><i class="fa-solid fa-hand-middle-finger"></i> {{localize "BLASTING.Trait.middleFinger.name"}}</button>
+      {{/if}}
       {{/if}}
       <button type="button" class="bf-roll-button" data-card-action="roll"><i class="fa-solid fa-dice"></i> {{localize "BLASTING.Card.roll"}}</button>
     </div>

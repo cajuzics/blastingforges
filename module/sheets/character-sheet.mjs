@@ -39,12 +39,13 @@ export default class CharacterSheet extends BlastingActorSheet {
     if (item) await useTrait(this.document, item);
   }
 
-  /** Clicking a use pip marks it spent; clicking the last spent one clears it. */
+  /** Pips show uses left: clicking sets how many remain (clicking the last one spends it). */
   static async #onTraitUses(event, target) {
     const item = this.#item(target);
     if (!item?.isOwner) return;
     const n = Number(target.dataset.value);
-    await item.update({ "system.used": item.system.used === n ? n - 1 : n });
+    const left = item.system.usesLeft === n ? n - 1 : n;
+    await item.update({ "system.used": item.system.usesMax - left });
   }
 
   static #onEditItem(event, target) {
@@ -152,7 +153,9 @@ export default class CharacterSheet extends BlastingActorSheet {
       personalityLabel: s.personality ? `BLASTING.Personality.${s.personality}.name` : null,
       modeLabel: `BLASTING.Trait.mode.${s.mode}`,
       later: s.later ? `BLASTING.Trait.later.${s.later}` : null,
-      uses: s.usesMax ? Array.fromRange(s.usesMax, 1).map(n => ({ n, spent: n <= s.used })) : null,
+      // Filled pips are uses still available, like the boost/kick pools.
+      uses: s.usesMax ? Array.fromRange(s.usesMax, 1).map(n => ({ n, available: n <= s.usesLeft })) : null,
+      allSpent: s.usesMax > 0 && s.usesLeft <= 0,
       canUse: s.mode === "sheet" && s.usesLeft > 0
     };
   }

@@ -537,7 +537,9 @@
         "lateralHint": "Abordagem criativa: 1 de estilo mesmo se a manobra falhar.",
         "technobabbleHint": "Explique com jargão ou uma metáfora divertida: 1 de estilo e +1d6.",
         "middleFingerHint": "6 automático, sem rolar. No máximo 2 de estímulo.",
-        "middleFingerUsed": "Dedo do Meio: 6 automático"
+        "middleFingerUsed": "Dedo do Meio: 6 automático",
+        "middleFingerSpent": "O Dedo do Meio já foi usado neste rolé.",
+        "spentThisRun": "gasto neste rolé"
       },
       "picker": {
         "title": "Adicionar traço",
@@ -563,12 +565,12 @@
       "specialty": "Especialidade",
       "specialtyPlaceholder": "ex.: flip tricks, programação",
       "perRun": "Por rolé",
-      "useSpent": "Uso gasto neste rolé",
       "fromOther": "De outra personalidade",
       "edit": "Editar",
       "delete": "Remover",
       "deleteTitle": "Remover {name}?",
-      "deleteConfirm": "Este traço será removido do personagem."
+      "deleteConfirm": "Este traço será removido do personagem.",
+      "useAvailable": "Uso disponível neste rolé"
     }
   }
 }

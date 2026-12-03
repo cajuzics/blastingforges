@@ -62,7 +62,8 @@
         {{#if uses}}
         <div class="bf-trait-uses">
           <span>{{localize "BLASTING.Trait.perRun"}}</span>
-          {{#each uses}}<a class="bf-box use {{#if spent}}filled{{/if}}" data-action="traitUses" data-value="{{n}}" data-tooltip="BLASTING.Trait.useSpent"></a>{{/each}}
+          {{#each uses}}<a class="bf-box use {{#if available}}filled{{/if}}" data-action="traitUses" data-value="{{n}}" data-tooltip="BLASTING.Trait.useAvailable"></a>{{/each}}
+          {{#if allSpent}}<span class="bf-chip bf-spent">{{localize "BLASTING.Trait.option.spentThisRun"}}</span>{{/if}}
           {{#if canUse}}<button type="button" data-action="useTrait">{{localize "BLASTING.Trait.use.button"}}</button>{{/if}}
         </div>
         {{/if}}

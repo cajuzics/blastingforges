@@ -5,6 +5,7 @@
 import { SYSTEM_ID, TROUBLE_MAX, SOCKET_ACTIONS } from "../rules/constants.mjs";
 import { markTrouble, addSlam } from "../rules/rolls.mjs";
 import { createDisasterCard } from "./disaster-card.mjs";
+import { usesPerRun } from "../rules/traits.mjs";
 
 const SOCKET = `system.${SYSTEM_ID}`;
 
@@ -85,7 +86,7 @@ async function applyResource(actor, e) {
     case "traitUse": {
       const item = actor.items.find(i => i.type === "trait" && i.system.key === e.key);
       if (!item) return;
-      return item.update({ "system.used": Math.min(item.system.usesMax, item.system.used + 1) });
+      return item.update({ "system.used": Math.min(usesPerRun(e.key), (item.system.used ?? 0) + 1) });
     }
 
     case "doom":

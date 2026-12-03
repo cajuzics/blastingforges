@@ -17,6 +17,7 @@ import {
   registerCardType, createCard, getState, saveState, enqueue, mutate, displayEffects
 } from "./cards.mjs";
 import { applyEffects } from "./effects.mjs";
+import { usesPerRun } from "../rules/traits.mjs";
 
 const TEMPLATE = `systems/${SYSTEM_ID}/templates/chat/action-card.hbs`;
 
@@ -108,14 +109,14 @@ async function renderCard(state) {
 function traitOptionsContext(state, roller) {
   const has = k => (state.traits ?? []).includes(k);
   const o = { ...Action.newActionState().traitOptions, ...(state.traitOptions ?? {}) };
-  const usesLeft = k => traitItem(roller, k)?.system.usesLeft ?? 0;
+  const left = k => usesLeft(roller, k);
   const ctx = {
     patient: has("patient") ? { value: o.patient ?? "" } : null,
     sacrificeBody: has("sacrificeBody") ? { checked: o.sacrificeBody, text: o.sacrificeText } : null,
     doubleDare: has("doubleDare") ? { value: o.doubleDare ?? "" } : null,
     lateralThinking: has("lateralThinking") && state.isTrick ? { checked: o.lateralThinking } : null,
-    technobabble: has("technobabble") ? { checked: o.technobabble, usesLeft: usesLeft("technobabble"), disabled: !o.technobabble && usesLeft("technobabble") <= 0 } : null,
-    middleFinger: has("middleFinger") ? { usesLeft: usesLeft("middleFinger"), maxKicks: Action.MIDDLE_FINGER_MAX_KICKS } : null
+    technobabble: has("technobabble") ? { checked: o.technobabble, usesLeft: left("technobabble"), disabled: !o.technobabble && left("technobabble") <= 0 } : null,
+    middleFinger: has("middleFinger") ? { usesLeft: left("middleFinger"), spent: left("middleFinger") <= 0, maxKicks: Action.MIDDLE_FINGER_MAX_KICKS } : null
   };
   ctx.any = Object.values(ctx).some(Boolean);
   ctx.dieOrKick = { die: "BLASTING.Trait.option.die", kick: "BLASTING.Trait.option.kick" };
@@ -191,12 +192,13 @@ async function onCardAction(event, message) {
       }
       case "trick":
         return mutate(message, "setTrick", { isTrick: !state.isTrick });
+      // Awaited so that any failure shows up as a notification instead of vanishing.
       case "roll":
-        return enqueue(message.id, () => rollCard(message));
+        return await enqueue(message.id, () => rollCard(message));
       case "middleFinger":
-        return enqueue(message.id, () => rollCard(message, { middleFinger: true }));
+        return await enqueue(message.id, () => rollCard(message, { middleFinger: true }));
       case "talent":
-        return enqueue(message.id, () => useTalentOnCard(message));
+        return await enqueue(message.id, () => useTalentOnCard(message));
       case "problem": {
         if (!game.user.isGM) return;
         const root = button.closest(".bf-gm-problem");
@@ -263,7 +265,7 @@ async function rollCard(message, { middleFinger = false } = {}) {
   // Once-per-run traits need a use left.
   const needs = [state.traitOptions?.technobabble && "technobabble", middleFinger && "middleFinger"].filter(Boolean);
   for (const key of needs) {
-    if (!(traitItem(roller, key)?.system.usesLeft > 0)) {
+    if (usesLeft(roller, key) <= 0) {
       return ui.notifications.warn(game.i18n.format("BLASTING.Warn.NoTraitUses", {
         trait: game.i18n.localize(`BLASTING.Trait.${key}.name`)
       }));
@@ -286,8 +288,21 @@ async function rollCard(message, { middleFinger = false } = {}) {
     t.helpers.map(u => [u, fromUuidSync(u)?.system?.personality ?? ""])
   );
   const next = Action.resolveAction(state, results, { traitKeys, helperPersonalities, middleFinger });
+  // Spend once-per-run uses right away, on the roller's own items, before anything else.
+  for (const key of needs) await spendTraitUse(roller, key);
   await saveState(message, next, extra);
-  await applyEffects(next.result.effects);
+  await applyEffects(next.result.effects.filter(e => e.resource !== "traitUse"));
+}
+
+function usesLeft(actor, key) {
+  const item = traitItem(actor, key);
+  return item ? Math.max(0, usesPerRun(key) - (item.system.used ?? 0)) : 0;
+}
+
+async function spendTraitUse(actor, key) {
+  const item = traitItem(actor, key);
+  if (!item) return;
+  await item.update({ "system.used": Math.min(usesPerRun(key), (item.system.used ?? 0) + 1) });
 }
 
 async function useTalentOnCard(message) {

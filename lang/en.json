@@ -537,7 +537,9 @@
         "lateralHint": "Creative approach: 1 style even if the trick fails.",
         "technobabbleHint": "Explain it with jargon or a fun metaphor: 1 style and +1d6.",
         "middleFingerHint": "Automatic 6, no roll. At most 2 kicks.",
-        "middleFingerUsed": "Middle Finger: automatic 6"
+        "middleFingerUsed": "Middle Finger: automatic 6",
+        "middleFingerSpent": "Middle Finger was already used this run.",
+        "spentThisRun": "used this run"
       },
       "picker": {
         "title": "Add a trait",
@@ -563,12 +565,12 @@
       "specialty": "Specialty",
       "specialtyPlaceholder": "e.g. flip tricks, writing code",
       "perRun": "Per run",
-      "useSpent": "Use spent this run",
       "fromOther": "From another personality",
       "edit": "Edit",
       "delete": "Remove",
       "deleteTitle": "Remove {name}?",
-      "deleteConfirm": "This trait will be removed from the character."
+      "deleteConfirm": "This trait will be removed from the character.",
+      "useAvailable": "Use available this run"
     }
   }
 }

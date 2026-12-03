@@ -214,3 +214,4 @@
 .bf-action-card .bf-problem-target { display: block; opacity: 0.75; }
 .bf-disaster-card .bf-take-disaster { margin-top: 0.4rem; }
 .bf-trait-message h3 { margin: 0 0 0.3rem; }
+.blastingforges .bf-spent, .bf-action-card .bf-spent { opacity: 0.6; text-decoration: line-through; }

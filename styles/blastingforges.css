@@ -147,3 +147,37 @@
 .bf-action-card .bf-problem { background: var(--bf-black); padding: 4px; }
 .bf-action-card .bf-effects { list-style: none; padding: 0; font-size: 12px; text-align: left; }
 .bf-chat-alert { background: #e5383b; color: white; padding: 6px; font-weight: bold; text-align: center; }
+
+/* Problems and GM panel */
+.bf-action-card .bf-problems { list-style: none; padding: 0; margin: 8px 0 0; }
+.bf-action-card .bf-problem-entry { background: var(--bf-cream); color: var(--bf-black); padding: 4px 8px; margin-bottom: 4px; transform: rotate(-0.5deg); }
+.bf-action-card .bf-problem-type { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: .1em; }
+.bf-action-card .bf-problem-entry button { color: var(--bf-black); border-color: rgba(0,0,0,.3); background: rgba(0,0,0,.08); }
+.bf-action-card .bf-slam-answer { display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap; }
+.bf-gm-problem { margin-top: 8px; padding-top: 6px; border-top: 1px dashed rgba(255,255,255,.3); }
+.bf-gm-buttons { display: flex; gap: 4px; margin-top: 4px; }
+.bf-super-toggle { font-size: 11px; }
+.bf-suggestions a { display: block; font-size: 11px; padding: 2px 0; cursor: pointer; }
+
+/* Disaster card */
+.bf-disaster-card {
+  --bf-black: #0b0b0b; --bf-lime: #c8f02a; --bf-cream: #f4f1ea; --bf-red: #e5383b;
+  background: var(--bf-black); color: var(--bf-cream); padding: 8px; border-radius: 4px;
+}
+.bf-disaster-card.is-disaster { box-shadow: inset 0 0 0 3px var(--bf-red); }
+.bf-disaster-card .bf-card-header { display: flex; gap: 8px; align-items: center; }
+.bf-disaster-card .bf-card-header img { width: 36px; height: 36px; border: none; border-radius: 50%; }
+.bf-disaster-card h3 { margin: 0; border: none; color: var(--bf-red); }
+.bf-disaster-card .bf-card-kind { text-transform: uppercase; letter-spacing: .15em; font-size: 10px; }
+.bf-disaster-card button { background: rgba(255,255,255,.1); color: var(--bf-cream); }
+.bf-disaster-card .bf-roll-button { width: 100%; background: var(--bf-red); color: white; font-weight: bold; }
+.bf-disaster-card .bf-dice { display: flex; gap: 4px; justify-content: center; }
+.bf-disaster-card .bf-die { width: 26px; height: 26px; line-height: 26px; text-align: center; border-radius: 6px; background: rgba(255,255,255,.15); opacity: .6; }
+.bf-disaster-card .bf-die.top { background: var(--bf-cream); color: var(--bf-black); opacity: 1; font-weight: bold; }
+.bf-disaster-card .bf-outcome { text-align: center; border: none; text-transform: uppercase; }
+.bf-disaster-card .outcome-easy .bf-outcome { color: var(--bf-lime); }
+.bf-disaster-card .outcome-disaster .bf-outcome { color: var(--bf-red); }
+.bf-disaster-card .bf-problem { background: var(--bf-red); padding: 4px; text-align: center; }
+.bf-disaster-card input[type="text"] { width: 100%; background: rgba(255,255,255,.1); color: var(--bf-cream); }
+.bf-disaster-card .bf-card-label { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: .1em; margin-top: 6px; }
+.bf-disaster-card .bf-effects { list-style: none; padding: 0; font-size: 12px; }

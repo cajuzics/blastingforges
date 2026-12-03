@@ -9,7 +9,9 @@ import CharacterSheet from "./sheets/character-sheet.mjs";
 import CrewSheet from "./sheets/crew-sheet.mjs";
 import BlastingItemSheet from "./sheets/item-sheet.mjs";
 import { registerSettings } from "./settings.mjs";
-import { createActionCard, onRenderChatMessage, registerSocket } from "./chat/action-card.mjs";
+import { onRenderChatMessage, registerSocket } from "./chat/cards.mjs";
+import { createActionCard, registerActionCard } from "./chat/action-card.mjs";
+import { createDisasterCard, requestDisasterRolls, registerDisasterCard } from "./chat/disaster-card.mjs";
 import * as rules from "./rules/rolls.mjs";
 import * as constants from "./rules/constants.mjs";
 
@@ -18,7 +20,9 @@ const { SYSTEM_ID } = constants;
 Hooks.once("init", () => {
   console.log(`${SYSTEM_ID} | Initializing`);
 
-  game.blastingforges = { rules, constants, createActionCard };
+  game.blastingforges = { rules, constants, createActionCard, createDisasterCard, requestDisasterRolls };
+  registerActionCard();
+  registerDisasterCard();
 
   CONFIG.Actor.documentClass = BlastingActor;
   CONFIG.Actor.dataModels = { character: CharacterData, crew: CrewData };
@@ -62,6 +66,19 @@ Hooks.once("init", () => {
 Hooks.once("ready", () => registerSocket());
 
 Hooks.on("renderChatMessageHTML", (message, html) => onRenderChatMessage(message, html));
+
+/** GM button in the Actors sidebar: ask every player character for a disaster roll. */
+Hooks.on("renderActorDirectory", (app, html) => {
+  if (!game.user.isGM) return;
+  const root = html instanceof HTMLElement ? html : html[0];
+  if (root.querySelector(".bf-disaster-request")) return;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "bf-disaster-request";
+  button.innerHTML = `<i class="fa-solid fa-skull"></i> ${game.i18n.localize("BLASTING.Disaster.requestAll")}`;
+  button.addEventListener("click", () => requestDisasterRolls());
+  (root.querySelector(".directory-footer") ?? root.querySelector(".header-actions") ?? root).append(button);
+});
 
 Hooks.on("updateActor", (actor) => {
   if (actor.type !== "crew") return;

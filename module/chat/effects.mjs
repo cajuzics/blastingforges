@@ -1,0 +1,69 @@
+/**
+ * Apply resource effects produced by the rules to actors and world settings.
+ * What this user can't update is relayed to the active GM.
+ */
+import { SYSTEM_ID, TROUBLE_MAX, SOCKET_ACTIONS } from "../rules/constants.mjs";
+import { markTrouble, addSlam } from "../rules/rolls.mjs";
+import { createDisasterCard } from "./disaster-card.mjs";
+
+const SOCKET = `system.${SYSTEM_ID}`;
+
+export async function applyEffects(effects) {
+  const relay = [];
+  for (const e of effects) {
+    if (e.resource === "bite") {
+      if (game.user.isGM) await adjustBite(e.delta);
+      else relay.push(e);
+      continue;
+    }
+    const actor = fromUuidSync(e.actorUuid);
+    if (!actor) continue;
+    if (actor.isOwner) await applyResource(actor, e);
+    else relay.push(e);
+  }
+  if (relay.length) {
+    const gm = game.users.activeGM;
+    if (gm) game.socket.emit(SOCKET, { action: SOCKET_ACTIONS.applyEffects, target: gm.id, effects: relay });
+    else ui.notifications.warn("BLASTING.Warn.NeedGM", { localize: true });
+  }
+}
+
+export async function adjustBite(delta) {
+  if (!game.settings.get(SYSTEM_ID, "useBite")) return;
+  const bite = game.settings.get(SYSTEM_ID, "bite");
+  await game.settings.set(SYSTEM_ID, "bite", Math.max(0, bite + delta));
+}
+
+async function applyResource(actor, e) {
+  const s = actor.system;
+  switch (e.resource) {
+    case "style":
+      return actor.update({ "system.style.value": Math.max(0, s.style.value + e.delta) });
+
+    case "trouble": {
+      const { value, triggersDisaster } = markTrouble(s.trouble.value, e.delta, TROUBLE_MAX);
+      await actor.update({ "system.trouble.value": value });
+      if (triggersDisaster) await createDisasterCard(actor, { automatic: true, reason: "troubleFull" });
+      return;
+    }
+
+    case "attitude": {
+      // Refill one point: boost first, then kick, never above the maximum.
+      const a = s.attitude;
+      if (a.boost.value < a.boost.max) return actor.update({ "system.attitude.boost.value": a.boost.value + 1 });
+      if (a.kick.value < a.kick.max) return actor.update({ "system.attitude.kick.value": a.kick.value + 1 });
+      return;
+    }
+
+    case "slam": {
+      const { slams, triggersDisaster } = addSlam(s.slams, { text: e.text, super: !!e.super }, s.slamSlots);
+      if (triggersDisaster) return createDisasterCard(actor, { automatic: true, reason: "slamsFull" });
+      return actor.update({ "system.slams": slams });
+    }
+
+    case "doom":
+      return actor.update({
+        "system.chronicle": [...s.chronicle, { kind: "doom", text: e.text, earnedAt: Date.now() }]
+      });
+  }
+}

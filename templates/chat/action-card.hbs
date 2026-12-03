@@ -32,7 +32,7 @@
   {{/if}}
 
   {{#if open}}
-  <div class="bf-card-controls">
+  <div class="bf-card-controls bf-card-open">
     <div class="bf-card-spend" data-roller-only>
       <span class="bf-card-label">{{localize "BLASTING.Card.spend"}}</span>
       <button type="button" data-card-action="add" data-pool="attitude" data-kind="boost"><i class="fa-solid fa-dice-six"></i> {{localize "BLASTING.Pool.attitude"}}</button>
@@ -86,6 +86,43 @@
     {{#if result.talentAvailable}}
     <button type="button" data-roller-only data-card-action="talent">{{localize "BLASTING.Card.useTalent"}}</button>
     {{/if}}
+  </div>
+  {{/if}}
+
+  {{#if problems.length}}
+  <ul class="bf-problems">
+    {{#each problems}}
+    <li class="bf-problem-entry type-{{type}} status-{{status}}">
+      <span class="bf-problem-type">{{localize typeLabel}}{{#if super}} · {{localize "BLASTING.Super"}}{{/if}}</span>
+      {{#if text}}<strong>{{text}}</strong>{{/if}}
+      {{#if pending}}
+      <div class="bf-slam-answer">
+        <button type="button" data-card-action="answer" data-id="{{id}}" data-choice="accept">{{localize "BLASTING.Problem.accept"}}</button>
+        <button type="button" data-card-action="answer" data-id="{{id}}" data-choice="nope">{{localize "BLASTING.Problem.nope"}} ({{nopeCost}} <i class="fa-solid fa-triangle-exclamation"></i>)</button>
+        {{#if super}}<button type="button" data-card-action="answer" data-id="{{id}}" data-choice="nopeIntensifier">{{localize "BLASTING.Problem.nopeIntensifier"}} (2 <i class="fa-solid fa-triangle-exclamation"></i>)</button>{{/if}}
+      </div>
+      {{else}}
+      <small>{{localize statusLabel}}</small>
+      {{/if}}
+    </li>
+    {{/each}}
+  </ul>
+  {{/if}}
+
+  {{#if rolled}}
+  <div class="bf-gm-problem" data-gm-only>
+    <span class="bf-card-label">{{localize "BLASTING.Problem.gmTitle"}}</span>
+    <input type="text" name="problemText" placeholder="{{localize 'BLASTING.Problem.placeholder'}}">
+    <label class="bf-super-toggle"><input type="checkbox" name="problemSuper"> {{localize "BLASTING.Super"}}</label>
+    <div class="bf-gm-buttons">
+      <button type="button" data-card-action="problem" data-type="snag">{{localize "BLASTING.Problem.snag"}}</button>
+      <button type="button" data-card-action="problem" data-type="slam">{{localize "BLASTING.Problem.slam"}}</button>
+      <button type="button" data-card-action="problem" data-type="bite">+1 {{localize "BLASTING.Resource.bite"}}</button>
+    </div>
+    <details class="bf-suggestions">
+      <summary>{{localize "BLASTING.Problem.ideasTitle"}}</summary>
+      {{#each suggestions}}<a data-card-action="suggest" data-text="{{this}}">{{this}}</a>{{/each}}
+    </details>
   </div>
   {{/if}}
 </div>

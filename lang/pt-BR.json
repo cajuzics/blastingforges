@@ -268,7 +268,10 @@
       "NeedGM": "Isso precisa de um MJ online (ou do autor do card) para ser aplicado.",
       "NoCharacter": "Associe um personagem ao seu usuário para ajudar.",
       "NoPool": "Você não pode gastar desse pool.",
-      "PoolEmpty": "Esse pool está vazio."
+      "PoolEmpty": "Esse pool está vazio.",
+      "DescribeProblem": "Descreva a chateação ou o capote primeiro.",
+      "DescribeDoom": "Descreva a desgraça primeiro.",
+      "NoPlayerCharacters": "Nenhum personagem pertence a jogadores."
     },
     "GM": "MJ",
     "Outcome": {
@@ -280,14 +283,19 @@
       "style": "estilo",
       "trouble": "encrenca",
       "attitude": "atitude",
-      "bite": "virada"
+      "bite": "virada",
+      "slam": "capote",
+      "doom": "desgraça"
     },
     "Reason": {
       "trick": "manobra",
       "dare": "ousadia",
       "steezey": "Marrento",
       "refill": "recarga de atitude",
-      "talent": "talento"
+      "talent": "talento",
+      "problem": "problema",
+      "nope": "nem",
+      "disaster": "desastre"
     },
     "Dare": {
       "noGain": "— Ousadia: ganho —",
@@ -328,6 +336,62 @@
     },
     "Alert": {
       "TroubleFull": "{name} marcou a última caixa de encrenca: rolagem de desastre!"
+    },
+    "Problem": {
+      "snag": "Chateação",
+      "slam": "Capote",
+      "bite": "Virada",
+      "accept": "Aceitar",
+      "nope": "Nem!",
+      "nopeIntensifier": "Nem só no \"super\"",
+      "gmTitle": "MJ: escolha o problema",
+      "placeholder": "Descreva (ex.: costela machucada, o alarme dispara)",
+      "ideasTitle": "Ideias",
+      "ideas": {
+        "1": "Surge uma nova ameaça ou obstáculo",
+        "2": "A tarefa fica mais difícil: crie ou aumente uma trilha",
+        "3": "A situação fica mais perigosa: próximos problemas são piores",
+        "4": "Uma reviravolta muda o que a cena exige",
+        "5": "Você perde um recurso ou equipamento",
+        "6": "Um capote: machucado, melecado, humilhado, dispositivo falhando"
+      },
+      "status": {
+        "pending": "esperando o jogador",
+        "accepted": "aceito",
+        "noped": "nem!",
+        "partial": "nem no \"super\"",
+        "done": "anotado"
+      }
+    },
+    "Disaster": {
+      "title": "Desastre",
+      "reason": {
+        "endOfRun": "fim do rolé",
+        "troubleFull": "encrenca cheia",
+        "slamsFull": "sem caixa de capote",
+        "bite": "virada do MJ"
+      },
+      "pool": "Role {dice}d6 (um por caixa de encrenca vazia). Vale o maior.",
+      "roll": "Rolar desastre",
+      "automatic": "O desastre acontece, sem rolagem.",
+      "outcome": {
+        "easy": "Tranquilo! +1 estilo",
+        "closeCall": "Por pouco! +1 encrenca",
+        "disaster": "Desastre!"
+      },
+      "doomPrompt": "O que deu muito errado? Isso vira desgraça.",
+      "doomPlaceholder": "Descreva a desgraça",
+      "randomIdea": "Ideia aleatória",
+      "recordDoom": "Registrar desgraça",
+      "ideas": {
+        "1": "Lesão: você precisa de um hospital",
+        "2": "Perda: seu dispositivo é perdido, roubado ou destruído",
+        "3": "Dano de peelback: puxado para casa com violência",
+        "4": "Acidente de peelback: arremessado em algum canto do multiverso",
+        "5": "Captura: a Resgate (ou seus pais) te pegam",
+        "6": "Pessoal: a pior mensagem que você podia receber"
+      },
+      "requestAll": "Rolagens de desastre"
     }
   }
 }

@@ -28,6 +28,7 @@ function traitKeys(actor) {
 
 /** Devices can be edited now? (phase lock, or Actually Reads the Manual). */
 export function canTinkerNow(actor) {
+  if (game.user.isGM) return true;
   return canTinker({
     lockByPhase: game.settings.get(SYSTEM_ID, "lockByPhase"),
     phase: game.settings.get(SYSTEM_ID, "phase"),

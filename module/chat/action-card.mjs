@@ -20,6 +20,7 @@ import { applyEffects } from "./effects.mjs";
 import { usesPerRun } from "../rules/traits.mjs";
 import { turboSplits } from "../rules/devices.mjs";
 import { spendTurbo } from "../apps/lab.mjs";
+import { appendTrackControls } from "../apps/tracks.mjs";
 
 const TEMPLATE = `systems/${SYSTEM_ID}/templates/chat/action-card.hbs`;
 
@@ -403,6 +404,9 @@ function bindCard(message, html, state) {
     if (!mine?.isOwner || game.user.isGM || mine.uuid === p?.targetUuid) el.remove();
   });
   if (!isRoller) card.querySelectorAll(".bf-card-open input, .bf-card-open select").forEach(el => { el.disabled = true; });
+  // GM: mark a track or move the chase with this roll's outcome.
+  const result = card.querySelector(".bf-card-result");
+  if (result && state.result) appendTrackControls(result, state.result.outcome);
   card.addEventListener("click", ev => onCardAction(ev, message));
   card.addEventListener("change", ev => onCardChange(ev, message));
 }

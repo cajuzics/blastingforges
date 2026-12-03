@@ -2,7 +2,8 @@
  * Crew UI: fame, perks, brands, fractures, end-of-run style and style contributions.
  * Rules live in rules/crew.mjs; this file only talks to Foundry.
  */
-import { BRANDS } from "../rules/constants.mjs";
+import { BRANDS, SYSTEM_ID } from "../rules/constants.mjs";
+import { phaseAllows } from "../rules/gm.mjs";
 import {
   FAME_TIERS, PERKS, canRaiseFame, canBuyPerk, canAddBrand, brandSlots, addFracture, endOfRunStyle, shiftFaction, BRAND_STYLE
 } from "../rules/crew.mjs";
@@ -17,6 +18,17 @@ const PERK_ICON = "icons/svg/aura.svg";
 function guard(crew) {
   if (crew?.isOwner) return true;
   ui.notifications.warn("BLASTING.Warn.NoCrewPermission", { localize: true });
+  return false;
+}
+
+/** Fame and perks are bought at clean-up or downtime when the phase lock is on (the GM is never locked). */
+function guardBuy(crew) {
+  if (!guard(crew)) return false;
+  if (game.user.isGM || phaseAllows("crewBuy", {
+    lockByPhase: game.settings.get(SYSTEM_ID, "lockByPhase"),
+    phase: game.settings.get(SYSTEM_ID, "phase")
+  })) return true;
+  ui.notifications.warn("BLASTING.CrewUI.lockedByPhase", { localize: true });
   return false;
 }
 
@@ -86,7 +98,7 @@ async function applyTierBenefits(crew, tier) {
 }
 
 export async function raiseFame(crew) {
-  if (!guard(crew)) return;
+  if (!guardBuy(crew)) return;
   const s = crew.system;
   const check = canRaiseFame(s.fame.tier, s.style.value);
   if (!check.ok) {
@@ -105,7 +117,7 @@ export async function raiseFame(crew) {
 }
 
 export async function buyPerk(crew) {
-  if (!guard(crew)) return;
+  if (!guardBuy(crew)) return;
   const s = crew.system;
   const owned = ownedPerks(crew);
   const rows = FAME_TIERS.map(t => {

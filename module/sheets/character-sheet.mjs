@@ -2,6 +2,7 @@ import BlastingActorSheet from "./base-actor-sheet.mjs";
 import { createActionCard } from "../chat/action-card.mjs";
 import { openTraitPicker, useTrait } from "../apps/traits.mjs";
 import * as Lab from "../apps/lab.mjs";
+import * as CrewUI from "../apps/crew.mjs";
 import { SYSTEM_ID, PERSONALITIES, BRANDS, FACTION_KINDS, COMPONENT_TYPES } from "../rules/constants.mjs";
 
 const T = path => `systems/${SYSTEM_ID}/templates/actor/${path}`;
@@ -31,7 +32,8 @@ export default class CharacterSheet extends BlastingActorSheet {
       labBeat: CharacterSheet.#onLabBeat,
       rollComponent: CharacterSheet.#onRollComponent,
       exchangeComponents: CharacterSheet.#onExchange,
-      addGear: CharacterSheet.#onAddGear
+      addGear: CharacterSheet.#onAddGear,
+      contributeStyle: CharacterSheet.#onContributeStyle
     }
   };
 
@@ -40,6 +42,7 @@ export default class CharacterSheet extends BlastingActorSheet {
   static #onRollComponent() { return Lab.rollComponent(this.document); }
   static #onExchange() { return Lab.exchange(this.document); }
   static #onAddGear() { return Lab.openGearPicker(this.document); }
+  static #onContributeStyle() { return CrewUI.contributeStyle(this.document); }
 
   static #onInstallMod(event, target) {
     const sig = this.#item(target);
@@ -163,7 +166,14 @@ export default class CharacterSheet extends BlastingActorSheet {
         traits: actor.items.filter(i => i.type === "trait").map(i => this.#prepareTrait(i, system.personality)),
         signatures: actor.items.filter(i => i.type === "signature"),
         mods: actor.items.filter(i => i.type === "mod"),
-        gear: actor.items.filter(i => i.type === "gear").map(i => ({ id: i.id, name: i.name, img: i.img, system: i.system })),
+        gear: actor.items.filter(i => i.type === "gear").map(i => ({
+          id: i.id, name: i.name, img: i.img, system: i.system,
+          nopeLabel: i.system.nope ? game.i18n.format("BLASTING.Lab.nopeTag", { kind: game.i18n.localize(`BLASTING.SlamKind.${i.system.nope}`) }) : null,
+          avoidLabel: i.system.avoid ? game.i18n.format("BLASTING.Lab.avoidTag", {
+            kind: game.i18n.localize(`BLASTING.SlamKind.${i.system.avoid.kind}`),
+            cost: game.i18n.localize(i.system.avoid.singleUse ? "BLASTING.Lab.singleUse" : "BLASTING.Lab.oncePerLab")
+          }) : null
+        })),
         beats: actor.items.filter(i => i.type === "beat")
       }
     });
@@ -245,7 +255,8 @@ export default class CharacterSheet extends BlastingActorSheet {
       factionKinds: Object.fromEntries(FACTION_KINDS.map(k => [k, `BLASTING.FactionKind.${k}`])),
       factions: s.factions.map((f, i) => ({ ...f, index: i })),
       fractures: s.fractures.map((f, i) => ({ ...f, index: i })),
-      members: s.members.map(m => ({ name: m.name, img: m.img, uuid: m.uuid }))
+      members: s.members.map(m => ({ name: m.name, img: m.img, uuid: m.uuid })),
+      ...BlastingActorSheet.crewContext(crew)
     };
   }
 

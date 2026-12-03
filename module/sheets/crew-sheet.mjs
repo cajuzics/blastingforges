@@ -34,7 +34,8 @@ export default class CrewSheet extends BlastingActorSheet {
       factionKinds: Object.fromEntries(FACTION_KINDS.map(k => [k, `BLASTING.FactionKind.${k}`])),
       factions: s.factions.map((f, i) => ({ ...f, index: i })),
       fractures: s.fractures.map((f, i) => ({ ...f, index: i })),
-      members: s.members.map(m => ({ name: m.name, img: m.img, uuid: m.uuid }))
+      members: s.members.map(m => ({ name: m.name, img: m.img, uuid: m.uuid })),
+      ...BlastingActorSheet.crewContext(this.document)
     };
     context.isCrewSheet = true;
     return context;

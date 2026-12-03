@@ -287,7 +287,8 @@ export async function labBeat(actor) {
   });
   if (!ok) return;
   await actor.update({ "system.style.value": actor.system.style.value - 1 });
-  const spent = actor.items.filter(i => i.type === "mod" && i.system.spent).map(i => ({ _id: i.id, "system.spent": false }));
+  // Once-per-lab defences come back (Ablatine Plates, 3D-Printed Ablatine); single-use ones don't.
+  const spent = actor.items.filter(i => i.system.spent && i.system.avoid?.oncePerLab).map(i => ({ _id: i.id, "system.spent": false }));
   if (spent.length) await actor.updateEmbeddedDocuments("Item", spent);
   await announce(actor, L("BLASTING.Lab.beat"), `<p>${esc(L("BLASTING.Lab.beatMessage"))}</p>`);
   await rollComponent(actor);
@@ -299,9 +300,12 @@ export async function labBeat(actor) {
 
 export async function openGearPicker(actor) {
   const owned = actor.items.filter(i => i.type === "gear").map(i => i.system.key);
-  const rows = Object.entries(GEAR).map(([k, g]) => radio(k,
+  const row = ([k, g]) => radio(k,
     `<strong>${esc(L(`BLASTING.GearItem.${k}.name`))}</strong> <span class="bf-cost">${esc(costLabel(g.cost))}</span><br>
-    <small>${esc(L(`BLASTING.GearItem.${k}.summary`))}</small>`, { disabled: owned.includes(k) })).join("");
+    <small>${esc(L(`BLASTING.GearItem.${k}.summary`))}</small>`, { disabled: owned.includes(k) });
+  const entries = Object.entries(GEAR);
+  const rows = entries.filter(([, g]) => !g.special).map(row).join("")
+    + `<details class="bf-pick-group"><summary>${esc(L("BLASTING.Lab.specialGear"))}</summary>${entries.filter(([, g]) => g.special).map(row).join("")}</details>`;
   const result = await Dialog().wait({
     window: { title: L("BLASTING.Lab.pickGear") },
     classes: ["blastingforges", "bf-trait-picker"],

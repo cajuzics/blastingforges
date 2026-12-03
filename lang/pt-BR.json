@@ -229,31 +229,40 @@
     },
     "Brand": {
       "shredders": {
-        "name": "Destruidores"
+        "name": "Destruidores",
+        "bonus": "+3 de estilo da turma após rolés em que vocês correm, perseguem ou acertam manobras extremas."
       },
       "hackers": {
-        "name": "Hackers"
+        "name": "Hackers",
+        "bonus": "+3 de estilo da turma após rolés em que vocês recuperam peças ou mexem com tecnologia."
       },
       "goodKids": {
-        "name": "Bonzinhos"
+        "name": "Bonzinhos",
+        "bonus": "+3 de estilo da turma após rolés em que vocês ajudam os outros ou se posicionam."
       },
       "punks": {
-        "name": "Punks"
+        "name": "Punks",
+        "bonus": "+3 de estilo da turma após rolés em que vocês deixam sua marca ou passam um recado."
       },
       "partiers": {
-        "name": "Festeiros"
+        "name": "Festeiros",
+        "bonus": "+3 de estilo da turma após rolés em que vocês dão uma festa ou se divertem."
       },
       "weirdos": {
-        "name": "Esquisitos"
+        "name": "Esquisitos",
+        "bonus": "+3 de estilo da turma após rolés em que vocês fazem algo nada convencional."
       },
       "couriers": {
-        "name": "Entregadores"
+        "name": "Entregadores",
+        "bonus": "+3 de estilo da turma após rolés em que vocês entregam algo."
       },
       "ultranauts": {
-        "name": "Ultranautas"
+        "name": "Ultranautas",
+        "bonus": "+3 de estilo da turma após rolés em que vocês acham um mundo novo ou lidam com esquisitices dimensionais."
       },
       "underdogs": {
-        "name": "Azarões"
+        "name": "Azarões",
+        "bonus": "+3 de estilo da turma após rolés em que vocês se metem em algo grande demais."
       }
     },
     "FactionKind": {
@@ -305,7 +314,9 @@
       "doom": "desgraça",
       "hype": "hype",
       "clearSlam": "capote apagado",
-      "traitUse": "uso de traço"
+      "traitUse": "uso de traço",
+      "legacy": "legado",
+      "crewStyle": "estilo da turma"
     },
     "Reason": {
       "trick": "manobra",
@@ -326,7 +337,10 @@
       "pepTalk": "Papo Motivacional",
       "lucky": "Sortudo",
       "walkItOff": "Não Foi Nada",
-      "mod": "mod"
+      "mod": "mod",
+      "perk": "vantagem",
+      "fracture": "rachadura",
+      "contribution": "contribuição"
     },
     "Dare": {
       "noGain": "— Ousadia: ganho —",
@@ -934,6 +948,78 @@
       "advancedPortalTech": {
         "name": "Tecnologia Avançada de Portal",
         "summary": "Permite usar zonas finas “duplas” e “triplas”. +1d6 em Descoberta de Portal."
+      },
+      "sludgeFlares": {
+        "name": "Espumizador",
+        "summary": "Quebre o bastão e uma tonelada de espuma grudenta jorra. Pacote com dois."
+      },
+      "hardlightMarker": {
+        "name": "Caneta de Luz Sólida",
+        "summary": "Desenhe linhas flutuantes de luz sólida, fortes como vidro."
+      },
+      "maserGrenades": {
+        "name": "Granadas de Ondas",
+        "summary": "Explodem num campo de micro-ondas que cozinha o que estiver dentro. Pacote com dois."
+      },
+      "smartCord": {
+        "name": "Corda Inteligente",
+        "summary": "Trinta metros de corda que se amarra e se prende sozinha sob comando."
+      },
+      "fustMix": {
+        "name": "O Mix",
+        "summary": "Um disco de músicas escolhidas, sempre a certa para o momento."
+      },
+      "beamFilter": {
+        "name": "Filtro de Feixe",
+        "summary": "Muda o tipo de energia da sua arma de raios e o visual do feixe."
+      },
+      "gravityStickers": {
+        "name": "Adesivos de Gravidade",
+        "summary": "Cada adesivo anula muito peso do que estiver colado. Pacote com três."
+      },
+      "panicFuelLine": {
+        "name": "Linha de Energético",
+        "summary": "Um copo de energético que nunca acaba."
+      },
+      "stasisStickers": {
+        "name": "Adesivos de Estase",
+        "summary": "Desaceleram a entropia do que estiver colado. Pacote com três."
+      },
+      "augBand": {
+        "name": "Bandana de Realidade Aumentada",
+        "summary": "Projeta filtros no seu rosto, até se passar por outra pessoa."
+      },
+      "particleBondTights": {
+        "name": "Meia-calça de Ligação de Partículas",
+        "summary": "Diga “nem!” a arranhões, mordidas e outros cortes por só 1 de encrenca."
+      },
+      "printedAblatine": {
+        "name": "Ablativo Impresso em 3D",
+        "summary": "Evite um capote físico de graça. Volta no seu próximo No Laboratório."
+      },
+      "knockoffTee": {
+        "name": "Camiseta Falsificada",
+        "summary": "Diga “nem!” a capotes de lasers e outras energias por só 1 de encrenca."
+      },
+      "escapeBag": {
+        "name": "Bolsa de Escape",
+        "summary": "Uso único: em vez de um ferimento grave, uma esfera acolchoada te devolve para casa."
+      },
+      "awfBracelet": {
+        "name": "Bracelete AAM",
+        "summary": "Diga “nem!” a gosma, tentáculos e bocas por só 1 de encrenca."
+      },
+      "duraweaveJacket": {
+        "name": "Jaqueta Duraweave",
+        "summary": "Diga “nem!” a hematomas, pancadas e esmagamentos por só 1 de encrenca."
+      },
+      "linkPatchDuo": {
+        "name": "Patch de Elo Duplo",
+        "summary": "Dois patches: troquem de lugar no mesmo universo e conversem por telepatia (só emoji)."
+      },
+      "slamPatch": {
+        "name": "Patch de Capote",
+        "summary": "Evite um capote físico de graça. Depois ele apaga para sempre."
       }
     },
     "Lab": {
@@ -1004,13 +1090,163 @@
       "spentUntilLab": "Usado: volta no próximo No Laboratório",
       "spendTurboTitle": "Gastar {n} de turbo",
       "spendTurboHint": "Escolha quais pontos de turbo gastar.",
-      "spend": "Gastar"
+      "spend": "Gastar",
+      "singleUse": "uso único",
+      "specialGear": "Equipamento especial",
+      "nopeTag": "nem! {kind}: 1 encrenca",
+      "used": "Usado"
     },
     "SlamKind": {
       "physical": "físico",
       "energy": "de energia",
       "kinetic": "cinético",
-      "dodgeable": "esquivável"
+      "dodgeable": "esquivável",
+      "laceration": "de corte",
+      "slime": "de gosma/tentáculo",
+      "blunt": "de pancada"
+    },
+    "FameTier": {
+      "0": "Zés-Ninguém",
+      "1": "Rumo ao Topo",
+      "2": "Bem Estabelecidos",
+      "3": "Peixões",
+      "4": "Estrelas Ascendentes",
+      "5": "Lendas"
+    },
+    "Perk": {
+      "masks": {
+        "name": "Máscaras",
+        "summary": "Filtros de ar coloridos: sobreviva em mundos Haz 1."
+      },
+      "advancedPortalTech": {
+        "name": "Tecnologia Avançada de Portal",
+        "summary": "Abra portais em zonas mais espessas."
+      },
+      "hazwear": {
+        "name": "Traje de Proteção",
+        "summary": "Trajes de proteção de vários estilos: sobreviva em mundos Haz 2."
+      },
+      "stickerSpotted": {
+        "name": "Adesivo à Vista",
+        "summary": "O nome da turma num lugar que vai durar. +1 de legado para cada um."
+      },
+      "protectiveFans": {
+        "name": "Fãs Protetores",
+        "summary": "Fãs leais que rebatem e vigiam. Rerrole desafios."
+      },
+      "blurb": {
+        "name": "Resenha",
+        "summary": "Uma menção rápida na revista da cena. +1 com duas facções."
+      },
+      "logicBinders": {
+        "name": "Conector Lógico",
+        "summary": "Proteja sua matemática: sobreviva em mundos Haz 3."
+      },
+      "smallPressMerch": {
+        "name": "Merchan de Pequenas Produtoras",
+        "summary": "Camisetas, adesivos, pins e patches. +1 de hype."
+      },
+      "improvedHangout": {
+        "name": "Ponto de Encontro Aprimorado",
+        "summary": "Mudem para uma loja de skate, pizzaria, laboratório… fora do planeta."
+      },
+      "diehardFans": {
+        "name": "Fãs Incondicionais",
+        "summary": "Fãs para a vida toda. +1 de legado para cada um."
+      },
+      "nameOnShoe": {
+        "name": "Dê Nome a um Tênis",
+        "summary": "Um tênis, shape ou parecido com o nome de vocês. +1 de hype."
+      },
+      "eponymous": {
+        "name": "Alcunha",
+        "summary": "Uma rota, pico ou manobra com o nome da turma. +1 de legado para cada um."
+      },
+      "article": {
+        "name": "Artigo",
+        "summary": "Um artigo inteiro sobre vocês. +1 com duas facções."
+      },
+      "tastemakerFans": {
+        "name": "Fãs Relevantes",
+        "summary": "Influenciadores e gente do meio. +2 de estilo da turma por rolé."
+      },
+      "quantumHangout": {
+        "name": "Ponto de Encontro Quântico",
+        "summary": "Seu ponto de encontro num semiplano particular."
+      },
+      "imageRights": {
+        "name": "Direitos de Imagem",
+        "summary": "Seus próprios bonecos e skins de jogo. +1 de legado para cada um."
+      },
+      "screamingFans": {
+        "name": "Fãs Escandalosos",
+        "summary": "Uma horda de groupies e stans. +1 de hype."
+      },
+      "coverStory": {
+        "name": "Artigo de Capa",
+        "summary": "Vocês estão na capa. +1 de legado para cada um."
+      }
+    },
+    "CrewUI": {
+      "hypeTitle": "+1 de hype: {source}",
+      "hypeHint": "Qual caixa de hype a turma ganha?",
+      "confirm": "Confirmar",
+      "noFactions": "Adicione facções à turma primeiro.",
+      "factionsTitle": "{source}: +1 com {n} facções",
+      "factionsHint": "Escolha {n} facções para subir +1.",
+      "reachedTier": "Fama: {tier}!",
+      "raiseFame": "Subir fama",
+      "maxFame": "A turma já é Lenda.",
+      "needStyle": "Precisa de {n} de estilo da turma.",
+      "raiseConfirm": "Gastar {n} de estilo da turma para virar {tier}?",
+      "buyPerk": "Comprar vantagem",
+      "freeStarting": "grátis (vantagem inicial)",
+      "styleCost": "{n} de estilo",
+      "why": {
+        "unknown": "Vantagem desconhecida.",
+        "owned": "Vocês já têm.",
+        "tier": "Nível de fama baixo demais.",
+        "style": "Estilo da turma insuficiente."
+      },
+      "perkHint": "Estilo da turma disponível: {n}. A primeira vantagem pode ser Máscaras ou Tecnologia Avançada de Portal de graça.",
+      "buy": "Comprar",
+      "boughtPerk": "Nova vantagem: {perk}",
+      "addBrand": "Adicionar marca",
+      "brandHint": "Escolha até {n} marcas. Cada uma dá +3 de estilo da turma depois de um rolé que combine com ela.",
+      "brandWhy": {
+        "unknown": "Marca desconhecida.",
+        "duplicate": "Já é uma das suas marcas.",
+        "full": "Não há espaço para outra marca."
+      },
+      "takeFracture": "Sofrer rachadura",
+      "fractureHint": "O que estremeceu a turma? Descreva.",
+      "breakUpTitle": "A turma se separou!",
+      "breakUpConfirm": "Todas as caixas de rachadura estão cheias: a turma se separa. Cada membro marca 1 de desgraça e um ou mais precisam sair. Continuar?",
+      "breakUpDoom": "A turma se separou",
+      "breakUpMessage": "Cada membro marca 1 de desgraça. Quem sai? Voltar exige um grande sacrifício.",
+      "endOfRun": "Fim do rolé: estilo da turma",
+      "endOfRunHint": "Marque as marcas que combinaram com este rolé: +3 de estilo da turma cada.",
+      "noBrands": "Nenhuma marca ainda.",
+      "gainedStyle": "+{n} de estilo da turma",
+      "noStyle": "Você não tem estilo para dar.",
+      "contribute": "Dar estilo à turma",
+      "contributeTip": "Passe parte do seu estilo para a turma comprar fama e vantagens.",
+      "contributeHint": "Quanto do seu estilo vai para {crew}? (até {max})",
+      "contributed": "{name} deu {n} de estilo para a turma.",
+      "perks": "Vantagens",
+      "noPerks": "Nenhuma vantagem ainda.",
+      "deletePerkConfirm": "Remover esta vantagem? Os efeitos dela continuam como estão.",
+      "fameManual": "Correção manual. Use \"Subir fama\" para pagar e aplicar os benefícios.",
+      "benefit": {
+        "opportunities": "+1 em oportunidades",
+        "challenges": "+1 em desafios",
+        "rebrand": "Vocês podem trocar de marca",
+        "neutralFactions": "+1 e −1 com duas facções neutras",
+        "freePortal": "Ganhe 1 portal de mão dupla grátis",
+        "fourFactions": "Quatro facções se afastam do neutro",
+        "thirdBrand": "Ganhe uma terceira marca",
+        "hype": "+1 de hype"
+      }
     }
   }
 }

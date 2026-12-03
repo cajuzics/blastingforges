@@ -125,10 +125,30 @@ export const GEAR = Object.freeze({
   hazwear: { cost: c(0, 2, 0, 0) },
   backupPortalDevice: { cost: c(1, 0, 0, 0) },
   logicBinder: { cost: c(0, 0, 1, 1) },
-  advancedPortalTech: { cost: c(0, 1, 0, 1), portalDice: 1 }
+  advancedPortalTech: { cost: c(0, 1, 0, 1), portalDice: 1 },
+  // Special gear (the book's second gear column): nope: cheaper nope for a kind of slam,
+  // avoid: avoid a slam ({ oncePerLab } resets In the Lab, { singleUse } is gone once used).
+  sludgeFlares: { cost: c(0, 1, 0, 0), special: true },
+  hardlightMarker: { cost: c(1, 1, 0, 0), special: true },
+  maserGrenades: { cost: c(0, 0, 0, 1), special: true },
+  smartCord: { cost: c(0, 1, 1, 0), special: true },
+  fustMix: { cost: c(0, 0, 1, 0), special: true },
+  beamFilter: { cost: c(1, 0, 1, 0), special: true },
+  gravityStickers: { cost: c(0, 0, 0, 1), special: true },
+  panicFuelLine: { cost: c(1, 0, 0, 0), special: true },
+  stasisStickers: { cost: c(1, 0, 0, 0), special: true },
+  augBand: { cost: c(1, 0, 1, 0), special: true },
+  particleBondTights: { cost: c(1, 1, 0, 0), special: true, nope: "laceration" },
+  printedAblatine: { cost: c(1, 0, 1, 0), special: true, avoid: { turbo: 0, kind: "physical", oncePerLab: true } },
+  knockoffTee: { cost: c(0, 0, 0, 2), special: true, nope: "energy" },
+  escapeBag: { cost: c(0, 1, 1, 0), special: true },
+  awfBracelet: { cost: c(0, 2, 0, 0), special: true, nope: "slime" },
+  duraweaveJacket: { cost: c(0, 1, 1, 0), special: true, nope: "blunt" },
+  linkPatchDuo: { cost: c(0, 1, 1, 1), special: true },
+  slamPatch: { cost: c(1, 0, 1, 0), special: true, avoid: { turbo: 0, kind: "physical", singleUse: true } }
 });
 
-export const SLAM_KINDS = Object.freeze(["physical", "energy", "kinetic", "dodgeable"]);
+export const SLAM_KINDS = Object.freeze(["physical", "energy", "kinetic", "dodgeable", "laceration", "slime", "blunt"]);
 
 /** Mods a signature offers: its own list, then the universal ones. */
 export function modsFor(signatureKey) {

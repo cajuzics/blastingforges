@@ -110,3 +110,12 @@ test("turbo can be paid with boost or kick, the player chooses", async () => {
   assert.deepEqual(turboSplits({ boost: 0, kick: 1 }, 1), [{ boost: 0, kick: 1 }]);
   assert.deepEqual(turboSplits({ boost: 0, kick: 0 }, 1), []);
 });
+
+test("special gear defences use known slam kinds", () => {
+  for (const [k, g] of Object.entries(GEAR)) {
+    if (g.nope) assert.ok(SLAM_KINDS.includes(g.nope), k);
+    if (g.avoid) assert.ok(SLAM_KINDS.includes(g.avoid.kind), k);
+  }
+  assert.equal(GEAR.slamPatch.avoid.singleUse, true);
+  assert.equal(GEAR.printedAblatine.avoid.oncePerLab, true);
+});

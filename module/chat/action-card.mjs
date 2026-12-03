@@ -84,7 +84,7 @@ async function renderCard(state) {
     pending: p.status === "pending",
     nopeCost: p.super ? 4 : 2,
     covered: p.coveredUuid ? name(p.coveredUuid) : null,
-    avoidedWith: p.avoidedWith ? modName(p.avoidedWith) : null,
+    avoidedWith: p.avoidedWith ? itemName(p.avoidedWith) : null,
     defenses: p.status === "pending" ? slamDefenses(p) : null
   }));
   return foundry.applications.handlebars.renderTemplate(TEMPLATE, {
@@ -109,8 +109,10 @@ async function renderCard(state) {
   });
 }
 
-function modName(key) {
-  return game.i18n.localize(`BLASTING.Mod.${key}.name`);
+/** Display name of a mod or gear key. */
+function itemName(key) {
+  const mod = `BLASTING.Mod.${key}.name`;
+  return game.i18n.has(mod) ? game.i18n.localize(mod) : game.i18n.localize(`BLASTING.GearItem.${key}.name`);
 }
 
 /**
@@ -124,18 +126,19 @@ function slamDefenses(problem) {
   const target = fromUuidSync(problem.targetUuid);
   const kind = k => game.i18n.localize(`BLASTING.SlamKind.${k}`);
   const avoidFrom = (actor, allyOnly) => actor.items
-    .filter(i => i.type === "mod" && i.system.installed && i.system.avoid && !i.system.spent && (!allyOnly || i.system.avoid.ally))
+    .filter(i => ((i.type === "mod" && i.system.installed) || i.type === "gear") && i.system.avoid && !i.system.spent && (!allyOnly || i.system.avoid.ally))
     .map(i => ({
       actorUuid: actor.uuid, modId: i.id,
       label: game.i18n.format("BLASTING.Problem.avoidWith", {
         mod: allyOnly ? `${i.name} · ${actor.name}` : i.name,
-        cost: i.system.avoid.turbo ? game.i18n.format("BLASTING.Lab.turboCost", { n: i.system.avoid.turbo }) : game.i18n.localize("BLASTING.Lab.oncePerLab")
+        cost: i.system.avoid.turbo ? game.i18n.format("BLASTING.Lab.turboCost", { n: i.system.avoid.turbo })
+          : game.i18n.localize(i.system.avoid.singleUse ? "BLASTING.Lab.singleUse" : "BLASTING.Lab.oncePerLab")
       })
     }));
   const avoid = target ? avoidFrom(target, false) : [];
   for (const other of game.actors.filter(a => a.type === "character" && a.uuid !== problem.targetUuid)) avoid.push(...avoidFrom(other, true));
   const cheapNope = (target?.items ?? [])
-    .filter(i => i.type === "signature" && i.system.nope)
+    .filter(i => (i.type === "signature" || i.type === "gear") && i.system.nope)
     .map(i => ({ source: i.system.key, label: game.i18n.format("BLASTING.Problem.nopeCheap", { name: i.name, kind: kind(i.system.nope) }) }));
   return { avoid, cheapNope, any: avoid.length + cheapNope.length > 0 };
 }
@@ -266,7 +269,7 @@ async function onCardAction(event, message) {
         const mod = actor?.items.get(button.dataset.mod);
         if (!problem || problem.status !== "pending" || !actor?.isOwner || !mod?.system.avoid) return;
         if (!(await spendTurbo(actor, mod.system.avoid.turbo ?? 0))) return;
-        if (mod.system.avoid.oncePerLab) await mod.update({ "system.spent": true });
+        if (mod.system.avoid.oncePerLab || mod.system.avoid.singleUse) await mod.update({ "system.spent": true });
         return mutate(message, "answerSlam", { problemId: problem.id, choice: "avoid", source: mod.system.key, byUuid: actor.uuid });
       }
       case "takeSlam": {

@@ -11,6 +11,11 @@
       <a data-action="deleteItem" data-tooltip="BLASTING.Trait.delete"><i class="fa-solid fa-trash"></i></a>
     </header>
     <div>{{{system.summary}}}</div>
+    {{#if nopeLabel}}<span class="bf-badge">{{nopeLabel}}</span>{{/if}}
+    {{#if avoidLabel}}
+    <span class="bf-badge">{{avoidLabel}}</span>
+    <label class="bf-mod-spent"><input type="checkbox" data-item-field="system.spent" {{checked system.spent}}> {{localize "BLASTING.Lab.used"}}</label>
+    {{/if}}
   </div>
   {{else}}
   <p class="bf-empty">{{localize "BLASTING.Empty.gear"}}</p>

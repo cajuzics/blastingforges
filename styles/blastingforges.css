@@ -108,3 +108,42 @@
 /* Item */
 .blastingforges.sheet.item .bf-item-img { width: 64px; height: 64px; }
 .blastingforges.sheet.item .bf-name { font-size: 24px; color: inherit; }
+
+/* Sidebar roll buttons */
+.blastingforges .bf-roll-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.blastingforges .bf-roll-buttons button { background: var(--bf-lime); color: var(--bf-black); font-weight: bold; border: none; }
+
+/* Live action card (chat) */
+.bf-action-card {
+  --bf-black: #0b0b0b; --bf-purple: #7a45a8; --bf-lime: #c8f02a; --bf-cream: #f4f1ea; --bf-red: #e5383b;
+  background: var(--bf-purple); color: var(--bf-cream); padding: 8px; border-radius: 4px;
+}
+.bf-action-card.is-trick { box-shadow: inset 0 0 0 3px var(--bf-lime); }
+.bf-action-card .bf-card-header { display: flex; gap: 8px; align-items: center; }
+.bf-action-card .bf-card-header img { width: 36px; height: 36px; border: none; border-radius: 50%; }
+.bf-action-card h3 { margin: 0; border: none; color: var(--bf-lime); }
+.bf-action-card .bf-card-kind { text-transform: uppercase; letter-spacing: .15em; font-size: 10px; }
+.bf-action-card input[type="text"] { width: 100%; margin: 6px 0; background: rgba(0,0,0,.2); color: var(--bf-cream); }
+.bf-action-card .bf-card-totals { display: flex; gap: 12px; font-size: 16px; font-weight: bold; margin: 4px 0; }
+.bf-action-card .bf-chip { background: var(--bf-black); padding: 1px 6px; border-radius: 8px; font-size: 11px; }
+.bf-action-card .bf-contributions { list-style: none; padding: 0; margin: 4px 0; font-size: 12px; }
+.bf-action-card .bf-contributions li { display: flex; gap: 6px; align-items: center; }
+.bf-action-card .bf-contributions li.helper { color: var(--bf-lime); }
+.bf-action-card .bf-card-label { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: .1em; margin-top: 6px; }
+.bf-action-card .bf-card-spend, .bf-action-card .bf-card-help { display: flex; flex-wrap: wrap; gap: 4px; }
+.bf-action-card .bf-card-spend .bf-card-label, .bf-action-card .bf-card-help .bf-card-label { width: 100%; }
+.bf-action-card button { flex: 1 1 30%; font-size: 11px; line-height: 22px; padding: 0 4px; background: rgba(0,0,0,.25); color: var(--bf-cream); border: 1px solid rgba(255,255,255,.2); }
+.bf-action-card select { width: 100%; margin-top: 2px; }
+.bf-action-card .bf-card-buttons { display: flex; gap: 6px; margin-top: 8px; }
+.bf-action-card .bf-trick-toggle.active { background: var(--bf-lime); color: var(--bf-black); }
+.bf-action-card .bf-roll-button { background: var(--bf-black); color: var(--bf-lime); font-size: 14px; font-weight: bold; }
+.bf-action-card .bf-card-result { margin-top: 8px; text-align: center; }
+.bf-action-card .bf-dice { display: flex; gap: 4px; justify-content: center; }
+.bf-action-card .bf-die { width: 26px; height: 26px; line-height: 26px; border-radius: 6px; background: rgba(0,0,0,.3); opacity: .6; }
+.bf-action-card .bf-die.top { background: var(--bf-cream); color: var(--bf-black); opacity: 1; font-weight: bold; }
+.bf-action-card .bf-outcome { border: none; margin: 6px 0; font-size: 20px; text-transform: uppercase; }
+.bf-action-card .outcome-success .bf-outcome { color: var(--bf-lime); }
+.bf-action-card .outcome-failure .bf-outcome { color: var(--bf-red); }
+.bf-action-card .bf-problem { background: var(--bf-black); padding: 4px; }
+.bf-action-card .bf-effects { list-style: none; padding: 0; font-size: 12px; text-align: left; }
+.bf-chat-alert { background: #e5383b; color: white; padding: 6px; font-weight: bold; text-align: center; }

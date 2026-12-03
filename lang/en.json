@@ -264,7 +264,70 @@
       }
     },
     "Warn": {
-      "NoCrewPermission": "You don't have permission to edit this crew."
+      "NoCrewPermission": "You don't have permission to edit this crew.",
+      "NeedGM": "This needs a GM online (or the card's author) to apply.",
+      "NoCharacter": "Assign a character to your user to help.",
+      "NoPool": "You can't spend from that pool.",
+      "PoolEmpty": "That pool is empty."
+    },
+    "GM": "GM",
+    "Outcome": {
+      "success": "Success!",
+      "mixed": "Success, with a problem",
+      "failure": "Failure, with a problem"
+    },
+    "Resource": {
+      "style": "style",
+      "trouble": "trouble",
+      "attitude": "attitude",
+      "bite": "bite"
+    },
+    "Reason": {
+      "trick": "trick",
+      "dare": "dare",
+      "steezey": "Steezey",
+      "refill": "attitude refill",
+      "talent": "talent"
+    },
+    "Dare": {
+      "noGain": "— Dare: gain —",
+      "noCost": "— Dare: cost —",
+      "gain": {
+        "die": "+1d6",
+        "kick": "+1 kick",
+        "clearTrouble": "Clear 1 trouble"
+      },
+      "cost": {
+        "bite": "GM gains 1 bite",
+        "extraProblem": "Extra problem (you suggest)",
+        "trouble": "Mark 1 trouble"
+      }
+    },
+    "Pool": {
+      "attitude": "Attitude",
+      "turbo": "Turbo",
+      "hype": "Hype"
+    },
+    "Card": {
+      "action": "Action",
+      "trick": "Trick!",
+      "describe": "What are you trying to do?",
+      "diceHint": "Dice in the roll: the highest counts",
+      "chillDie": "+1d6 Chill",
+      "remove": "Undo and refund",
+      "spend": "Spend",
+      "help": "Help with your character",
+      "dare": "Dare (one per roll)",
+      "checkIt": "Check it!",
+      "roll": "Roll",
+      "rollAction": "Action roll",
+      "problem": "Problem: the GM chooses a snag or a slam.",
+      "worseProblem": "Problem (worse, it was a trick): the GM chooses.",
+      "useTalent": "Use your talent: mark 1 trouble to turn this into a 4/5",
+      "talentUsed": "Talent used: upgraded to 4/5"
+    },
+    "Alert": {
+      "TroubleFull": "{name} marked the last trouble box: disaster roll!"
     }
   }
 }

@@ -1,4 +1,5 @@
 import BlastingActorSheet from "./base-actor-sheet.mjs";
+import { createActionCard } from "../chat/action-card.mjs";
 import { SYSTEM_ID, PERSONALITIES, BRANDS, FACTION_KINDS, COMPONENT_TYPES } from "../rules/constants.mjs";
 
 const T = path => `systems/${SYSTEM_ID}/templates/actor/${path}`;
@@ -13,8 +14,16 @@ const STYLE_VISIBLE = 8;
 export default class CharacterSheet extends BlastingActorSheet {
   static DEFAULT_OPTIONS = {
     classes: ["character"],
-    position: { width: 980, height: 720 }
+    position: { width: 980, height: 720 },
+    actions: {
+      rollAction: CharacterSheet.#onRollAction
+    }
   };
+
+  /** Open a live action card in the chat. data-trick="true" starts it as a trick. */
+  static async #onRollAction(event, target) {
+    await createActionCard(this.document, { isTrick: target.dataset.trick === "true" });
+  }
 
   static PARTS = {
     sidebar: { template: T("parts/sidebar.hbs") },

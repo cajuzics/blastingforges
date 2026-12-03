@@ -9,6 +9,7 @@ import CharacterSheet from "./sheets/character-sheet.mjs";
 import CrewSheet from "./sheets/crew-sheet.mjs";
 import BlastingItemSheet from "./sheets/item-sheet.mjs";
 import { registerSettings } from "./settings.mjs";
+import { createActionCard, onRenderChatMessage, registerSocket } from "./chat/action-card.mjs";
 import * as rules from "./rules/rolls.mjs";
 import * as constants from "./rules/constants.mjs";
 
@@ -17,7 +18,7 @@ const { SYSTEM_ID } = constants;
 Hooks.once("init", () => {
   console.log(`${SYSTEM_ID} | Initializing`);
 
-  game.blastingforges = { rules, constants };
+  game.blastingforges = { rules, constants, createActionCard };
 
   CONFIG.Actor.documentClass = BlastingActor;
   CONFIG.Actor.dataModels = { character: CharacterData, crew: CrewData };
@@ -58,6 +59,10 @@ Hooks.once("init", () => {
  * The Crew tab on every character sheet mirrors the crew actor.
  * When a crew changes, re-render the open sheets of its members.
  */
+Hooks.once("ready", () => registerSocket());
+
+Hooks.on("renderChatMessageHTML", (message, html) => onRenderChatMessage(message, html));
+
 Hooks.on("updateActor", (actor) => {
   if (actor.type !== "crew") return;
   for (const member of actor.system.members) {

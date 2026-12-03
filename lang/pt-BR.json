@@ -264,7 +264,70 @@
       }
     },
     "Warn": {
-      "NoCrewPermission": "Você não tem permissão para editar esta turma."
+      "NoCrewPermission": "Você não tem permissão para editar esta turma.",
+      "NeedGM": "Isso precisa de um MJ online (ou do autor do card) para ser aplicado.",
+      "NoCharacter": "Associe um personagem ao seu usuário para ajudar.",
+      "NoPool": "Você não pode gastar desse pool.",
+      "PoolEmpty": "Esse pool está vazio."
+    },
+    "GM": "MJ",
+    "Outcome": {
+      "success": "Sucesso!",
+      "mixed": "Sucesso, com problema",
+      "failure": "Falha, com problema"
+    },
+    "Resource": {
+      "style": "estilo",
+      "trouble": "encrenca",
+      "attitude": "atitude",
+      "bite": "virada"
+    },
+    "Reason": {
+      "trick": "manobra",
+      "dare": "ousadia",
+      "steezey": "Marrento",
+      "refill": "recarga de atitude",
+      "talent": "talento"
+    },
+    "Dare": {
+      "noGain": "— Ousadia: ganho —",
+      "noCost": "— Ousadia: custo —",
+      "gain": {
+        "die": "+1d6",
+        "kick": "+1 estímulo",
+        "clearTrouble": "Limpar 1 encrenca"
+      },
+      "cost": {
+        "bite": "MJ ganha 1 virada",
+        "extraProblem": "Problema extra (você sugere)",
+        "trouble": "Marcar 1 encrenca"
+      }
+    },
+    "Pool": {
+      "attitude": "Atitude",
+      "turbo": "Turbo",
+      "hype": "Hype"
+    },
+    "Card": {
+      "action": "Ação",
+      "trick": "Manobra!",
+      "describe": "O que você tenta fazer?",
+      "diceHint": "Dados na rolagem: vale o maior",
+      "chillDie": "+1d6 Descolado",
+      "remove": "Desfazer e devolver",
+      "spend": "Gastar",
+      "help": "Ajudar com seu personagem",
+      "dare": "Ousadia (uma por rolagem)",
+      "checkIt": "Olha isso!",
+      "roll": "Rolar",
+      "rollAction": "Rolar ação",
+      "problem": "Problema: o MJ escolhe uma chateação ou um capote.",
+      "worseProblem": "Problema (pior, foi manobra): o MJ escolhe.",
+      "useTalent": "Usar talento: marque 1 encrenca para virar 4/5",
+      "talentUsed": "Talento usado: virou 4/5"
+    },
+    "Alert": {
+      "TroubleFull": "{name} marcou a última caixa de encrenca: rolagem de desastre!"
     }
   }
 }

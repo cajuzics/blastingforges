@@ -75,5 +75,18 @@ export const FACTION_KINDS = Object.freeze(["crew", "sponsor", "authority", "cro
 export const FACTION_MIN = -3;
 export const FACTION_MAX = 3;
 
+/** Stable trait keys used by automation (Item system.key). */
+export const TRAIT_KEYS = Object.freeze({
+  skill: "skill", //       The Grit
+  rawTalent: "rawTalent", // The Guts
+  knowHow: "knowHow", //   The Smarts
+  passion: "passion", //   The Heart
+  quirk: "quirk", //       The Chill
+  steezey: "steezey"
+});
+
+/** Traits that let you mark 1 trouble to turn a 1-3 into a 4/5. */
+export const TALENT_TRAITS = Object.freeze(["skill", "rawTalent", "knowHow", "passion", "quirk"]);
+
 /** Game phases controlled by the GM phase HUD. */
 export const PHASES = Object.freeze(["run", "disaster", "cleanup", "downtime"]);

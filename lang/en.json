@@ -1,0 +1,270 @@
+{
+  "TYPES": {
+    "Actor": {
+      "character": "Character",
+      "crew": "Crew"
+    },
+    "Item": {
+      "trait": "Trait",
+      "signature": "Signature Device",
+      "mod": "Mod",
+      "gear": "Gear",
+      "beat": "Beat",
+      "perk": "Perk"
+    }
+  },
+  "BLASTING": {
+    "Sheet": {
+      "Character": "Character Sheet",
+      "Crew": "Crew Sheet",
+      "Item": "Item Sheet"
+    },
+    "Tabs": {
+      "main": "Sheet",
+      "crew": "Crew",
+      "lab": "Lab",
+      "growth": "Growth & Beats",
+      "backpack": "Backpack"
+    },
+    "Personality": {
+      "none": "— Personality —",
+      "grit": {
+        "name": "The Grit",
+        "attitude": "Your grit helps the action: spend boost or kick as needed. Refill 1 attitude whenever you fail an action."
+      },
+      "guts": {
+        "name": "The Guts",
+        "attitude": "Your guts help the action: spend boost or kick as needed. Refill 1 attitude whenever you attempt a trick, even if it fails."
+      },
+      "smarts": {
+        "name": "The Smarts",
+        "attitude": "Your smarts help the action: spend boost or kick as needed. Refill 1 attitude when you or a nearby teammate fails an action."
+      },
+      "heart": {
+        "name": "The Heart",
+        "attitude": "Your heart helps the action: spend boost or kick as needed. Refill 1 attitude when you, or a teammate you help, succeeds."
+      },
+      "chill": {
+        "name": "The Chill",
+        "attitude": "Kick back: +1d6 on all your actions. This bonus can't be shared."
+      }
+    },
+    "Style": "Style",
+    "Trouble": "Trouble",
+    "Attitude": "Attitude",
+    "Turbo": "Turbo",
+    "Boost": "Boost (+1d6)",
+    "Kick": "Kick (+impact)",
+    "Traits": "Traits",
+    "Slams": "Slams",
+    "SuperSlam": "Super slam: clean-up only removes the intensifier",
+    "Super": "Super",
+    "AddSlam": "Add slam",
+    "Hype": "Hype",
+    "CrewStyle": "Crew style",
+    "Fame": "Fame tier",
+    "Fractures": "Fractures",
+    "Factions": "Factions",
+    "FactionUnstable": "Unstable relationship",
+    "Gear": "Gear",
+    "Mods": "Mods",
+    "Universal": "Universal",
+    "Legacy": "Legacy",
+    "Doom": "Doom",
+    "Chronicle": {
+      "title": "Legacy & Doom",
+      "addLegacy": "Add legacy",
+      "addDoom": "Add doom"
+    },
+    "Crew": {
+      "link": "Crew",
+      "none": "— No crew —",
+      "FIELDS": {
+        "motto": {
+          "label": "Motto"
+        },
+        "hangout": {
+          "label": "Hangout"
+        },
+        "brands": {
+          "label": "Brands"
+        },
+        "notes": {
+          "label": "Notes"
+        }
+      }
+    },
+    "Character": {
+      "FIELDS": {
+        "personality": {
+          "label": "Personality"
+        },
+        "details": {
+          "look": {
+            "label": "Look"
+          },
+          "family": {
+            "label": "Family"
+          },
+          "bond": {
+            "label": "Bond"
+          },
+          "vibes": {
+            "label": "Vibes"
+          },
+          "stickers": {
+            "label": "Stickers"
+          },
+          "board": {
+            "label": "Board"
+          },
+          "raygun": {
+            "label": "Raygun"
+          }
+        }
+      }
+    },
+    "Item": {
+      "FIELDS": {
+        "key": {
+          "label": "Identifier",
+          "hint": "Stable id used by automation."
+        },
+        "summary": {
+          "label": "Summary"
+        },
+        "personality": {
+          "label": "Personality"
+        },
+        "specialty": {
+          "label": "Specialty"
+        },
+        "usesPerRun": {
+          "label": "Uses per run"
+        },
+        "function": {
+          "label": "Function"
+        },
+        "looks": {
+          "label": "Looks"
+        },
+        "cost": {
+          "label": "Cost",
+          "lens": {
+            "label": "Lenses"
+          },
+          "coil": {
+            "label": "Coils"
+          },
+          "disc": {
+            "label": "Discs"
+          },
+          "gem": {
+            "label": "Gems"
+          }
+        },
+        "universal": {
+          "label": "Universal"
+        },
+        "installed": {
+          "label": "Installed"
+        },
+        "uses": {
+          "label": "Uses",
+          "value": {
+            "label": "Remaining"
+          },
+          "max": {
+            "label": "Maximum"
+          }
+        },
+        "group": {
+          "label": "Group"
+        },
+        "arc": {
+          "label": "Arc"
+        },
+        "order": {
+          "label": "Order"
+        },
+        "currency": {
+          "label": "Paid with"
+        },
+        "tier": {
+          "label": "Fame tier"
+        }
+      }
+    },
+    "Empty": {
+      "traits": "No traits yet. Drag traits here.",
+      "crew": "Link this character to a crew to see the shared crew sheet here.",
+      "signature": "No signature device yet.",
+      "mods": "No mods yet.",
+      "chronicle": "No legacy or doom yet.",
+      "gear": "No gear yet."
+    },
+    "Stage": {
+      "beats": "The beat shop arrives in a later stage."
+    },
+    "Component": {
+      "lens": "Lenses",
+      "coil": "Coils",
+      "disc": "Discs",
+      "gem": "Gems"
+    },
+    "Brand": {
+      "shredders": {
+        "name": "Shredders"
+      },
+      "hackers": {
+        "name": "Hackers"
+      },
+      "goodKids": {
+        "name": "Good Kids"
+      },
+      "punks": {
+        "name": "Punks"
+      },
+      "partiers": {
+        "name": "Partiers"
+      },
+      "weirdos": {
+        "name": "Weirdos"
+      },
+      "couriers": {
+        "name": "Couriers"
+      },
+      "ultranauts": {
+        "name": "Ultranauts"
+      },
+      "underdogs": {
+        "name": "Underdogs"
+      }
+    },
+    "FactionKind": {
+      "crew": "Crew",
+      "sponsor": "Sponsor",
+      "authority": "Authority",
+      "crowd": "Crowd"
+    },
+    "Settings": {
+      "Phase": {
+        "Name": "Current phase"
+      },
+      "LockByPhase": {
+        "Name": "Lock edits outside their phase",
+        "Hint": "When enabled, players can only change things that belong to the current phase (for example, buying beats only during downtime)."
+      },
+      "UseBite": {
+        "Name": "Use GM bite",
+        "Hint": "Optional rule: the GM gains bite each refresh and spends it on surprises."
+      },
+      "Bite": {
+        "Name": "GM bite"
+      }
+    },
+    "Warn": {
+      "NoCrewPermission": "You don't have permission to edit this crew."
+    }
+  }
+}

@@ -1,0 +1,9 @@
+<div class="bf-item-sheet">
+  <header class="bf-header">
+    <img class="bf-item-img" src="{{item.img}}" alt="{{item.name}}" data-action="editImage" data-edit="img">
+    <input class="bf-name" type="text" name="name" value="{{item.name}}">
+  </header>
+  {{#each flatFields}}
+  {{formGroup field value=value name=name localize=true}}
+  {{/each}}
+</div>

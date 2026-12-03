@@ -1,0 +1,106 @@
+/**
+ * Shared behaviour for the system's actor sheets.
+ *
+ * Array entries (slams, fractures, factions, chronicle) are edited through
+ * inputs carrying `data-array`, `data-index` and `data-key` instead of `name`,
+ * so each change rewrites the whole array in one clean update.
+ *
+ * Inputs carrying `data-crew-path` edit the linked crew actor instead of this one
+ * (used by the Crew tab on character sheets).
+ */
+const { HandlebarsApplicationMixin } = foundry.applications.api;
+const { ActorSheetV2 } = foundry.applications.sheets;
+
+export default class BlastingActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
+  static DEFAULT_OPTIONS = {
+    classes: ["blastingforges", "sheet", "actor"],
+    form: { submitOnChange: true },
+    window: { resizable: true },
+    actions: {
+      arrayAdd: BlastingActorSheet.#onArrayAdd,
+      arrayRemove: BlastingActorSheet.#onArrayRemove,
+      setCounter: BlastingActorSheet.#onSetCounter
+    }
+  };
+
+  /** The document whose arrays/counters a control edits. */
+  _targetFor(element) {
+    return element.closest("[data-crew-scope]") ? this._crewActor : this.document;
+  }
+
+  /** Overridden by the character sheet. */
+  get _crewActor() { return null; }
+
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+    this.element.querySelectorAll("[data-array]").forEach(input => {
+      input.addEventListener("change", this.#onArrayChange.bind(this));
+    });
+    this.element.querySelectorAll("[data-crew-path]").forEach(input => {
+      input.addEventListener("change", this.#onCrewFieldChange.bind(this));
+    });
+  }
+
+  /** Read a value from an input respecting its type. */
+  static _inputValue(input) {
+    if (input.type === "checkbox") return input.checked;
+    if (input.type === "number" || input.dataset.dtype === "Number") return Number(input.value);
+    return input.value;
+  }
+
+  async #onArrayChange(event) {
+    event.stopPropagation();
+    const input = event.currentTarget;
+    const target = this._targetFor(input);
+    if (!target?.isOwner) return;
+    const { array, index, key } = input.dataset;
+    const list = foundry.utils.deepClone(foundry.utils.getProperty(target.system, array));
+    foundry.utils.setProperty(list[Number(index)], key, BlastingActorSheet._inputValue(input));
+    await target.update({ [`system.${array}`]: list });
+  }
+
+  async #onCrewFieldChange(event) {
+    event.stopPropagation();
+    const input = event.currentTarget;
+    const crew = this._crewActor;
+    if (!crew?.isOwner) return ui.notifications.warn("BLASTING.Warn.NoCrewPermission", { localize: true });
+    await crew.update({ [input.dataset.crewPath]: BlastingActorSheet._inputValue(input) });
+  }
+
+  static async #onArrayAdd(event, target) {
+    const doc = this._targetFor(target);
+    if (!doc?.isOwner) return;
+    const array = target.dataset.array;
+    const list = foundry.utils.deepClone(foundry.utils.getProperty(doc.system, array));
+    const entry = target.dataset.template ? JSON.parse(target.dataset.template) : {};
+    list.push(entry);
+    await doc.update({ [`system.${array}`]: list });
+  }
+
+  static async #onArrayRemove(event, target) {
+    const doc = this._targetFor(target);
+    if (!doc?.isOwner) return;
+    const { array, index } = target.dataset;
+    const list = foundry.utils.deepClone(foundry.utils.getProperty(doc.system, array));
+    list.splice(Number(index), 1);
+    await doc.update({ [`system.${array}`]: list });
+  }
+
+  /**
+   * Clicking a box on a track (style, trouble, pools) sets the counter.
+   * Clicking the current last filled box clears it.
+   */
+  static async #onSetCounter(event, target) {
+    const doc = this._targetFor(target);
+    if (!doc?.isOwner) return;
+    const path = target.dataset.path;
+    const n = Number(target.dataset.value);
+    const current = foundry.utils.getProperty(doc, path);
+    await doc.update({ [path]: current === n ? n - 1 : n });
+  }
+
+  /** Build an array of box descriptors for a track. */
+  static track(value, max) {
+    return Array.fromRange(max, 1).map(n => ({ n, filled: n <= value }));
+  }
+}

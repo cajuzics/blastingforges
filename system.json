@@ -1,0 +1,36 @@
+{
+  "id": "blastingforges",
+  "title": "Blasting Forges",
+  "description": "Unofficial system for interdimensional hoverboard teen adventures, compatible with the Slugblaster rules. Requires the rulebook.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "authors": [{ "name": "Caju" }],
+  "esmodules": ["module/blastingforges.mjs"],
+  "styles": ["styles/blastingforges.css"],
+  "languages": [
+    { "lang": "en", "name": "English", "path": "lang/en.json" },
+    { "lang": "pt-BR", "name": "Português (Brasil)", "path": "lang/pt-BR.json" }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "character": { "htmlFields": ["notes"] },
+      "crew": { "htmlFields": ["notes"] }
+    },
+    "Item": {
+      "trait": { "htmlFields": ["summary"] },
+      "signature": { "htmlFields": ["summary", "function"] },
+      "mod": { "htmlFields": ["summary"] },
+      "gear": { "htmlFields": ["summary"] },
+      "beat": { "htmlFields": ["summary"] },
+      "perk": { "htmlFields": ["summary"] }
+    }
+  },
+  "grid": { "distance": 1, "units": "" },
+  "primaryTokenAttribute": "",
+  "url": "https://github.com/cajuzics/blastingforges",
+  "manifest": "",
+  "download": ""
+}

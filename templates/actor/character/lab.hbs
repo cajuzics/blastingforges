@@ -1,0 +1,24 @@
+<section class="tab bf-tab {{tab.cssClass}}" data-group="primary" data-tab="lab">
+  <div class="bf-components">
+    {{#each components}}
+    <label class="bf-component {{key}}">
+      <span>{{localize (concat "BLASTING.Component." key)}}</span>
+      <input type="number" name="system.components.{{key}}" value="{{value}}" min="0">
+    </label>
+    {{/each}}
+  </div>
+  {{#each items.signatures}}
+  <section class="bf-signature">
+    <h3>{{name}}</h3>
+    <div class="bf-function">{{{system.function}}}</div>
+  </section>
+  {{else}}
+  <p class="bf-empty">{{localize "BLASTING.Empty.signature"}}</p>
+  {{/each}}
+  <h3>{{localize "BLASTING.Mods"}}</h3>
+  {{#each items.mods}}
+  <div class="bf-card"><strong>{{name}}</strong>{{#if system.universal}} <span class="bf-badge">{{localize "BLASTING.Universal"}}</span>{{/if}}<div>{{{system.summary}}}</div></div>
+  {{else}}
+  <p class="bf-empty">{{localize "BLASTING.Empty.mods"}}</p>
+  {{/each}}
+</section>

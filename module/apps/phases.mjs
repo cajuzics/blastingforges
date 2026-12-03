@@ -8,6 +8,7 @@ import { endOfRun } from "./crew.mjs";
 import { requestDisasterRolls } from "../chat/disaster-card.mjs";
 import { adjustBite } from "../chat/effects.mjs";
 import { saveTracks, saveChase } from "./tracks.mjs";
+import { resetDowntime } from "./beats.mjs";
 
 const L = key => game.i18n.localize(key);
 const F = (key, data) => game.i18n.format(key, data);
@@ -55,6 +56,8 @@ export async function setPhase(phase) {
   if (phase === "run" && await ask("BLASTING.Phase.askRefresh")) await refresh();
   else if (phase === "disaster" && await ask("BLASTING.Phase.askDisaster")) await requestDisasterRolls();
   else if (phase === "cleanup") await cleanup();
+  // A new downtime: every arc can advance once more and Diligent's bonus comes back.
+  if (phase === "downtime") for (const actor of playerCharacters()) await resetDowntime(actor);
 }
 
 export async function toggleLock() {

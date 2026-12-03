@@ -8,6 +8,9 @@ import * as Tracks from "./tracks.mjs";
 import * as Phases from "./phases.mjs";
 import { adjustBite } from "../chat/effects.mjs";
 import { requestDisasterRolls } from "../chat/disaster-card.mjs";
+import { rollCrewEvent, seasonEpilogue } from "./beats.mjs";
+
+const firstCrew = () => game.actors.find(a => a.type === "crew") ?? null;
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const L = key => game.i18n.localize(key);
@@ -33,6 +36,9 @@ export default class GmHud extends HandlebarsApplicationMixin(ApplicationV2) {
       refresh: () => Phases.refresh(),
       cleanup: () => Phases.cleanup(),
       disaster: () => requestDisasterRolls(),
+      opportunity: () => rollCrewEvent("opportunity", firstCrew()),
+      challenge: () => rollCrewEvent("challenge", firstCrew()),
+      epilogue: () => seasonEpilogue(),
       addTrack: GmHud.#onAddTrack,
       trackBox: GmHud.#onTrackBox,
       trackMark: (event, target) => Tracks.markTrackById(GmHud.#trackId(target), Number(target.dataset.delta)),
@@ -80,6 +86,7 @@ export default class GmHud extends HandlebarsApplicationMixin(ApplicationV2) {
       phases: PHASES.map(p => ({ id: p, label: `BLASTING.Phase.${p}`, icon: PHASE_ICONS[p], active: p === phase })),
       nextPhaseLabel: `BLASTING.Phase.${GM.nextPhase(phase)}`,
       locked: game.settings.get(SYSTEM_ID, "lockByPhase"),
+      isDowntime: phase === "downtime",
       useBite: game.settings.get(SYSTEM_ID, "useBite"),
       bite: game.settings.get(SYSTEM_ID, "bite"),
       tracks,

@@ -348,3 +348,34 @@
 .bf-cleanup-row { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: start; }
 .bf-cleanup-slams { opacity: .8; white-space: nowrap; }
 .bf-cleanup-option { display: flex; gap: 6px; align-items: center; margin: 4px 0; }
+
+/* ---------------------------------------------------------------- */
+/* Growth tab: beat shop and epilogue (stage 8)                      */
+/* ---------------------------------------------------------------- */
+.blastingforges .bf-warning { color: var(--bf-lime); font-weight: bold; }
+.blastingforges .bf-beat-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+.blastingforges .bf-beat-group { background: rgba(0, 0, 0, .25); border-radius: 6px; padding: 6px 8px; }
+.blastingforges .bf-beat-group h4 { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.blastingforges .bf-arc-note { font-weight: normal; color: var(--bf-cream); opacity: .75; font-size: 11px; }
+.blastingforges .bf-beats { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.blastingforges .bf-beat { border-left: 3px solid #555; padding: 2px 0 2px 6px; }
+.blastingforges .bf-beat.available { border-left-color: var(--bf-lime); }
+.blastingforges .bf-beat.bought { opacity: .6; border-left-color: var(--bf-purple-light); }
+.blastingforges .bf-beat-head { display: flex; align-items: center; gap: 6px; }
+.blastingforges .bf-beat-name { flex: 1; }
+.blastingforges .bf-beat-cost { font-weight: bold; white-space: nowrap; }
+.blastingforges .bf-beat-cost.style { color: var(--bf-cream); }
+.blastingforges .bf-beat-cost.trouble { color: var(--bf-red); }
+.blastingforges .bf-beat-buy { width: auto; flex: 0 0 auto; padding: 0 10px; line-height: 22px; font-size: 12px; }
+.blastingforges .bf-beat-summary { margin: 2px 0; font-size: 12px; opacity: .9; }
+.blastingforges .bf-beat-chips { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.blastingforges .bf-chip { display: inline-block; padding: 0 6px; border-radius: 10px; background: rgba(0, 0, 0, .35); font-size: 11px; }
+.blastingforges .bf-chip.chip-doom, .blastingforges .bf-chip.chip-fracture, .blastingforges .bf-chip.chip-slam { color: #ffb3b4; }
+.blastingforges .bf-chip.chip-legacy, .blastingforges .bf-chip.chip-trait { color: var(--bf-lime); }
+
+/* Beat and event chat messages */
+.bf-beat-message h3 { margin: 0 0 .3rem; }
+.bf-beat-message .bf-beat-cost { font-weight: bold; }
+.bf-beat-message ul, .bf-beat-message ol { margin: .2rem 0; padding-left: 1.1rem; }
+.bf-event { border-top: 1px dashed currentColor; margin-top: 4px; padding-top: 4px; }
+.bf-event .bf-or { list-style: none; font-style: italic; opacity: .7; margin-left: -1.1rem; }

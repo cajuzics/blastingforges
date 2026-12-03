@@ -50,6 +50,12 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
       components: new SchemaField(Object.fromEntries(
         COMPONENT_TYPES.map(c => [c, counter()])
       )),
+      /** Downtime beats: one-time beats bought, arcs advanced this downtime, Diligent's bonus used. */
+      beats: new SchemaField({
+        bought: new ArrayField(new StringField()),
+        arcsThisDowntime: new ArrayField(new StringField()),
+        diligentUsed: new BooleanField({ initial: false })
+      }),
       /** Once-per-run uses spent, keyed by trait or ability id. Reset on refresh. */
       perRunUses: new ObjectField(),
       notes: new HTMLField({ initial: "" })

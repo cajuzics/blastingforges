@@ -36,6 +36,11 @@
     <button type="button" data-action="disaster"><i class="fa-solid fa-skull"></i> {{localize "BLASTING.Disaster.requestAll"}}</button>
     <button type="button" data-action="cleanup"><i class="fa-solid fa-broom"></i> {{localize "BLASTING.Cleanup.title"}}</button>
     <button type="button" data-action="addTrack"><i class="fa-solid fa-plus"></i> {{localize "BLASTING.Tracks.add"}}</button>
+    {{#if isDowntime}}
+    <button type="button" data-action="opportunity"><i class="fa-solid fa-star"></i> {{localize "BLASTING.BeatUI.roll.opportunity"}}</button>
+    <button type="button" data-action="challenge"><i class="fa-solid fa-bolt"></i> {{localize "BLASTING.BeatUI.roll.challenge"}}</button>
+    <button type="button" data-action="epilogue"><i class="fa-solid fa-hourglass-end"></i> {{localize "BLASTING.Epilogue.season"}}</button>
+    {{/if}}
     {{#unless chase}}<button type="button" data-action="startChase"><i class="fa-solid fa-person-running"></i> {{localize "BLASTING.Chase.start"}}</button>{{/unless}}
   </div>
   {{/if}}

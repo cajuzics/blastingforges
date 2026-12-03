@@ -6,6 +6,18 @@ import { SYSTEM_ID, TROUBLE_MAX, SOCKET_ACTIONS } from "../rules/constants.mjs";
 import { markTrouble, addSlam } from "../rules/rolls.mjs";
 import { createDisasterCard } from "./disaster-card.mjs";
 import { usesPerRun } from "../rules/traits.mjs";
+import { addFracture } from "../rules/crew.mjs";
+
+/** Remove the `n` most recent chronicle entries of a kind (losing legacy or clearing doom). */
+function dropLatest(chronicle, kind, n) {
+  const out = [...chronicle];
+  for (let left = n; left > 0; left--) {
+    const i = out.findLastIndex(e => e.kind === kind);
+    if (i < 0) break;
+    out.splice(i, 1);
+  }
+  return out;
+}
 
 const SOCKET = `system.${SYSTEM_ID}`;
 
@@ -90,6 +102,7 @@ async function applyResource(actor, e) {
     }
 
     case "legacy":
+      if (e.delta < 0) return actor.update({ "system.chronicle": dropLatest(s.chronicle, "legacy", -e.delta) });
       return actor.update({
         "system.chronicle": [...s.chronicle, { kind: "legacy", text: e.text ?? "", earnedAt: Date.now() }]
       });
@@ -98,8 +111,22 @@ async function applyResource(actor, e) {
       return actor.update({ "system.style.value": Math.max(0, s.style.value + e.delta) });
 
     case "doom":
+      if (e.delta < 0) return actor.update({ "system.chronicle": dropLatest(s.chronicle, "doom", -e.delta) });
       return actor.update({
         "system.chronicle": [...s.chronicle, { kind: "doom", text: e.text, earnedAt: Date.now() }]
       });
+
+    case "fracture": {
+      // Crew fractures: mend the most recent ones, or add one (a full crew breaks up).
+      if (e.delta < 0) return actor.update({ "system.fractures": s.fractures.slice(0, Math.max(0, s.fractures.length + e.delta)) });
+      const r = addFracture(s.fractures, e.text, s.fractureSlots);
+      if (!r.breakUp) return actor.update({ "system.fractures": r.fractures });
+      const doom = e.text || game.i18n.localize("BLASTING.CrewUI.breakUpDoom");
+      await applyEffects(s.members.map(m => ({ actorUuid: m.uuid, resource: "doom", text: doom, reason: "fracture" })));
+      return ChatMessage.create({
+        speaker: ChatMessage.getSpeaker({ actor }),
+        content: `<div class="bf-trait-message"><h3><i class="fa-solid fa-heart-crack"></i> ${foundry.utils.escapeHTML(game.i18n.localize("BLASTING.CrewUI.breakUpTitle"))}</h3><p>${foundry.utils.escapeHTML(game.i18n.localize("BLASTING.CrewUI.breakUpMessage"))}</p></div>`
+      });
+    }
   }
 }

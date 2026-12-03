@@ -1,0 +1,8 @@
+<section class="tab bf-tab {{tab.cssClass}}" data-group="primary" data-tab="backpack">
+  <h3>{{localize "BLASTING.Gear"}}</h3>
+  {{#each items.gear}}
+  <div class="bf-card"><strong>{{name}}</strong><div>{{{system.summary}}}</div></div>
+  {{else}}
+  <p class="bf-empty">{{localize "BLASTING.Empty.gear"}}</p>
+  {{/each}}
+</section>

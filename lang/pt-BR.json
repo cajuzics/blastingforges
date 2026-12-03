@@ -1,0 +1,270 @@
+{
+  "TYPES": {
+    "Actor": {
+      "character": "Personagem",
+      "crew": "Turma"
+    },
+    "Item": {
+      "trait": "Traço",
+      "signature": "Dispositivo de Singularidade",
+      "mod": "Mod",
+      "gear": "Equipamento",
+      "beat": "Batida",
+      "perk": "Vantagem"
+    }
+  },
+  "BLASTING": {
+    "Sheet": {
+      "Character": "Ficha de Personagem",
+      "Crew": "Ficha de Turma",
+      "Item": "Ficha de Item"
+    },
+    "Tabs": {
+      "main": "Ficha",
+      "crew": "Turma",
+      "lab": "Laboratório",
+      "growth": "Crescimento e Batidas",
+      "backpack": "Mochila"
+    },
+    "Personality": {
+      "none": "— Personalidade —",
+      "grit": {
+        "name": "O Durão",
+        "attitude": "Sua resistência ajuda na ação: gaste impulso ou estímulo quando precisar. Recupere 1 de atitude sempre que falhar em uma ação."
+      },
+      "guts": {
+        "name": "O Valente",
+        "attitude": "Sua coragem ajuda na ação: gaste impulso ou estímulo quando precisar. Recupere 1 de atitude sempre que tentar uma manobra, mesmo se falhar."
+      },
+      "smarts": {
+        "name": "O Sagaz",
+        "attitude": "Sua sagacidade ajuda na ação: gaste impulso ou estímulo quando precisar. Recupere 1 de atitude quando você ou um colega próximo falhar em uma ação."
+      },
+      "heart": {
+        "name": "O Coração",
+        "attitude": "Seu coração ajuda na ação: gaste impulso ou estímulo quando precisar. Recupere 1 de atitude quando você, ou um colega que você ajuda, tiver sucesso."
+      },
+      "chill": {
+        "name": "O Descolado",
+        "attitude": "Relaxa: +1d6 em todas as suas ações. Esse bônus não pode ser compartilhado."
+      }
+    },
+    "Style": "Estilo",
+    "Trouble": "Encrenca",
+    "Attitude": "Atitude",
+    "Turbo": "Turbo",
+    "Boost": "Impulso (+1d6)",
+    "Kick": "Estímulo (+impacto)",
+    "Traits": "Traços",
+    "Slams": "Capotes",
+    "SuperSlam": "Super capote: a limpeza só remove o \"super\"",
+    "Super": "Super",
+    "AddSlam": "Adicionar capote",
+    "Hype": "Hype",
+    "CrewStyle": "Estilo de turma",
+    "Fame": "Nível de fama",
+    "Fractures": "Fraturas",
+    "Factions": "Facções",
+    "FactionUnstable": "Relação instável",
+    "Gear": "Equipamento",
+    "Mods": "Mods",
+    "Universal": "Universal",
+    "Legacy": "Legado",
+    "Doom": "Desgraça",
+    "Chronicle": {
+      "title": "Legado e Desgraça",
+      "addLegacy": "Adicionar legado",
+      "addDoom": "Adicionar desgraça"
+    },
+    "Crew": {
+      "link": "Turma",
+      "none": "— Sem turma —",
+      "FIELDS": {
+        "motto": {
+          "label": "Lema"
+        },
+        "hangout": {
+          "label": "Ponto de encontro"
+        },
+        "brands": {
+          "label": "Marcas"
+        },
+        "notes": {
+          "label": "Notas"
+        }
+      }
+    },
+    "Character": {
+      "FIELDS": {
+        "personality": {
+          "label": "Personalidade"
+        },
+        "details": {
+          "look": {
+            "label": "Aparência"
+          },
+          "family": {
+            "label": "Família"
+          },
+          "bond": {
+            "label": "Vínculo"
+          },
+          "vibes": {
+            "label": "Vibes"
+          },
+          "stickers": {
+            "label": "Adesivos"
+          },
+          "board": {
+            "label": "Prancha"
+          },
+          "raygun": {
+            "label": "Arma de raios"
+          }
+        }
+      }
+    },
+    "Item": {
+      "FIELDS": {
+        "key": {
+          "label": "Identificador",
+          "hint": "Id fixo usado pela automação."
+        },
+        "summary": {
+          "label": "Resumo"
+        },
+        "personality": {
+          "label": "Personalidade"
+        },
+        "specialty": {
+          "label": "Especialidade"
+        },
+        "usesPerRun": {
+          "label": "Usos por rolé"
+        },
+        "function": {
+          "label": "Função"
+        },
+        "looks": {
+          "label": "Aparência"
+        },
+        "cost": {
+          "label": "Custo",
+          "lens": {
+            "label": "Lentes"
+          },
+          "coil": {
+            "label": "Bobinas"
+          },
+          "disc": {
+            "label": "Discos"
+          },
+          "gem": {
+            "label": "Gemas"
+          }
+        },
+        "universal": {
+          "label": "Universal"
+        },
+        "installed": {
+          "label": "Instalado"
+        },
+        "uses": {
+          "label": "Usos",
+          "value": {
+            "label": "Restantes"
+          },
+          "max": {
+            "label": "Máximo"
+          }
+        },
+        "group": {
+          "label": "Grupo"
+        },
+        "arc": {
+          "label": "Arco"
+        },
+        "order": {
+          "label": "Ordem"
+        },
+        "currency": {
+          "label": "Pago com"
+        },
+        "tier": {
+          "label": "Nível de fama"
+        }
+      }
+    },
+    "Empty": {
+      "traits": "Nenhum traço ainda. Arraste traços para cá.",
+      "crew": "Ligue este personagem a uma turma para ver a ficha compartilhada aqui.",
+      "signature": "Nenhum dispositivo de singularidade ainda.",
+      "mods": "Nenhum mod ainda.",
+      "chronicle": "Nenhum legado ou desgraça ainda.",
+      "gear": "Nenhum equipamento ainda."
+    },
+    "Stage": {
+      "beats": "A loja de batidas chega numa etapa seguinte."
+    },
+    "Component": {
+      "lens": "Lentes",
+      "coil": "Bobinas",
+      "disc": "Discos",
+      "gem": "Gemas"
+    },
+    "Brand": {
+      "shredders": {
+        "name": "Destruidores"
+      },
+      "hackers": {
+        "name": "Hackers"
+      },
+      "goodKids": {
+        "name": "Bonzinhos"
+      },
+      "punks": {
+        "name": "Punks"
+      },
+      "partiers": {
+        "name": "Festeiros"
+      },
+      "weirdos": {
+        "name": "Esquisitos"
+      },
+      "couriers": {
+        "name": "Entregadores"
+      },
+      "ultranauts": {
+        "name": "Ultranautas"
+      },
+      "underdogs": {
+        "name": "Azarões"
+      }
+    },
+    "FactionKind": {
+      "crew": "Turma",
+      "sponsor": "Patrocinador",
+      "authority": "Autoridade",
+      "crowd": "Multidão"
+    },
+    "Settings": {
+      "Phase": {
+        "Name": "Fase atual"
+      },
+      "LockByPhase": {
+        "Name": "Bloquear edições fora da fase",
+        "Hint": "Quando ativo, jogadores só podem mudar o que pertence à fase atual (por exemplo, comprar batidas só no intervalo)."
+      },
+      "UseBite": {
+        "Name": "Usar virada do MJ",
+        "Hint": "Regra opcional: o MJ ganha virada a cada recarga e gasta em surpresas."
+      },
+      "Bite": {
+        "Name": "Virada do MJ"
+      }
+    },
+    "Warn": {
+      "NoCrewPermission": "Você não tem permissão para editar esta turma."
+    }
+  }
+}

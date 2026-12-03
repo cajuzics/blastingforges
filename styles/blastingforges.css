@@ -1,0 +1,110 @@
+/*
+ * Blasting Forges — provisional styles.
+ * Palette and layout follow the Illustrator screens; final art, fonts and icons arrive in stage 10.
+ */
+.blastingforges {
+  --bf-black: #0b0b0b;
+  --bf-purple: #7a45a8;
+  --bf-purple-light: #9a63c9;
+  --bf-lime: #c8f02a;
+  --bf-cream: #f4f1ea;
+  --bf-red: #e5383b;
+  --bf-text: #f4f1ea;
+}
+
+.blastingforges.sheet.actor .window-content {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  grid-template-rows: auto 1fr;
+  padding: 0;
+  background: var(--bf-purple);
+  color: var(--bf-text);
+  overflow: hidden;
+}
+.blastingforges.sheet.actor.crew .window-content { display: block; overflow: auto; }
+
+/* Left column (persistent across tabs) */
+.blastingforges .bf-sidebar {
+  grid-row: 1 / span 2;
+  background: var(--bf-black);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+.blastingforges .bf-portrait {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: none;
+  transform: rotate(-2deg);
+  cursor: pointer;
+}
+.blastingforges .bf-personality select { width: 100%; font-weight: bold; color: var(--bf-lime); background: transparent; border-color: var(--bf-purple); }
+.blastingforges .bf-personality option { color: initial; }
+.blastingforges .bf-attitude-rule { font-size: 12px; line-height: 1.35; margin: 6px 0 0; }
+
+.blastingforges h3, .blastingforges h4 { color: var(--bf-lime); border: none; margin: 8px 0 4px; }
+.blastingforges .bf-boxes { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.blastingforges .bf-counter-input { width: 56px; margin-top: 4px; }
+
+/* Track boxes */
+.blastingforges .bf-box { display: inline-block; width: 18px; height: 18px; background: #333; cursor: pointer; }
+.blastingforges .bf-box.diamond { transform: rotate(45deg) scale(0.8); border-radius: 3px; }
+.blastingforges .bf-box.diamond.filled { background: var(--bf-cream); }
+.blastingforges .bf-box.triangle { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.blastingforges .bf-box.triangle.filled { background: var(--bf-red); }
+.blastingforges .bf-box.die { width: 34px; height: 34px; border-radius: 8px; background: rgba(255,255,255,.2); }
+.blastingforges .bf-box.die.filled { background: var(--bf-cream); }
+.blastingforges .bf-box.kick { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.2); }
+.blastingforges .bf-box.kick.filled { background: var(--bf-cream); }
+.blastingforges .bf-overflow { color: var(--bf-cream); font-weight: bold; }
+.blastingforges .bf-infinite { font-size: 22px; color: var(--bf-cream); }
+
+/* Tabs */
+.blastingforges nav.tabs { grid-column: 2; background: var(--bf-black); padding: 4px 12px; gap: 12px; }
+.blastingforges nav.tabs a { color: var(--bf-cream); text-transform: uppercase; letter-spacing: .08em; }
+.blastingforges nav.tabs a.active { color: var(--bf-lime); text-shadow: none; }
+.blastingforges .bf-tab { grid-column: 2; padding: 16px 20px; overflow-y: auto; }
+
+/* Header */
+.blastingforges .bf-chronicle { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; font-size: 18px; }
+.blastingforges .bf-chronicle .legacy i { color: var(--bf-cream); }
+.blastingforges .bf-chronicle .doom i { color: var(--bf-black); }
+.blastingforges .bf-chronicle a { font-size: 12px; opacity: .6; }
+.blastingforges .bf-name { font-size: 48px; height: auto; font-weight: 900; color: var(--bf-lime); background: transparent; border: none; text-transform: uppercase; }
+.blastingforges .bf-crew-tag { display: inline-block; background: var(--bf-black); color: var(--bf-purple-light); padding: 2px 10px; letter-spacing: .25em; text-transform: uppercase; }
+
+.blastingforges .bf-details { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 16px; margin: 16px 0; }
+.blastingforges .bf-details label span, .blastingforges .bf-crew-stats span { display: block; color: var(--bf-lime); font-weight: bold; font-size: 12px; text-transform: uppercase; }
+.blastingforges input[type="text"], .blastingforges input[type="number"], .blastingforges select { color: inherit; background: rgba(0,0,0,.15); border-color: rgba(255,255,255,.2); }
+
+.blastingforges .bf-pools { display: flex; gap: 32px; margin: 8px 0 16px; }
+.blastingforges .bf-pool { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.blastingforges .bf-pool h4 { width: 100%; }
+
+.blastingforges .bf-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.blastingforges .bf-card { background: var(--bf-purple-light); padding: 8px 12px; margin-bottom: 8px; }
+.blastingforges .bf-slam { display: flex; gap: 6px; align-items: center; background: var(--bf-cream); color: var(--bf-black); padding: 4px 8px; margin-bottom: 6px; transform: rotate(-1deg); }
+.blastingforges .bf-slam input[type="text"] { color: var(--bf-black); font-weight: bold; text-transform: uppercase; background: transparent; border: none; }
+.blastingforges .bf-slam.is-super .bf-super { background: var(--bf-red); color: white; border-radius: 10px; padding: 0 6px; }
+.blastingforges .bf-add { display: inline-block; margin-top: 4px; color: var(--bf-lime); }
+.blastingforges .bf-empty, .blastingforges .bf-note { opacity: .7; font-style: italic; }
+.blastingforges .bf-badge { background: var(--bf-black); color: white; font-size: 10px; padding: 1px 6px; }
+
+.blastingforges .bf-components { display: flex; gap: 20px; margin-bottom: 12px; }
+.blastingforges .bf-components input { width: 56px; }
+.blastingforges .bf-balances { display: flex; gap: 24px; margin-bottom: 12px; }
+.blastingforges .bf-chronicle-row, .blastingforges .bf-faction { display: flex; gap: 6px; align-items: center; margin-bottom: 4px; }
+.blastingforges .bf-faction input[type="number"] { width: 50px; }
+
+/* Crew */
+.blastingforges .bf-crew-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0; }
+.blastingforges .bf-members img { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--bf-cream); }
+.blastingforges .bf-crew-sheet { padding: 16px 20px; }
+.blastingforges .bf-crew-link { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
+
+/* Item */
+.blastingforges.sheet.item .bf-item-img { width: 64px; height: 64px; }
+.blastingforges.sheet.item .bf-name { font-size: 24px; color: inherit; }

@@ -1,0 +1,32 @@
+<aside class="bf-sidebar">
+  <img class="bf-portrait" src="{{document.img}}" alt="{{document.name}}" data-action="editImage" data-edit="img">
+
+  <div class="bf-personality">
+    <select name="system.personality" aria-label="{{localize 'BLASTING.Character.FIELDS.personality.label'}}">
+      {{selectOptions personalityChoices selected=system.personality blank="BLASTING.Personality.none" localize=true}}
+    </select>
+    {{#if personalityKey}}
+    <p class="bf-attitude-rule">{{localize (concat "BLASTING.Personality." personalityKey ".attitude")}}</p>
+    {{/if}}
+  </div>
+
+  <div class="bf-track bf-style">
+    <h4>{{localize "BLASTING.Style"}}</h4>
+    <div class="bf-boxes">
+      {{#each style.boxes}}
+      <a class="bf-box diamond {{#if filled}}filled{{/if}}" data-action="setCounter" data-path="system.style.value" data-value="{{n}}"></a>
+      {{/each}}
+      {{#if style.overflow}}<span class="bf-overflow">+{{style.overflow}}</span>{{/if}}
+    </div>
+    <input type="number" name="system.style.value" value="{{system.style.value}}" min="0" class="bf-counter-input">
+  </div>
+
+  <div class="bf-track bf-trouble">
+    <h4>{{localize "BLASTING.Trouble"}}</h4>
+    <div class="bf-boxes">
+      {{#each trouble}}
+      <a class="bf-box triangle {{#if filled}}filled{{/if}}" data-action="setCounter" data-path="system.trouble.value" data-value="{{n}}"></a>
+      {{/each}}
+    </div>
+  </div>
+</aside>

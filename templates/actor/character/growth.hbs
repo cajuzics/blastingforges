@@ -1,0 +1,21 @@
+<section class="tab bf-tab {{tab.cssClass}}" data-group="primary" data-tab="growth">
+  <div class="bf-balances">
+    <span>{{localize "BLASTING.Style"}}: <strong>{{system.style.value}}</strong></span>
+    <span>{{localize "BLASTING.Trouble"}}: <strong>{{system.trouble.value}}</strong></span>
+    {{#if crew}}<span>{{localize "BLASTING.CrewStyle"}}: <strong>{{crew.system.style.value}}</strong></span>{{/if}}
+  </div>
+  <h3>{{localize "BLASTING.Chronicle.title"}}</h3>
+  {{#each chronicle}}
+  <div class="bf-chronicle-row">
+    <select data-array="chronicle" data-index="{{index}}" data-key="kind">
+      <option value="legacy" {{#if isLegacy}}selected{{/if}}>{{localize "BLASTING.Legacy"}}</option>
+      <option value="doom" {{#unless isLegacy}}selected{{/unless}}>{{localize "BLASTING.Doom"}}</option>
+    </select>
+    <input type="text" data-array="chronicle" data-index="{{index}}" data-key="text" value="{{text}}">
+    <a data-action="arrayRemove" data-array="chronicle" data-index="{{index}}"><i class="fa-solid fa-xmark"></i></a>
+  </div>
+  {{else}}
+  <p class="bf-empty">{{localize "BLASTING.Empty.chronicle"}}</p>
+  {{/each}}
+  <p class="bf-note">{{localize "BLASTING.Stage.beats"}}</p>
+</section>

@@ -258,3 +258,93 @@
 .blastingforges .bf-perk header strong { flex: 1; }
 .blastingforges .bf-members { display: flex; align-items: center; gap: 0.3rem; flex-wrap: wrap; }
 .bf-crew-message h3 { margin: 0 0 0.3rem; }
+
+/* ---------------------------------------------------------------- */
+/* GM HUD: phases, bite, tracks, chase (stage 7)                     */
+/* ---------------------------------------------------------------- */
+#bf-gm-hud {
+  position: fixed;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 70;
+  max-width: min(720px, calc(100vw - 32px));
+  pointer-events: auto;
+  font-size: 13px;
+}
+#bf-gm-hud .bf-hud-inner {
+  background: var(--bf-black);
+  color: var(--bf-cream);
+  border: 2px solid var(--bf-purple);
+  border-radius: 6px;
+  padding: 6px 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .5);
+}
+#bf-gm-hud button {
+  width: auto; line-height: 1.4; min-height: 0; margin: 0;
+  padding: 2px 8px; font-size: 12px;
+  background: #1c1c1c; color: var(--bf-cream);
+  border: 1px solid var(--bf-purple); border-radius: 4px; cursor: pointer;
+}
+#bf-gm-hud button:hover { border-color: var(--bf-lime); }
+#bf-gm-hud .bf-hud-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+#bf-gm-hud .bf-phases { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; flex: 1; }
+#bf-gm-hud .bf-phase > * {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px;
+  border-radius: 4px; color: #9a9a9a; text-transform: uppercase; letter-spacing: .06em; font-size: 11px;
+}
+#bf-gm-hud .bf-phase.active > * { background: var(--bf-lime); color: var(--bf-black); font-weight: bold; border-color: var(--bf-lime); }
+#bf-gm-hud .bf-hud-icon { background: transparent; border-color: transparent; padding: 2px 5px; }
+#bf-gm-hud .bf-hud-icon.on { color: var(--bf-lime); }
+#bf-gm-hud .bf-bite { display: inline-flex; align-items: center; gap: 4px; color: var(--bf-lime); }
+#bf-gm-hud .bf-bite button { padding: 0 6px; }
+#bf-gm-hud .bf-hud-hint { margin: 4px 0; font-size: 11px; color: #bdbdbd; font-style: italic; }
+#bf-gm-hud .bf-hud-actions { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
+#bf-gm-hud .bf-card-label { text-transform: uppercase; letter-spacing: .08em; font-size: 11px; color: var(--bf-lime); }
+
+#bf-gm-hud .bf-tracks { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+#bf-gm-hud .bf-track { display: flex; align-items: center; gap: 6px; }
+#bf-gm-hud .bf-track.hidden-track { opacity: .55; }
+#bf-gm-hud .bf-track-name { min-width: 120px; font-weight: bold; }
+#bf-gm-hud .bf-track-boxes { display: inline-flex; gap: 3px; flex: 1; flex-wrap: wrap; }
+#bf-gm-hud .bf-box {
+  display: inline-block; width: 16px; height: 16px; padding: 0; min-height: 0;
+  background: #333; border: 1px solid #555; border-radius: 3px;
+}
+#bf-gm-hud .kind-progress .bf-box.marked { background: var(--bf-lime); border-color: var(--bf-lime); }
+#bf-gm-hud .kind-danger .bf-box.marked { background: var(--bf-red); border-color: var(--bf-red); }
+#bf-gm-hud .bf-track.full .bf-track-name { color: var(--bf-lime); }
+#bf-gm-hud .bf-track.kind-danger.full .bf-track-name { color: var(--bf-red); }
+#bf-gm-hud .bf-track-tools { display: inline-flex; gap: 2px; }
+#bf-gm-hud .bf-track-tools button { padding: 0 5px; }
+
+#bf-gm-hud .bf-chase { border-top: 1px dashed var(--bf-purple); margin-top: 4px; padding-top: 4px; }
+#bf-gm-hud .bf-chase header { display: flex; align-items: center; gap: 8px; }
+#bf-gm-hud .bf-chase header .bf-hud-icon { margin-left: auto; }
+#bf-gm-hud .bf-chase-stakes { margin: 2px 0; font-size: 12px; }
+#bf-gm-hud .bf-chase-result { text-transform: uppercase; }
+#bf-gm-hud .result-escaped .bf-chase-result { color: var(--bf-lime); }
+#bf-gm-hud .result-caught .bf-chase-result { color: var(--bf-red); }
+#bf-gm-hud .bf-checkpoints { display: flex; align-items: center; gap: 4px; list-style: none; margin: 4px 0; padding: 0; flex-wrap: wrap; }
+#bf-gm-hud .bf-checkpoint > * {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; padding: 0; border-radius: 50%;
+  background: #222; border: 1px solid #555; font-weight: bold;
+}
+#bf-gm-hud .bf-checkpoint.crossed > * { background: var(--bf-purple); border-color: var(--bf-purple-light); }
+#bf-gm-hud .bf-checkpoint.next > * { border: 2px solid var(--bf-lime); }
+#bf-gm-hud .bf-finish { color: var(--bf-lime); font-size: 16px; margin-left: 4px; }
+
+/* GM chat messages and track buttons on action cards */
+.bf-gm-message h3 { margin: 0 0 .3rem; }
+.bf-gm-message ul { margin: 0; padding-left: 1.1rem; }
+.bf-card-tracks { margin-top: 6px; padding-top: 4px; border-top: 1px dashed currentColor; }
+.bf-card-tracks .bf-gm-buttons { display: flex; flex-wrap: wrap; gap: 4px; }
+.bf-card-tracks button { width: auto; flex: 0 1 auto; font-size: 12px; }
+.bf-card-tracks button.kind-danger { border-color: var(--bf-red, #e5383b); }
+
+/* Clean-up dialog */
+.bf-cleanup-list { display: flex; flex-direction: column; gap: 6px; margin: 6px 0; max-height: 50vh; overflow: auto; }
+.bf-cleanup-row { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: start; }
+.bf-cleanup-slams { opacity: .8; white-space: nowrap; }
+.bf-cleanup-option { display: flex; gap: 6px; align-items: center; margin: 4px 0; }

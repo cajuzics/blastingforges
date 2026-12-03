@@ -4,6 +4,7 @@ import { openTraitPicker, useTrait } from "../apps/traits.mjs";
 import * as Lab from "../apps/lab.mjs";
 import * as CrewUI from "../apps/crew.mjs";
 import { SYSTEM_ID, PERSONALITIES, BRANDS, FACTION_KINDS, COMPONENT_TYPES } from "../rules/constants.mjs";
+import { PHASE_TABS } from "../rules/gm.mjs";
 
 const T = path => `systems/${SYSTEM_ID}/templates/actor/${path}`;
 
@@ -120,6 +121,13 @@ export default class CharacterSheet extends BlastingActorSheet {
       labelPrefix: "BLASTING.Tabs"
     }
   };
+
+  constructor(options = {}) {
+    super(options);
+    // Open on the tab that fits the current phase; every tab stays navigable.
+    const phase = game.settings.get(SYSTEM_ID, "phase");
+    if (PHASE_TABS[phase]) this.tabGroups.primary = PHASE_TABS[phase];
+  }
 
   get _crewActor() {
     return this.document.crew;

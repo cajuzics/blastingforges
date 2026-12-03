@@ -30,23 +30,28 @@
       "none": "— Personalidade —",
       "grit": {
         "name": "O Durão",
-        "attitude": "Sua resistência ajuda na ação: gaste impulso ou estímulo quando precisar. Recupere 1 de atitude sempre que falhar em uma ação."
+        "attitude": "Sua resistência ajuda na ação: gaste impulso ou estímulo quando precisar. Recupere 1 de atitude sempre que falhar em uma ação.",
+        "styleBonus": "Mostrou resistência ou foco."
       },
       "guts": {
         "name": "O Valente",
-        "attitude": "Sua coragem ajuda na ação: gaste impulso ou estímulo quando precisar. Recupere 1 de atitude sempre que tentar uma manobra, mesmo se falhar."
+        "attitude": "Sua coragem ajuda na ação: gaste impulso ou estímulo quando precisar. Recupere 1 de atitude sempre que tentar uma manobra, mesmo se falhar.",
+        "styleBonus": "Mostrou ousadia ou gosto pelo risco."
       },
       "smarts": {
         "name": "O Sagaz",
-        "attitude": "Sua sagacidade ajuda na ação: gaste impulso ou estímulo quando precisar. Recupere 1 de atitude quando você ou um colega próximo falhar em uma ação."
+        "attitude": "Sua sagacidade ajuda na ação: gaste impulso ou estímulo quando precisar. Recupere 1 de atitude quando você ou um colega próximo falhar em uma ação.",
+        "styleBonus": "Mostrou curiosidade ou criatividade."
       },
       "heart": {
         "name": "O Coração",
-        "attitude": "Seu coração ajuda na ação: gaste impulso ou estímulo quando precisar. Recupere 1 de atitude quando você, ou um colega que você ajuda, tiver sucesso."
+        "attitude": "Seu coração ajuda na ação: gaste impulso ou estímulo quando precisar. Recupere 1 de atitude quando você, ou um colega que você ajuda, tiver sucesso.",
+        "styleBonus": "Mostrou paixão ou empatia."
       },
       "chill": {
         "name": "O Descolado",
-        "attitude": "Relaxa: +1d6 em todas as suas ações. Esse bônus não pode ser compartilhado."
+        "attitude": "Relaxa: +1d6 em todas as suas ações. Esse bônus não pode ser compartilhado.",
+        "styleBonus": "Mostrou leveza ou fluidez."
       }
     },
     "Style": "Estilo",
@@ -285,6 +290,10 @@
       },
       "Bite": {
         "Name": "Virada do MJ"
+      },
+      "ShowHud": {
+        "Name": "Mostrar HUD de fases",
+        "Hint": "Fases, virada, trilhas e perseguições no topo da tela."
       }
     },
     "Warn": {
@@ -1246,7 +1255,92 @@
         "fourFactions": "Quatro facções se afastam do neutro",
         "thirdBrand": "Ganhe uma terceira marca",
         "hype": "+1 de hype"
+      },
+      "lockedByPhase": "Fama e vantagens se compram na limpeza ou no intervalo (trava de fase ligada)."
+    },
+    "Phase": {
+      "run": "Rolé",
+      "disaster": "Desastre",
+      "cleanup": "Limpeza",
+      "downtime": "Intervalo",
+      "hint": {
+        "run": "Recarregue e partiu! Sobreviva aos problemas, mande manobras, ganhe estilo.",
+        "disaster": "Quem acumulou encrenca demais faz a rolagem de desastre.",
+        "cleanup": "Bônus de estilo, limpar capotes, mudar facções.",
+        "downtime": "Escola, tarefas, sentimentos. Gaste estilo e encrenca em batidas."
+      },
+      "next": "Próxima fase",
+      "locked": "Trava de fase ligada: jogadores só mudam o que pertence a esta fase",
+      "unlocked": "Trava de fase desligada",
+      "changed": "Fase: {phase}",
+      "justChange": "Só mudar a fase",
+      "askRefresh": "Começar o rolé com Recarregar? Atitude, turbo, hype e usos por rolé dos traços voltam, e você ganha virada.",
+      "askDisaster": "Pedir agora a rolagem de desastre de todos os personagens?"
+    },
+    "Hud": {
+      "toggle": "Mostrar ou esconder detalhes"
+    },
+    "Refresh": {
+      "title": "Recarregar",
+      "pools": "Atitude e turbo recarregados para {n} personagens",
+      "hype": "Hype da turma recarregado",
+      "traits": "Usos por rolé dos traços zerados",
+      "bite": "MJ ganha {n} de virada"
+    },
+    "Cleanup": {
+      "title": "Limpeza",
+      "hint": "Marque quem mostrou sua personalidade neste rolé (+1 estilo). Capotes somem; supercapotes só perdem o “super”.",
+      "noPersonality": "Sem personalidade escolhida",
+      "noCharacters": "Nenhum personagem de jogador.",
+      "slams": "{n} capotes",
+      "brands": "Depois, conferir os bônus de marca de cada turma",
+      "tracks": "Limpar trilhas e perseguição",
+      "run": "Fazer limpeza",
+      "cleared": "{n} capotes limpos",
+      "superLeft": "{n} supercapote(s) virou(aram) capote normal",
+      "bonusGained": "+{n} estilo (personalidade)",
+      "factions": "Lembrete: mude as facções na ficha da turma."
+    },
+    "Tracks": {
+      "title": "Trilhas",
+      "add": "Nova trilha",
+      "edit": "Editar trilha",
+      "delete": "Apagar trilha",
+      "name": "Nome",
+      "kindLabel": "Tipo",
+      "size": "Tamanho",
+      "sizeHint": "Uma trilha de 4 a 6 é um bom ritmo. As próximas da cena podem ser medidas em relação à primeira.",
+      "visible": "Visível para jogadores",
+      "kind": {
+        "progress": "Progresso",
+        "danger": "Perigo"
+      },
+      "filled": {
+        "progress": "{name}: conseguiram!",
+        "danger": "{name}: o perigo chegou!"
       }
+    },
+    "Chase": {
+      "title": "Perseguição",
+      "start": "Começar perseguição",
+      "hint": "Defina a linha de chegada, 3 a 5 pontos de controle e uma trilha de perigo de 3 a 5. Se o perigo encher, eles perdem.",
+      "finish": "Linha de chegada",
+      "finishPlaceholder": "o portal, o ponto da turma, uma zona fina…",
+      "stakes": "O que está em jogo",
+      "stakesPlaceholder": "dois capotes, perder o prêmio, rolagens de desastre…",
+      "checkpoints": "Pontos de controle",
+      "danger": "Perigo",
+      "course": "{n} pontos de controle, trilha de perigo de {d}",
+      "started": "Começou a perseguir vocês! Para onde vão?",
+      "cross": "Passar ponto de controle",
+      "crossSlow": "Passar devagar (+1 perigo)",
+      "crossHere": "Passar ponto de controle",
+      "addCheckpoint": "Mais um ponto",
+      "checkpointN": "Ponto de controle {n}",
+      "checkpointPlaceholder": "chão de vidro barulhento, um buraco na cerca…",
+      "end": "Encerrar perseguição",
+      "escaped": "Escaparam!",
+      "caught": "Pegos!"
     }
   }
 }

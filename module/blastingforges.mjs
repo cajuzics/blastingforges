@@ -17,6 +17,10 @@ import * as traits from "./rules/traits.mjs";
 import * as devices from "./rules/devices.mjs";
 import * as lab from "./apps/lab.mjs";
 import * as rules from "./rules/rolls.mjs";
+import * as gm from "./rules/gm.mjs";
+import * as phases from "./apps/phases.mjs";
+import * as tracks from "./apps/tracks.mjs";
+import GmHud from "./apps/gm-hud.mjs";
 import * as constants from "./rules/constants.mjs";
 
 const { SYSTEM_ID } = constants;
@@ -25,7 +29,7 @@ Hooks.once("init", () => {
   console.log(`${SYSTEM_ID} | Initializing`);
 
   game.blastingforges = {
-    rules, constants, traits, devices, lab,
+    rules, constants, traits, devices, lab, gm, phases, tracks, hud: null,
     createActionCard, createDisasterCard, requestDisasterRolls,
     openTraitPicker, resetTraitUses, traitItemData
   };
@@ -63,7 +67,8 @@ Hooks.once("init", () => {
   });
 
   foundry.applications.handlebars.loadTemplates([
-    `systems/${SYSTEM_ID}/templates/actor/parts/crew-body.hbs`
+    `systems/${SYSTEM_ID}/templates/actor/parts/crew-body.hbs`,
+    `systems/${SYSTEM_ID}/templates/hud/gm-hud.hbs`
   ]);
 });
 
@@ -71,7 +76,22 @@ Hooks.once("init", () => {
  * The Crew tab on every character sheet mirrors the crew actor.
  * When a crew changes, re-render the open sheets of its members.
  */
-Hooks.once("ready", () => registerSocket());
+Hooks.once("ready", () => {
+  registerSocket();
+  // The phase/tracks HUD at the top of the screen (GM controls, players watch).
+  game.blastingforges.hud = new GmHud();
+  if (game.settings.get(SYSTEM_ID, "showHud")) game.blastingforges.hud.render({ force: true });
+});
+
+/** When the phase changes, open character sheets jump to the tab that fits it and refresh their locks. */
+Hooks.on(`${SYSTEM_ID}.gmState`, (key, value) => {
+  if (key !== "phase" && key !== "lockByPhase") return;
+  for (const app of foundry.applications.instances.values()) {
+    if (!(app instanceof CharacterSheet) || !app.rendered) continue;
+    if (key === "phase" && gm.PHASE_TABS[value]) app.changeTab(gm.PHASE_TABS[value], "primary");
+    app.render();
+  }
+});
 
 Hooks.on("renderChatMessageHTML", (message, html) => onRenderChatMessage(message, html));
 

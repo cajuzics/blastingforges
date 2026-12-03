@@ -30,23 +30,28 @@
       "none": "— Personality —",
       "grit": {
         "name": "The Grit",
-        "attitude": "Your grit helps the action: spend boost or kick as needed. Refill 1 attitude whenever you fail an action."
+        "attitude": "Your grit helps the action: spend boost or kick as needed. Refill 1 attitude whenever you fail an action.",
+        "styleBonus": "Showed toughness or focus."
       },
       "guts": {
         "name": "The Guts",
-        "attitude": "Your guts help the action: spend boost or kick as needed. Refill 1 attitude whenever you attempt a trick, even if it fails."
+        "attitude": "Your guts help the action: spend boost or kick as needed. Refill 1 attitude whenever you attempt a trick, even if it fails.",
+        "styleBonus": "Showed boldness or risk-taking."
       },
       "smarts": {
         "name": "The Smarts",
-        "attitude": "Your smarts help the action: spend boost or kick as needed. Refill 1 attitude when you or a nearby teammate fails an action."
+        "attitude": "Your smarts help the action: spend boost or kick as needed. Refill 1 attitude when you or a nearby teammate fails an action.",
+        "styleBonus": "Showed curiosity or creativity."
       },
       "heart": {
         "name": "The Heart",
-        "attitude": "Your heart helps the action: spend boost or kick as needed. Refill 1 attitude when you, or a teammate you help, succeeds."
+        "attitude": "Your heart helps the action: spend boost or kick as needed. Refill 1 attitude when you, or a teammate you help, succeeds.",
+        "styleBonus": "Showed passion or empathy."
       },
       "chill": {
         "name": "The Chill",
-        "attitude": "Kick back: +1d6 on all your actions. This bonus can't be shared."
+        "attitude": "Kick back: +1d6 on all your actions. This bonus can't be shared.",
+        "styleBonus": "Showed ease or flow."
       }
     },
     "Style": "Style",
@@ -285,6 +290,10 @@
       },
       "Bite": {
         "Name": "GM bite"
+      },
+      "ShowHud": {
+        "Name": "Show phase HUD",
+        "Hint": "Phases, bite, tracks and chases at the top of the screen."
       }
     },
     "Warn": {
@@ -1246,7 +1255,92 @@
         "fourFactions": "Four factions move further from neutral",
         "thirdBrand": "Gain a third brand",
         "hype": "+1 hype"
+      },
+      "lockedByPhase": "Fame and perks are bought at clean-up or downtime (phase lock is on)."
+    },
+    "Phase": {
+      "run": "Run",
+      "disaster": "Disaster",
+      "cleanup": "Clean-up",
+      "downtime": "Downtime",
+      "hint": {
+        "run": "Refresh, then go! Survive problems, land tricks, earn style.",
+        "disaster": "Everyone with too much trouble rolls for disaster.",
+        "cleanup": "Collect style bonuses, clear slams, shift factions.",
+        "downtime": "School, chores, feelings. Spend style and trouble on beats."
+      },
+      "next": "Next phase",
+      "locked": "Phase lock on: players can only change what belongs to this phase",
+      "unlocked": "Phase lock off",
+      "changed": "Phase: {phase}",
+      "justChange": "Just change the phase",
+      "askRefresh": "Start the run with a Refresh? Attitude, turbo, hype and per-run trait uses come back, and you gain bite.",
+      "askDisaster": "Ask every player character for a disaster roll now?"
+    },
+    "Hud": {
+      "toggle": "Show or hide details"
+    },
+    "Refresh": {
+      "title": "Refresh",
+      "pools": "Attitude and turbo refilled for {n} characters",
+      "hype": "Crew hype refilled",
+      "traits": "Once-per-run trait uses reset",
+      "bite": "GM gains {n} bite"
+    },
+    "Cleanup": {
+      "title": "Clean-up",
+      "hint": "Tick who showed their personality this run (+1 style). Slams clear; super slams only lose the intensifier.",
+      "noPersonality": "No personality chosen",
+      "noCharacters": "No player characters.",
+      "slams": "{n} slams",
+      "brands": "Then check each crew's brand bonuses",
+      "tracks": "Clear tracks and the chase",
+      "run": "Run clean-up",
+      "cleared": "{n} slams cleared",
+      "superLeft": "{n} super slam(s) became normal",
+      "bonusGained": "+{n} style (personality)",
+      "factions": "Remember to shift factions on the crew sheet."
+    },
+    "Tracks": {
+      "title": "Tracks",
+      "add": "New track",
+      "edit": "Edit track",
+      "delete": "Delete track",
+      "name": "Name",
+      "kindLabel": "Kind",
+      "size": "Length",
+      "sizeHint": "A 4-6 track is a good pace. Later tracks in the scene can be set relative to the first one.",
+      "visible": "Visible to players",
+      "kind": {
+        "progress": "Progress",
+        "danger": "Danger"
+      },
+      "filled": {
+        "progress": "{name}: done!",
+        "danger": "{name}: the danger arrives!"
       }
+    },
+    "Chase": {
+      "title": "Chase",
+      "start": "Start chase",
+      "hint": "Set a finish line, 3-5 checkpoints and a 3-5 danger track. If the danger fills, they lose.",
+      "finish": "Finish line",
+      "finishPlaceholder": "the portal, the hangout, a thin zone…",
+      "stakes": "Stakes",
+      "stakesPlaceholder": "two slams, losing the prize, disaster rolls…",
+      "checkpoints": "Checkpoints",
+      "danger": "Danger",
+      "course": "{n} checkpoints, danger track of {d}",
+      "started": "It starts chasing you! Where are you headed?",
+      "cross": "Cross checkpoint",
+      "crossSlow": "Cross slowly (+1 danger)",
+      "crossHere": "Cross checkpoint",
+      "addCheckpoint": "Add checkpoint",
+      "checkpointN": "Checkpoint {n}",
+      "checkpointPlaceholder": "noisy glass floor, a gap in the fence…",
+      "end": "End chase",
+      "escaped": "Escaped!",
+      "caught": "Caught!"
     }
   }
 }

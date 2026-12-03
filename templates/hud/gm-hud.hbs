@@ -1,0 +1,105 @@
+<div class="bf-hud-inner {{#if collapsed}}collapsed{{/if}}">
+  <div class="bf-hud-bar">
+    <ol class="bf-phases">
+      {{#each phases}}
+      <li class="bf-phase {{#if active}}active{{/if}}">
+        {{#if @root.isGM}}
+        <button type="button" data-action="setPhase" data-phase="{{id}}" data-tooltip="{{localize label}}"><i class="fa-solid {{icon}}"></i> <span>{{localize label}}</span></button>
+        {{else}}
+        <span data-tooltip="{{localize label}}"><i class="fa-solid {{icon}}"></i> <span>{{localize label}}</span></span>
+        {{/if}}
+      </li>
+      {{/each}}
+    </ol>
+    {{#if isGM}}
+    <button type="button" class="bf-hud-icon" data-action="nextPhase" data-tooltip="{{localize 'BLASTING.Phase.next'}}: {{localize nextPhaseLabel}}"><i class="fa-solid fa-forward"></i></button>
+    <button type="button" class="bf-hud-icon {{#if locked}}on{{/if}}" data-action="toggleLock" data-tooltip="{{#if locked}}{{localize 'BLASTING.Phase.locked'}}{{else}}{{localize 'BLASTING.Phase.unlocked'}}{{/if}}"><i class="fa-solid {{#if locked}}fa-lock{{else}}fa-lock-open{{/if}}"></i></button>
+    {{else if locked}}
+    <span class="bf-hud-icon on" data-tooltip="{{localize 'BLASTING.Phase.locked'}}"><i class="fa-solid fa-lock"></i></span>
+    {{/if}}
+    {{#if useBite}}
+    <span class="bf-bite" data-tooltip="{{localize 'BLASTING.Settings.Bite.Name'}}">
+      {{#if isGM}}<button type="button" data-action="bite" data-delta="-1">−</button>{{/if}}
+      <i class="fa-solid fa-tooth"></i> <strong>{{bite}}</strong>
+      {{#if isGM}}<button type="button" data-action="bite" data-delta="1">+</button>{{/if}}
+    </span>
+    {{/if}}
+    <button type="button" class="bf-hud-icon" data-action="toggleCollapse" data-tooltip="{{localize 'BLASTING.Hud.toggle'}}"><i class="fa-solid {{#if collapsed}}fa-chevron-down{{else}}fa-chevron-up{{/if}}"></i></button>
+  </div>
+
+  {{#unless collapsed}}
+  <p class="bf-hud-hint">{{localize phaseHint}}</p>
+
+  {{#if isGM}}
+  <div class="bf-hud-actions">
+    <button type="button" data-action="refresh"><i class="fa-solid fa-battery-full"></i> {{localize "BLASTING.Refresh.title"}}</button>
+    <button type="button" data-action="disaster"><i class="fa-solid fa-skull"></i> {{localize "BLASTING.Disaster.requestAll"}}</button>
+    <button type="button" data-action="cleanup"><i class="fa-solid fa-broom"></i> {{localize "BLASTING.Cleanup.title"}}</button>
+    <button type="button" data-action="addTrack"><i class="fa-solid fa-plus"></i> {{localize "BLASTING.Tracks.add"}}</button>
+    {{#unless chase}}<button type="button" data-action="startChase"><i class="fa-solid fa-person-running"></i> {{localize "BLASTING.Chase.start"}}</button>{{/unless}}
+  </div>
+  {{/if}}
+
+  {{#if chase}}
+  <section class="bf-chase {{#if chase.result}}result-{{chase.result}}{{/if}}">
+    <header>
+      <span class="bf-card-label"><i class="fa-solid fa-person-running"></i> {{localize "BLASTING.Chase.title"}}</span>
+      {{#if chase.resultLabel}}<strong class="bf-chase-result">{{localize chase.resultLabel}}</strong>{{/if}}
+      {{#if isGM}}<button type="button" class="bf-hud-icon" data-action="chaseEnd" data-tooltip="{{localize 'BLASTING.Chase.end'}}"><i class="fa-solid fa-xmark"></i></button>{{/if}}
+    </header>
+    {{#if chase.stakes}}<p class="bf-chase-stakes"><strong>{{localize "BLASTING.Chase.stakes"}}:</strong> {{chase.stakes}}</p>{{/if}}
+    <ol class="bf-checkpoints">
+      {{#each chase.checkpoints}}
+      <li class="bf-checkpoint {{#if crossed}}crossed{{/if}} {{#if (eq index @root.chase.nextIndex)}}next{{/if}}">
+        {{#if @root.isGM}}
+        <button type="button" data-action="chaseLabel" data-index="{{index}}" data-tooltip="{{#if label}}{{label}}{{else}}{{localize 'BLASTING.Chase.checkpointN' n=number}}{{/if}}">{{number}}</button>
+        {{else}}
+        <span data-tooltip="{{#if crossed}}{{label}}{{/if}}">{{number}}</span>
+        {{/if}}
+      </li>
+      {{/each}}
+      <li class="bf-finish" data-tooltip="{{chase.finish}}"><i class="fa-solid fa-flag-checkered"></i></li>
+    </ol>
+    <div class="bf-track kind-danger">
+      <span class="bf-track-name"><i class="fa-solid fa-skull"></i> {{localize "BLASTING.Chase.danger"}}</span>
+      <span class="bf-track-boxes">{{#each chase.dangerBoxes}}<span class="bf-box {{#if marked}}marked{{/if}}"></span>{{/each}}</span>
+      {{#if isGM}}
+      <button type="button" data-action="chaseDanger" data-delta="-1">−</button>
+      <button type="button" data-action="chaseDanger" data-delta="1">+</button>
+      {{/if}}
+    </div>
+    {{#if isGM}}{{#unless chase.result}}
+    <div class="bf-hud-actions">
+      <button type="button" data-action="chaseCross" data-outcome="success"><i class="fa-solid fa-forward-step"></i> {{localize "BLASTING.Chase.cross"}}</button>
+      <button type="button" data-action="chaseCross" data-outcome="failure"><i class="fa-solid fa-person-falling"></i> {{localize "BLASTING.Chase.crossSlow"}}</button>
+      <button type="button" data-action="chaseAddCheckpoint"><i class="fa-solid fa-plus"></i> {{localize "BLASTING.Chase.addCheckpoint"}}</button>
+    </div>
+    {{/unless}}{{/if}}
+  </section>
+  {{/if}}
+
+  {{#if tracks.length}}
+  <ul class="bf-tracks">
+    {{#each tracks}}
+    <li class="bf-track kind-{{kind}} {{#if full}}full{{/if}} {{#unless visible}}hidden-track{{/unless}}" data-track-id="{{id}}">
+      <span class="bf-track-name" data-tooltip="{{localize kindLabel}}"><i class="fa-solid {{#if (eq kind 'danger')}}fa-triangle-exclamation{{else}}fa-flag{{/if}}"></i> {{#if name}}{{name}}{{else}}{{localize kindLabel}}{{/if}}</span>
+      <span class="bf-track-boxes">
+        {{#each boxes}}
+        {{#if @root.isGM}}<button type="button" class="bf-box {{#if marked}}marked{{/if}}" data-action="trackBox" data-value="{{value}}"></button>{{else}}<span class="bf-box {{#if marked}}marked{{/if}}"></span>{{/if}}
+        {{/each}}
+      </span>
+      {{#if @root.isGM}}
+      <span class="bf-track-tools">
+        <button type="button" data-action="trackMark" data-delta="-1">−</button>
+        <button type="button" data-action="trackMark" data-delta="1">+</button>
+        <button type="button" data-action="trackVisible" data-tooltip="{{localize 'BLASTING.Tracks.visible'}}"><i class="fa-solid {{#if visible}}fa-eye{{else}}fa-eye-slash{{/if}}"></i></button>
+        <button type="button" data-action="trackEdit" data-tooltip="{{localize 'BLASTING.Tracks.edit'}}"><i class="fa-solid fa-pen"></i></button>
+        <button type="button" data-action="trackDelete" data-tooltip="{{localize 'BLASTING.Tracks.delete'}}"><i class="fa-solid fa-trash"></i></button>
+      </span>
+      {{/if}}
+    </li>
+    {{/each}}
+  </ul>
+  {{/if}}
+  {{/unless}}
+</div>

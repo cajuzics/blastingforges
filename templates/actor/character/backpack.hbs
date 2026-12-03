@@ -1,7 +1,17 @@
 <section class="tab bf-tab {{tab.cssClass}}" data-group="primary" data-tab="backpack">
-  <h3>{{localize "BLASTING.Gear"}}</h3>
+  <h3>{{localize "BLASTING.Gear"}}
+    <a class="bf-add-inline" data-action="addGear" data-tooltip="BLASTING.Lab.pickGear"><i class="fa-solid fa-plus"></i></a>
+  </h3>
   {{#each items.gear}}
-  <div class="bf-card"><strong>{{name}}</strong><div>{{{system.summary}}}</div></div>
+  <div class="bf-card bf-gear" data-item-id="{{id}}">
+    <header>
+      <img src="{{img}}" alt="">
+      <strong>{{name}}</strong>
+      <a data-action="editItem" data-tooltip="BLASTING.Trait.edit"><i class="fa-solid fa-pen"></i></a>
+      <a data-action="deleteItem" data-tooltip="BLASTING.Trait.delete"><i class="fa-solid fa-trash"></i></a>
+    </header>
+    <div>{{{system.summary}}}</div>
+  </div>
   {{else}}
   <p class="bf-empty">{{localize "BLASTING.Empty.gear"}}</p>
   {{/each}}

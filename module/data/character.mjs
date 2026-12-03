@@ -1,8 +1,9 @@
 import { counter, boostKickPool } from "./fields.mjs";
 import {
-  TROUBLE_MAX, BASE_SLAM_SLOTS, PERSONALITIES, BASE_TURBO, COMPONENT_TYPES
+  TROUBLE_MAX, BASE_SLAM_SLOTS, PERSONALITIES, COMPONENT_TYPES
 } from "../rules/constants.mjs";
 import { bonusSlamSlots } from "../rules/traits.mjs";
+import { turboMax, signatureSlots } from "../rules/devices.mjs";
 
 const {
   SchemaField, StringField, BooleanField, ArrayField, HTMLField,
@@ -62,14 +63,18 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
     this.attitude.kick.max = p?.kick ?? 0;
     this.attitude.permanentDice = p?.permanentDice ?? 0;
 
-    // Turbo maxima will include Stabilizer / Power Cell mods once signatures exist (stage 5).
-    this.turbo.boost.max = BASE_TURBO.boost;
-    this.turbo.kick.max = BASE_TURBO.kick;
+    // Embedded items are prepared before the actor's derived data.
+    const items = this.parent?.items ?? [];
+    this.traitKeys = items.filter(i => i.type === "trait").map(i => i.system.key).filter(Boolean);
+    // Turbo: base + Stabilizer (+1 boost) / Power Cell (+1 kick), shared by every signature.
+    const installed = items.filter(i => i.type === "mod" && i.system.installed).map(i => i.system.key);
+    const turbo = turboMax(installed);
+    this.turbo.boost.max = turbo.boost;
+    this.turbo.kick.max = turbo.kick;
+    this.signatureSlots = signatureSlots(this.traitKeys);
 
     this.trouble.max = TROUBLE_MAX;
     this.trouble.empty = TROUBLE_MAX - this.trouble.value;
-    // Embedded items are prepared before the actor's derived data.
-    this.traitKeys = (this.parent?.items ?? []).filter(i => i.type === "trait").map(i => i.system.key).filter(Boolean);
     this.slamSlots = BASE_SLAM_SLOTS + this.bonusSlamSlots + bonusSlamSlots(this.traitKeys);
 
     this.legacy = this.chronicle.filter(e => e.kind === "legacy").length;

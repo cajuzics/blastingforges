@@ -1,6 +1,7 @@
 import BlastingActorSheet from "./base-actor-sheet.mjs";
 import { createActionCard } from "../chat/action-card.mjs";
 import { openTraitPicker, useTrait } from "../apps/traits.mjs";
+import * as Lab from "../apps/lab.mjs";
 import { SYSTEM_ID, PERSONALITIES, BRANDS, FACTION_KINDS, COMPONENT_TYPES } from "../rules/constants.mjs";
 
 const T = path => `systems/${SYSTEM_ID}/templates/actor/${path}`;
@@ -22,9 +23,38 @@ export default class CharacterSheet extends BlastingActorSheet {
       useTrait: CharacterSheet.#onUseTrait,
       traitUses: CharacterSheet.#onTraitUses,
       editItem: CharacterSheet.#onEditItem,
-      deleteItem: CharacterSheet.#onDeleteItem
+      deleteItem: CharacterSheet.#onDeleteItem,
+      addSignature: CharacterSheet.#onAddSignature,
+      installMod: CharacterSheet.#onInstallMod,
+      uninstallMod: CharacterSheet.#onUninstallMod,
+      activateMod: CharacterSheet.#onActivateMod,
+      labBeat: CharacterSheet.#onLabBeat,
+      rollComponent: CharacterSheet.#onRollComponent,
+      exchangeComponents: CharacterSheet.#onExchange,
+      addGear: CharacterSheet.#onAddGear
     }
   };
+
+  static #onAddSignature() { return Lab.openSignaturePicker(this.document); }
+  static #onLabBeat() { return Lab.labBeat(this.document); }
+  static #onRollComponent() { return Lab.rollComponent(this.document); }
+  static #onExchange() { return Lab.exchange(this.document); }
+  static #onAddGear() { return Lab.openGearPicker(this.document); }
+
+  static #onInstallMod(event, target) {
+    const sig = this.#item(target);
+    if (sig) return Lab.openModInstaller(this.document, sig);
+  }
+
+  static #onUninstallMod(event, target) {
+    const mod = this.#item(target);
+    if (mod) return Lab.uninstallMod(this.document, mod);
+  }
+
+  static #onActivateMod(event, target) {
+    const mod = this.#item(target);
+    if (mod) return Lab.activateMod(this.document, mod, target.dataset.modAction);
+  }
 
   #item(target) {
     return this.document.items.get(target.closest("[data-item-id]")?.dataset.itemId);
@@ -128,11 +158,12 @@ export default class CharacterSheet extends BlastingActorSheet {
           .map(a => [a.uuid, a.name])
       ),
       crew: crew ? this.#prepareCrew(crew) : null,
+      lab: this.#prepareLab(actor),
       items: {
         traits: actor.items.filter(i => i.type === "trait").map(i => this.#prepareTrait(i, system.personality)),
         signatures: actor.items.filter(i => i.type === "signature"),
         mods: actor.items.filter(i => i.type === "mod"),
-        gear: actor.items.filter(i => i.type === "gear"),
+        gear: actor.items.filter(i => i.type === "gear").map(i => ({ id: i.id, name: i.name, img: i.img, system: i.system })),
         beats: actor.items.filter(i => i.type === "beat")
       }
     });
@@ -157,6 +188,45 @@ export default class CharacterSheet extends BlastingActorSheet {
       uses: s.usesMax ? Array.fromRange(s.usesMax, 1).map(n => ({ n, available: n <= s.usesLeft })) : null,
       allSpent: s.usesMax > 0 && s.usesLeft <= 0,
       canUse: s.mode === "sheet" && s.usesLeft > 0
+    };
+  }
+
+  #prepareLab(actor) {
+    const signatures = actor.items.filter(i => i.type === "signature");
+    const mods = actor.items.filter(i => i.type === "mod" && i.system.installed);
+    const kindLabel = kind => game.i18n.localize(`BLASTING.SlamKind.${kind}`);
+    return {
+      canTinker: Lab.canTinkerNow(actor),
+      canAddSignature: signatures.length < actor.system.signatureSlots,
+      signatures: signatures.map(sig => {
+        // Mods without a valid signature (e.g. dropped in by hand) show on the first one.
+        const own = mods.filter(m => m.system.signatureId === sig.id
+          || (sig === signatures[0] && !signatures.some(s => s.id === m.system.signatureId)));
+        return {
+          id: sig.id, name: sig.name, img: sig.img,
+          function: sig.system.function, looks: sig.system.looks,
+          secondary: sig.system.secondary,
+          nopeLabel: sig.system.nope ? `BLASTING.Lab.nope.${sig.system.nope}` : null,
+          freeMod: !sig.system.startingModTaken && !sig.system.secondary,
+          canAddMod: !sig.system.secondary || own.length < 1,
+          mods: own.map(m => ({
+            id: m.id, name: m.name, summary: m.system.summary,
+            universal: m.system.universal, kitbashed: m.system.kitbashed, spent: m.system.spent,
+            oncePerLab: !!m.system.avoid?.oncePerLab,
+            avoidLabel: m.system.avoid ? game.i18n.format("BLASTING.Lab.avoidTag", {
+              kind: kindLabel(m.system.avoid.kind),
+              cost: m.system.avoid.turbo ? game.i18n.format("BLASTING.Lab.turboCost", { n: m.system.avoid.turbo }) : game.i18n.localize("BLASTING.Lab.oncePerLab")
+            }) : null,
+            actions: m.system.actions.map(a => ({
+              id: a.id,
+              label: game.i18n.format("BLASTING.Lab.activate", {
+                name: game.i18n.localize(`BLASTING.Mod.${m.system.key}.${a.id === "activate" ? "name" : a.id}`),
+                cost: a.turbo ? game.i18n.format("BLASTING.Lab.turboCost", { n: a.turbo }) : game.i18n.localize("BLASTING.Lab.noCost")
+              })
+            }))
+          }))
+        };
+      })
     };
   }
 

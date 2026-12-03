@@ -17,14 +17,18 @@ export const TRAIT_OPTIONS = Object.freeze({
   sacrificeBody: [false, true], //        The Grit: take a slam for +2d6
   doubleDare: [null, "die", "kick"], //   The Guts: mark 2 trouble for +2d6 or +2 kick (instead of a dare)
   lateralThinking: [false, true], //      The Smarts: creative trick, 1 style even on a failure
-  technobabble: [false, true] //          The Smarts: 1 style and +1d6 (twice per run)
+  technobabble: [false, true], //         The Smarts: 1 style and +1d6 (twice per run)
+  buttonMasher: [null, "locked", "other"] // The Chill: use a locked mod (1 turbo) or another device's (2 turbo)
 });
+
+/** Turbo spent by Button Masher. */
+export const BUTTON_MASHER_TURBO = Object.freeze({ locked: 1, other: 2 });
 
 /** Middle Finger (The Heart): an automatic 6 with at most this many kicks. */
 export const MIDDLE_FINGER_MAX_KICKS = 2;
 
 function emptyTraitOptions() {
-  return { patient: null, sacrificeBody: false, sacrificeText: "", doubleDare: null, lateralThinking: false, technobabble: false };
+  return { patient: null, sacrificeBody: false, sacrificeText: "", doubleDare: null, lateralThinking: false, technobabble: false, buttonMasher: null };
 }
 
 /**
@@ -125,6 +129,7 @@ export function traitBonuses(state) {
   if (o.doubleDare) out.push({ key: "doubleDare", dice: o.doubleDare === "die" ? 2 : 0, kicks: o.doubleDare === "kick" ? 2 : 0 });
   if (o.technobabble) out.push({ key: "technobabble", dice: 1, kicks: 0 });
   if (o.lateralThinking && state.isTrick) out.push({ key: "lateralThinking", dice: 0, kicks: 0 });
+  if (o.buttonMasher) out.push({ key: "buttonMasher", dice: 0, kicks: 0 });
   return out;
 }
 
@@ -216,7 +221,8 @@ export function resolveAction(state, results, { traitKeys = null, helperPersonal
       dice: t.dice,
       kicks: t.kicks,
       problem: outcome !== OUTCOMES.SUCCESS || state.dare?.cost === "extraProblem",
-      worseProblems: state.isTrick,
+      // Tricks and Button Masher make potential problems worse.
+      worseProblems: state.isTrick || !!(o.buttonMasher && traitKeys.includes("buttonMasher")),
       talentAvailable: hasTalent && canUpgradeWithTalent(outcome),
       talentUsed: false,
       middleFinger,

@@ -192,6 +192,21 @@
         },
         "tier": {
           "label": "Nível de fama"
+        },
+        "secondary": {
+          "label": "Singularidade secundária"
+        },
+        "startingModTaken": {
+          "label": "Mod inicial escolhido"
+        },
+        "signatureId": {
+          "label": "Instalado em (id da singularidade)"
+        },
+        "kitbashed": {
+          "label": "Remontado"
+        },
+        "spent": {
+          "label": "Usado até o próximo No Laboratório"
         }
       }
     },
@@ -310,7 +325,8 @@
       "walkingDisaster": "Desastre Ambulante",
       "pepTalk": "Papo Motivacional",
       "lucky": "Sortudo",
-      "walkItOff": "Não Foi Nada"
+      "walkItOff": "Não Foi Nada",
+      "mod": "mod"
     },
     "Dare": {
       "noGain": "— Ousadia: ganho —",
@@ -375,11 +391,14 @@
         "accepted": "aceito",
         "noped": "nem!",
         "partial": "nem no \"super\"",
-        "done": "anotado"
+        "done": "anotado",
+        "avoided": "evitado"
       },
       "coveredFor": "assumindo por {name}",
       "takeFor": "Eu assumo",
-      "takeForHint": "Seu personagem leva este capote no lugar."
+      "takeForHint": "Seu personagem leva este capote no lugar.",
+      "avoidWith": "{mod}: evitar ({cost})",
+      "nopeCheap": "Nem! com {name}"
     },
     "Disaster": {
       "title": "Desastre",
@@ -523,8 +542,7 @@
         "passive": "narrativo"
       },
       "later": {
-        "lab": "A parte do laboratório é automatizada numa etapa futura.",
-        "mods": "A automação de mods chega com dispositivos e laboratório."
+        "downtime": "O bônus de Se Comportar chega com o intervalo (etapa 8)."
       },
       "option": {
         "die": "+1d6",
@@ -539,7 +557,10 @@
         "middleFingerHint": "6 automático, sem rolar. No máximo 2 de estímulo.",
         "middleFingerUsed": "Dedo do Meio: 6 automático",
         "middleFingerSpent": "O Dedo do Meio já foi usado neste rolé.",
-        "spentThisRun": "gasto neste rolé"
+        "spentThisRun": "gasto neste rolé",
+        "masherLocked": "mod bloqueado (1 turbo)",
+        "masherOther": "mod de outro dispositivo (2 turbo)",
+        "masherHint": "Use um mod bloqueado nesta ação. Os problemas pioram."
       },
       "picker": {
         "title": "Adicionar traço",
@@ -571,6 +592,422 @@
       "deleteTitle": "Remover {name}?",
       "deleteConfirm": "Este traço será removido do personagem.",
       "useAvailable": "Uso disponível neste rolé"
+    },
+    "Signature": {
+      "gravityBlaster": {
+        "name": "Raio Gravitacional",
+        "function": "Role para atingir coisas à distância com força esmagadora (ou rajadas de gravidade não letais)."
+      },
+      "realityCannon": {
+        "name": "Canhão de Realidade",
+        "function": "Role para embaralhar coisas com um raio de realidade, de forma permanente ou temporária."
+      },
+      "roboticCompanion": {
+        "name": "Companheiro Robótico",
+        "function": "Um robô leal, esperto como um cachorro: te segue, carrega coisas, role para tarefas simples."
+      },
+      "poweredArmour": {
+        "name": "Armadura Energizada",
+        "function": "Diga “nem!” a capotes físicos (quedas, esmagamentos, golpes) por só 1 de encrenca. Veste rápido."
+      },
+      "skipmodeRunners": {
+        "name": "Tênis Skipmode",
+        "function": "Solas energizadas: corra, pule e deslize rápido o bastante para acompanhar hoverboards."
+      },
+      "riftninjaSneakers": {
+        "name": "Tênis Fendaninja",
+        "function": "Fique um pouco fora da realidade, fantasmagórico o bastante para se esgueirar."
+      },
+      "photonicJacket": {
+        "name": "Jaqueta Fotônica",
+        "function": "Mostre cores e imagens no tecido. Diga “nem!” a capotes de energia (lasers…) por só 1 de encrenca."
+      },
+      "negafrictionSword": {
+        "name": "Espada Negafricção",
+        "function": "Role para cortar, fatiar e perfurar (ou bater de forma não letal com a bainha)."
+      },
+      "hyperopticVisor": {
+        "name": "Viseira Hiperóptica",
+        "function": "Um HUD sem as mãos: informações, fotos, vídeo, mensagens, tudo que um celular faz."
+      },
+      "kineticDeck": {
+        "name": "Shape Cinético",
+        "function": "Ande rápido em terreno sólido. Deixe o shape superpesado à vontade, para atacar ou protegê-lo."
+      },
+      "voidwearBackpack": {
+        "name": "Mochila Voidwear",
+        "function": "Uma dimensão de bolso para qualquer coisa menor que uma pessoa. Role para ver se um item comum está lá."
+      },
+      "hardlightBoard": {
+        "name": "Prancha de Luz Sólida",
+        "function": "Ande numa prancha de luz sólida. Faça ela sumir e reaparecer à vontade."
+      }
+    },
+    "Mod": {
+      "powerCell": {
+        "name": "Célula de Energia",
+        "summary": "O turbo ganha 1 de estímulo."
+      },
+      "stabilizer": {
+        "name": "Estabilizar",
+        "summary": "O turbo ganha 1 de impulso."
+      },
+      "enduranceEngine": {
+        "name": "Motor de Resistência",
+        "summary": "Role para erguer, empurrar e puxar coisas à distância com a força de um trator."
+      },
+      "agilityPin": {
+        "name": "Trava de Agilidade",
+        "summary": "Role para manipular coisas à distância com a precisão de duas mãos."
+      },
+      "impulseRig": {
+        "name": "Plataforma de Impulso",
+        "summary": "Role para se lançar, usar o raio como gancho ou ganhar um surto de velocidade."
+      },
+      "gravitySpasm": {
+        "name": "Espasmo Gravitacional",
+        "summary": "Gaste 1 de turbo para evitar um capote físico com um campo de força breve."
+      },
+      "fieldInverter": {
+        "name": "Inversor de Campo",
+        "summary": "Role para mudar a gravidade de uma área do tamanho de uma sala: mais forte, mais fraca, invertida, de lado."
+      },
+      "parameterDial": {
+        "name": "Seletor de Parâmetros",
+        "summary": "Role para ajustar por um tempo detalhes de um alvo: cor, textura, cheiro, temperatura…"
+      },
+      "exponentCoil": {
+        "name": "Motor Expoente",
+        "summary": "Role para criar por um tempo 2d6 versões alternativas de algo. Uma costuma ser do mal."
+      },
+      "subjectivityDiode": {
+        "name": "Diodo de Subjetividade",
+        "summary": "Crie uma realidade ilusória temporária nos sentidos de um alvo."
+      },
+      "matterLens": {
+        "name": "Lente de Matéria",
+        "summary": "Role para criar muita matéria macia que aos poucos forma objetos e terreno aleatórios."
+      },
+      "conceptInverter": {
+        "name": "Inversor de Conceito",
+        "summary": "Role para inverter um adjetivo do alvo (seco vira molhado). Mudanças grandes pedem estímulo."
+      },
+      "weapons": {
+        "name": "Armas",
+        "summary": "Role para seu robô atacar, à distância ou corpo a corpo, com armas que você criou."
+      },
+      "guardianMode": {
+        "name": "Modo Guardião",
+        "summary": "Gaste 1 de turbo: seu robô protege você ou um colega próximo de um capote físico."
+      },
+      "neuralNetwork": {
+        "name": "Rede Neural",
+        "summary": "Seu robô pensa como uma criança humana e continua aprendendo. Marque 1 de legado."
+      },
+      "heavyDutyServos": {
+        "name": "Servomotores de Serviço Pesado",
+        "summary": "Role para erguer coisas muito pesadas, esmagar devagar ou saltar grandes distâncias."
+      },
+      "mobilityBoosters": {
+        "name": "Amplificador de Mobilidade",
+        "summary": "Role para ir muito rápido em terreno sólido, com lugar para um passageiro."
+      },
+      "weaponsSystem": {
+        "name": "Sistema de Armas",
+        "summary": "Role para atacar à distância ou corpo a corpo com armas embutidas que você criou."
+      },
+      "ablatinePlates": {
+        "name": "Placas Ablativas",
+        "summary": "Evite um capote físico. Volta no seu próximo No Laboratório."
+      },
+      "omegaEngine": {
+        "name": "Motor Ômega",
+        "summary": "Gaste 2 de turbo para se transformar por alguns minutos: +1 de estímulo em ações ligadas, role para um grande campo de força."
+      },
+      "antiNegafrictionOutsoles": {
+        "name": "Solas Anti-Negafricção",
+        "summary": "Corra pelas paredes e pendure-se no teto. Manobras arriscadas ainda pedem rolagem."
+      },
+      "energyTenser": {
+        "name": "Tensor de Energia",
+        "summary": "Com impulso de corrida, role para se teleportar no mesmo universo. Destino fora de vista: problemas piores."
+      },
+      "temporalScrubber": {
+        "name": "Depurador Temporal",
+        "summary": "Você pulou a parte chata: recupere 1 de hype e marque 1 de encrenca."
+      },
+      "chronoClip": {
+        "name": "Clipe Cronógrafo",
+        "summary": "Gaste 1 de turbo para evitar um capote físico pulando alguns segundos à frente."
+      },
+      "causalityHoop": {
+        "name": "Aro da Causalidade",
+        "summary": "Gaste 2 de turbo para voltar alguns segundos e tentar de novo. Os recursos de jogo ficam como estão."
+      },
+      "hyperphaser": {
+        "name": "Hiperprojeção",
+        "summary": "Role para atravessar paredes e outras matérias."
+      },
+      "poweredMidsoles": {
+        "name": "Solas Energizadas",
+        "summary": "Corra, pule e deslize rápido o bastante para acompanhar hoverboards."
+      },
+      "reactionSwitch": {
+        "name": "Interruptor de Reação",
+        "summary": "Gaste 1 de turbo para evitar um capote físico ficando fantasmagórico."
+      },
+      "planeHaunt": {
+        "name": "Assombração Planar",
+        "summary": "Gaste 1 de turbo para criar outro você (recursos compartilhados). Ou gaste 1 de turbo para apagar 2 de encrenca.",
+        "cover": "Assombração Planar: apagar 2 de encrenca"
+      },
+      "flashPatterns": {
+        "name": "Padrões Chamativos",
+        "summary": "Role para cegar, atordoar ou hipnotizar quem consegue ver sua jaqueta."
+      },
+      "ambiancePanel": {
+        "name": "Painel de Ambiência",
+        "summary": "Projete gráficos translúcidos perto de você, ou role para uma ilusão convincente."
+      },
+      "photoBypass": {
+        "name": "Anulador Fotônico",
+        "summary": "Role para desviar a luz ao seu redor e se misturar ao ambiente."
+      },
+      "hardlightUpscaling": {
+        "name": "Ampliação de Luz Sólida",
+        "summary": "Role para acrescentar extras de luz sólida à jaqueta: tentáculos, punhos gigantes, asas breves."
+      },
+      "conceptPrism": {
+        "name": "Prisma Conceitual",
+        "summary": "Gaste 1 de turbo para se dividir em 3d6 cópias coloridas de você. Difíceis de controlar."
+      },
+      "slipRattle": {
+        "name": "Deslizamento Espacial",
+        "summary": "Role para se teleportar no mesmo universo cortando o espaço-tempo. Destino fora de vista: problemas piores."
+      },
+      "fieldProjector": {
+        "name": "Projetor de Campo",
+        "summary": "Role para tirar o atrito de uma área do tamanho de uma sala por um tempo."
+      },
+      "refCoating": {
+        "name": "Revestimento Refratário",
+        "summary": "Gaste 1 de turbo para evitar um capote de energia (lasers…) e redirecioná-lo."
+      },
+      "negafrictionWake": {
+        "name": "Despertar de Negafricção",
+        "summary": "Role para acelerar enquanto a espada te puxa através da matéria, até do ar."
+      },
+      "subdimensionalEdge": {
+        "name": "Borda Subdimensional",
+        "summary": "Role para cortar dimensões de um alvo por um ou dois minutos (3D vira 2D…)."
+      },
+      "realmwareLens": {
+        "name": "Lente de Realidade",
+        "summary": "Role para ver campos de energia e seres invisíveis. Também funciona como amperímetro espaço-temporal."
+      },
+      "omniscienceAperture": {
+        "name": "Visão Omnisciente",
+        "summary": "Veja através de paredes e ao seu redor. Gaste 1 de turbo para evitar um capote esquivável."
+      },
+      "spacetimePeriscope": {
+        "name": "Periscópio Espaço-Temporal",
+        "summary": "Role para espiar um universo vizinho através da membrana."
+      },
+      "poweredCrunkFilter": {
+        "name": "Filtro Crunk Potencializado",
+        "summary": "Marque +1 de estilo quando uma manobra bem-sucedida rende uma foto ou vídeo irado."
+      },
+      "neuralImaging": {
+        "name": "Imagem Neural Avançada",
+        "summary": "Role para ver e gravar pensamentos superficiais. Estímulo deixa secreto ou mais fundo."
+      },
+      "proximityLock": {
+        "name": "Trava de Proximidade",
+        "summary": "Seu shape volta para você quando possível."
+      },
+      "stasisAnchor": {
+        "name": "Âncora de Estase",
+        "summary": "Congele o shape no lugar, imóvel, até desligar."
+      },
+      "densityPedal": {
+        "name": "Pedal de Densidade",
+        "summary": "Role para mudar sua massa drasticamente: mais leve que o ar ou mais pesado que urânio."
+      },
+      "inertialVortex": {
+        "name": "Vórtice de Inércia",
+        "summary": "Role para desacelerar tudo numa área do tamanho de uma sala. Ou gaste 1 de turbo para evitar um capote cinético."
+      },
+      "dimensionalBallast": {
+        "name": "Lastro Dimensional",
+        "summary": "Role para perder ou ganhar dimensões por um tempo."
+      },
+      "astralIntake": {
+        "name": "Entrada Astral",
+        "summary": "Gaste 1 de turbo e role para puxar do multiverso um item específico e improvável."
+      },
+      "omniSiphon": {
+        "name": "Omni-Sifão",
+        "summary": "Role para liberar energia do multiverso: arma improvisada, mochila a jato ou carregador."
+      },
+      "chaosVent": {
+        "name": "Ventilação do Caos",
+        "summary": "Gaste 1 de turbo: sua mochila vira um portal só de ida para um mundo aleatório."
+      },
+      "collapsiblePanels": {
+        "name": "Painéis Dobráveis",
+        "summary": "Dobre a mochila sobre si mesma, deixando só o puxador do zíper."
+      },
+      "reversibleZipper": {
+        "name": "Zíper Reversível",
+        "summary": "Role para virar a mochila do avesso, puxando uma área do tamanho de uma sala para dentro."
+      },
+      "photonVent": {
+        "name": "Ventilação Fotônica",
+        "summary": "Role para deixar rastros de luz sólida frágil que flutuam até sumir."
+      },
+      "energyLattice": {
+        "name": "Rede de Energia",
+        "summary": "Role para transformar a prancha em ferramentas, armas e outros objetos."
+      },
+      "photonExciter": {
+        "name": "Agitador Fotônico",
+        "summary": "Role para causar dano no que você grinda, desliza, salta ou acerta com a prancha."
+      },
+      "flickerSwitch": {
+        "name": "Interruptor de Cintilação",
+        "summary": "Gaste 1 de turbo para evitar um capote físico sumindo da existência por um instante."
+      },
+      "matterPhotonizer": {
+        "name": "Fotonizador de Matéria",
+        "summary": "Gaste 2 de turbo para virar luz pura enquanto o mundo pausa (cerca de uma hora ou 30 metros)."
+      }
+    },
+    "GearItem": {
+      "grapplingHook": {
+        "name": "Gancho de Escalada",
+        "summary": "Lançador com dardo aderente e trinta metros de cabo retrátil."
+      },
+      "spacetimeAmpimeter": {
+        "name": "Amperímetro Espaço-Temporal",
+        "summary": "Mede a espessura do espaço-tempo para achar zonas finas. +1d6 em Descoberta de Portal."
+      },
+      "hackingTools": {
+        "name": "Ferramentas de Hacker",
+        "summary": "Manopla hacker, spikes de dados, keyloggers… e gazuas tradicionais."
+      },
+      "multiversalMaps": {
+        "name": "Mapas Multiversais",
+        "summary": "Mapas sobrepostos de vários mundos, para saber onde o portal vai dar."
+      },
+      "repairTools": {
+        "name": "Ferramentas de Reparo",
+        "summary": "Tudo para consertar, desmontar ou modificar tecnologia longe de casa."
+      },
+      "smallDrone": {
+        "name": "Drone Pequeno",
+        "summary": "Reconhecimento, filmar manobras, carregar coisas pequenas. A bateria acaba na pior hora."
+      },
+      "proCamera": {
+        "name": "Câmera Profissional",
+        "summary": "Qualquer coisa melhor ou diferente da câmera do celular."
+      },
+      "mask": {
+        "name": "Máscara",
+        "summary": "Filtros e rede de oxigênio para respirar em outros mundos."
+      },
+      "peelbackKit": {
+        "name": "Kit de Descascamento",
+        "summary": "Primeiros socorros para um amigo que sofreu um descascamento."
+      },
+      "hazwear": {
+        "name": "Traje de Proteção",
+        "summary": "Trajes e proteção para mundos tóxicos, radioativos ou esmagadores."
+      },
+      "backupPortalDevice": {
+        "name": "Dispositivo de Portais Reserva",
+        "summary": "Um segundo jeito de voltar para casa se você perder o hoverboard."
+      },
+      "logicBinder": {
+        "name": "Conector Lógico",
+        "summary": "Mantém sua realidade intacta em universos com outras leis da física."
+      },
+      "advancedPortalTech": {
+        "name": "Tecnologia Avançada de Portal",
+        "summary": "Permite usar zonas finas “duplas” e “triplas”. +1d6 em Descoberta de Portal."
+      }
+    },
+    "Lab": {
+      "lockedByPhase": "Os dispositivos só mudam no intervalo (ou com Leitor de Manual).",
+      "free": "grátis",
+      "noSignatureSlot": "Não há espaço para outra singularidade.",
+      "secondaryHint": "Usuário Avançado: esta segunda singularidade divide seu turbo e comporta um mod.",
+      "signatureHint": "Sua singularidade é seu dispositivo principal. Depois escolha um mod inicial de graça.",
+      "pickSignature": "Escolher singularidade",
+      "addSignature": "Adicionar singularidade",
+      "addSecondary": "Adicionar singularidade secundária (Usuário Avançado)",
+      "universal": "Mods universais",
+      "kitbashed": "Remontado: mods de outras singularidades",
+      "kitbashedTag": "remontado",
+      "why": {
+        "unknown": "Mod desconhecido.",
+        "duplicate": "Já instalado.",
+        "secondaryFull": "A singularidade secundária comporta um mod.",
+        "cost": "Componentes insuficientes."
+      },
+      "startingModHint": "Seu mod inicial é grátis.",
+      "componentsHint": "Seus componentes: {list}.",
+      "installTitle": "Instalar mod em {name}",
+      "install": "Instalar mod",
+      "installed": "Mod instalado: {mod}",
+      "startingMod": "mod inicial (grátis)",
+      "pickStartingMod": "Escolher mod inicial (grátis)",
+      "uninstallTitle": "Desinstalar {mod}?",
+      "uninstallConfirm": "Você recupera o que pagou: {list}.",
+      "uninstall": "Desinstalar e recuperar",
+      "noTurbo": "Turbo insuficiente.",
+      "take": "Pegar",
+      "chooseComponent": "Escolha um componente",
+      "table": {
+        "5": "escolha",
+        "6": "escolha e role de novo"
+      },
+      "rerollPrompt": "Você rolou {result}. Diligente: rerrolar?",
+      "rolledComponent": "Componente aleatório",
+      "noExchange": "Você precisa de três componentes iguais para trocar.",
+      "exchange": "Trocar 3 por 1",
+      "exchangeHint": "Três componentes iguais viram um à sua escolha.",
+      "exchangeRow": "3 {from} → 1 {to}",
+      "noStyle": "No Laboratório custa 1 de estilo.",
+      "beat": "No Laboratório",
+      "beatHint": "Batida de intervalo (1 de estilo): mexa, instale, troque e role um componente aleatório.",
+      "beatConfirm": "Gastar 1 de estilo em No Laboratório? Mods de uso por laboratório voltam e você rola um componente aleatório. Instale, desinstale e troque nesta aba.",
+      "beatMessage": "Mexendo, projetando, construindo, fazendo compras…",
+      "rollComponent": "Componente aleatório",
+      "pickGear": "Adicionar equipamento",
+      "gearHint": "Construa com componentes, ou adicione de graça (equipamento inicial, prêmios).",
+      "build": "Construir (pagar componentes)",
+      "addFree": "Adicionar de graça",
+      "secondary": "secundária",
+      "nope": {
+        "physical": "nem! físico: 1 encrenca",
+        "energy": "nem! de energia: 1 encrenca"
+      },
+      "nopeHint": "A função permite dar “nem!” nesse tipo de capote por 1 de encrenca; o botão aparece no capote.",
+      "looks": "Visual",
+      "looksPlaceholder": "plástico robusto, cheio de adesivos…",
+      "avoidTag": "evita capote {kind} ({cost})",
+      "avoidHint": "Quando você levar esse tipo de capote, o card mostra um botão para evitá-lo.",
+      "activate": "{name} ({cost})",
+      "turboCost": "{n} turbo",
+      "oncePerLab": "uma vez por laboratório",
+      "noCost": "sem turbo",
+      "spentUntilLab": "Usado: volta no próximo No Laboratório"
+    },
+    "SlamKind": {
+      "physical": "físico",
+      "energy": "de energia",
+      "kinetic": "cinético",
+      "dodgeable": "esquivável"
     }
   }
 }

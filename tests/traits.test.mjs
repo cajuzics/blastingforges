@@ -147,3 +147,11 @@ test("every trait, mode and effect reason has a label", async () => {
   }
   for (const r of ["hype", "clearSlam", "traitUse"]) assert.ok(en.Resource[r], r);
 });
+
+test("Button Masher makes problems worse", async () => {
+  const { BUTTON_MASHER_TURBO } = await import("../module/rules/action.mjs");
+  const s = setTraitOption(withTraits(["buttonMasher"]), "buttonMasher", "other");
+  assert.equal(BUTTON_MASHER_TURBO[s.traitOptions.buttonMasher], 2);
+  assert.equal(resolveAction(s, [4]).result.worseProblems, true);
+  assert.equal(resolveAction(withTraits([]), [4]).result.worseProblems, false);
+});

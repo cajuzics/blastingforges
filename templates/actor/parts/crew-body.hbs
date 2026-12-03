@@ -18,25 +18,73 @@
   <div class="bf-crew-stats">
     <label><span>{{localize "BLASTING.CrewStyle"}}</span>
       <input type="number" min="0" {{#if isCrewSheet}}name="system.style.value"{{else}}data-crew-path="system.style.value"{{/if}} value="{{crew.system.style.value}}" {{disabled (not crew.canEdit)}}></label>
-    <label><span>{{localize "BLASTING.Fame"}}</span>
-      <input type="number" min="0" max="5" {{#if isCrewSheet}}name="system.fame.tier"{{else}}data-crew-path="system.fame.tier"{{/if}} value="{{crew.system.fame.tier}}" {{disabled (not crew.canEdit)}}></label>
+    {{#if isCrewSheet}}
+    <label data-tooltip="BLASTING.CrewUI.fameManual"><span>{{localize "BLASTING.Fame"}}</span>
+      <input type="number" min="0" max="5" name="system.fame.tier" value="{{crew.system.fame.tier}}" {{disabled (not crew.canEdit)}}></label>
+    {{/if}}
     <label><span>{{localize "BLASTING.Crew.FIELDS.hangout.label"}}</span>
       <input type="text" {{#if isCrewSheet}}name="system.hangout"{{else}}data-crew-path="system.hangout"{{/if}} value="{{crew.system.hangout}}" {{disabled (not crew.canEdit)}}></label>
   </div>
 
   <section class="bf-members">
     {{#each crew.members}}<img src="{{img}}" alt="{{name}}" data-tooltip="{{name}}">{{/each}}
+    {{#unless isCrewSheet}}<button type="button" class="bf-inline-button" data-action="contributeStyle" data-tooltip="BLASTING.CrewUI.contributeTip"><i class="fa-solid fa-hand-holding-heart"></i> {{localize "BLASTING.CrewUI.contribute"}}</button>{{/unless}}
+  </section>
+
+  <section class="bf-fame">
+    <h3>{{localize "BLASTING.Fame"}}: {{crew.fame.tier}} · {{localize crew.fame.label}}</h3>
+    <ol class="bf-fame-track">
+      {{#each crew.fame.track}}<li class="{{#if reached}}reached{{/if}}" data-tooltip="{{localize label}}">{{tier}}</li>{{/each}}
+    </ol>
+    {{#if crew.fame.benefits.length}}
+    <ul class="bf-fame-benefits">{{#each crew.fame.benefits}}<li>{{localize this}}</li>{{/each}}</ul>
+    {{/if}}
+    <div class="bf-crew-buttons">
+      {{#if crew.fame.nextCost}}
+      <button type="button" data-action="crewRaiseFame" {{disabled (not crew.canEdit)}}><i class="fa-solid fa-star"></i> {{localize "BLASTING.CrewUI.raiseFame"}} ({{crew.fame.nextCost}} {{localize "BLASTING.CrewStyle"}})</button>
+      {{/if}}
+      <button type="button" data-action="crewBuyPerk" {{disabled (not crew.canEdit)}}><i class="fa-solid fa-gift"></i> {{localize "BLASTING.CrewUI.buyPerk"}}</button>
+      <button type="button" data-action="crewEndOfRun" {{disabled (not crew.canEdit)}} data-tooltip="BLASTING.CrewUI.endOfRunHint"><i class="fa-solid fa-flag-checkered"></i> {{localize "BLASTING.CrewUI.endOfRun"}}</button>
+    </div>
+  </section>
+
+  <section class="bf-brands">
+    <h3>{{localize "BLASTING.Crew.FIELDS.brands.label"}} <small>({{crew.brandList.length}}/{{crew.system.brandSlots}})</small>
+      {{#if crew.canAddBrand}}<a class="bf-add-inline" data-action="crewAddBrand" data-tooltip="BLASTING.CrewUI.addBrand"><i class="fa-solid fa-plus"></i></a>{{/if}}
+    </h3>
+    {{#each crew.brandList}}
+    <div class="bf-card bf-brand"><strong>{{localize name}}</strong> <small>{{localize bonus}}</small>
+      {{#if ../crew.canEdit}}<a data-action="crewRemoveBrand" data-brand="{{key}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}
+    </div>
+    {{else}}
+    <p class="bf-empty">{{localize "BLASTING.CrewUI.noBrands"}}</p>
+    {{/each}}
+  </section>
+
+  <section class="bf-perks">
+    <h3>{{localize "BLASTING.CrewUI.perks"}}</h3>
+    {{#each crew.perks}}
+    <div class="bf-card bf-perk" data-perk-id="{{id}}">
+      <header><strong>{{name}}</strong> <span class="bf-badge">{{tier}}</span>
+        {{#if ../crew.canEdit}}<a data-action="crewDeletePerk"><i class="fa-solid fa-trash"></i></a>{{/if}}
+      </header>
+      <div>{{{summary}}}</div>
+    </div>
+    {{else}}
+    <p class="bf-empty">{{localize "BLASTING.CrewUI.noPerks"}}</p>
+    {{/each}}
   </section>
 
   <section class="bf-fractures">
-    <h3>{{localize "BLASTING.Fractures"}} <small>({{crew.fractures.length}}/{{crew.system.fractureSlots}})</small></h3>
+    <h3>{{localize "BLASTING.Fractures"}} <small>({{crew.fractures.length}}/{{crew.system.fractureSlots}})</small>
+      <a class="bf-add-inline" data-action="crewFracture" data-tooltip="BLASTING.CrewUI.takeFracture"><i class="fa-solid fa-heart-crack"></i></a>
+    </h3>
     {{#each crew.fractures}}
     <div class="bf-slam">
       <input type="text" data-array="fractures" data-index="{{index}}" data-key="text" value="{{text}}" {{disabled (not ../crew.canEdit)}}>
       <a data-action="arrayRemove" data-array="fractures" data-index="{{index}}"><i class="fa-solid fa-xmark"></i></a>
     </div>
     {{/each}}
-    <a class="bf-add" data-action="arrayAdd" data-array="fractures" data-template='{"text":""}'><i class="fa-solid fa-plus"></i></a>
   </section>
 
   <section class="bf-factions">

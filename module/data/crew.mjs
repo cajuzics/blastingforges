@@ -1,7 +1,8 @@
 import { counter, boostKickPool } from "./fields.mjs";
 import {
-  BRANDS, BASE_HYPE, BASE_FRACTURE_SLOTS, FACTION_KINDS, FACTION_MIN, FACTION_MAX
+  BRANDS, BASE_FRACTURE_SLOTS, FACTION_KINDS, FACTION_MIN, FACTION_MAX
 } from "../rules/constants.mjs";
+import { hypeMax, brandSlots, nextTierCost } from "../rules/crew.mjs";
 
 const { SchemaField, StringField, BooleanField, ArrayField, HTMLField, NumberField } = foundry.data.fields;
 
@@ -33,9 +34,13 @@ export default class CrewData extends foundry.abstract.TypeDataModel {
   }
 
   prepareDerivedData() {
-    this.hype.boost.max = BASE_HYPE.boost + this.bonusHype.boost;
-    this.hype.kick.max = BASE_HYPE.kick + this.bonusHype.kick;
+    const hype = hypeMax(this.bonusHype);
+    this.hype.boost.max = hype.boost;
+    this.hype.kick.max = hype.kick;
     this.fractureSlots = BASE_FRACTURE_SLOTS + this.bonusFractureSlots;
+    this.brandSlots = brandSlots(this.fame.tier);
+    this.nextFameCost = nextTierCost(this.fame.tier);
+    this.perkKeys = (this.parent?.items ?? []).filter(i => i.type === "perk").map(i => i.system.key);
   }
 
   /** Characters whose `crew` field points at this crew. */

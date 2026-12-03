@@ -4,7 +4,7 @@
 import { COMPONENT_TYPES, PERSONALITIES } from "../rules/constants.mjs";
 import { counter } from "./fields.mjs";
 import { TRAITS, usesPerRun } from "../rules/traits.mjs";
-import { SIGNATURES, MODS } from "../rules/devices.mjs";
+import { SIGNATURES, MODS, GEAR } from "../rules/devices.mjs";
 
 const { SchemaField, StringField, BooleanField, HTMLField, NumberField } = foundry.data.fields;
 
@@ -92,8 +92,16 @@ export class GearData extends foundry.abstract.TypeDataModel {
     return {
       ...baseSchema(),
       cost: componentCost(),
-      uses: new SchemaField({ value: counter(), max: counter() })
+      uses: new SchemaField({ value: counter(), max: counter() }),
+      /** Avoid-a-slam gear already used (3D-Printed Ablatine until In the Lab, Slam Patch for good). */
+      spent: new BooleanField({ initial: false })
     };
+  }
+
+  prepareDerivedData() {
+    const def = GEAR[this.key];
+    this.avoid = def?.avoid ?? null;
+    this.nope = def?.nope ?? null;
   }
 }
 

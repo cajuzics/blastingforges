@@ -8,6 +8,9 @@
  * Inputs carrying `data-crew-path` edit the linked crew actor instead of this one
  * (used by the Crew tab on character sheets).
  */
+import * as CrewUI from "../apps/crew.mjs";
+import { FAME_TIERS, PERKS } from "../rules/crew.mjs";
+
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
 
@@ -19,9 +22,51 @@ export default class BlastingActorSheet extends HandlebarsApplicationMixin(Actor
     actions: {
       arrayAdd: BlastingActorSheet.#onArrayAdd,
       arrayRemove: BlastingActorSheet.#onArrayRemove,
-      setCounter: BlastingActorSheet.#onSetCounter
+      setCounter: BlastingActorSheet.#onSetCounter,
+      crewRaiseFame: function () { return CrewUI.raiseFame(this._crewActor); },
+      crewBuyPerk: function () { return CrewUI.buyPerk(this._crewActor); },
+      crewAddBrand: function () { return CrewUI.addBrand(this._crewActor); },
+      crewRemoveBrand: function (event, target) { return CrewUI.removeBrand(this._crewActor, target.dataset.brand); },
+      crewFracture: function () { return CrewUI.takeFracture(this._crewActor); },
+      crewEndOfRun: function () { return CrewUI.endOfRun(this._crewActor); },
+      crewDeletePerk: BlastingActorSheet.#onDeletePerk
     }
   };
+
+  static async #onDeletePerk(event, target) {
+    const crew = this._crewActor;
+    const perk = crew?.items.get(target.closest("[data-perk-id]")?.dataset.perkId);
+    if (!perk || !crew.isOwner) return;
+    const ok = await foundry.applications.api.DialogV2.confirm({
+      window: { title: game.i18n.format("BLASTING.Trait.deleteTitle", { name: perk.name }) },
+      content: `<p>${game.i18n.localize("BLASTING.CrewUI.deletePerkConfirm")}</p>`,
+      rejectClose: false
+    });
+    if (ok) await perk.delete();
+  }
+
+  /** Shared crew context for the crew sheet and the Crew tab of character sheets. */
+  static crewContext(crew) {
+    const s = crew.system;
+    const tier = s.fame.tier;
+    return {
+      fame: {
+        tier,
+        label: `BLASTING.FameTier.${tier}`,
+        nextCost: s.nextFameCost,
+        canRaise: s.nextFameCost !== null && s.style.value >= s.nextFameCost,
+        benefits: FAME_TIERS.slice(1, tier + 1).flatMap(t => t.benefits.map(b => `BLASTING.CrewUI.benefit.${b}`)),
+        track: FAME_TIERS.map(t => ({ tier: t.tier, reached: t.tier <= tier, label: `BLASTING.FameTier.${t.tier}` }))
+      },
+      brandList: s.brands.map(b => ({ key: b, name: `BLASTING.Brand.${b}.name`, bonus: `BLASTING.Brand.${b}.bonus` })),
+      canAddBrand: s.brands.length < s.brandSlots,
+      perks: crew.items.filter(i => i.type === "perk").map(i => ({
+        id: i.id, name: i.name, summary: i.system.summary, tier: i.system.tier,
+        reroll: !!PERKS[i.system.key]?.reroll
+      })),
+      fracturesFull: s.fractures.length >= s.fractureSlots
+    };
+  }
 
   /** The document whose arrays/counters a control edits. */
   _targetFor(element) {

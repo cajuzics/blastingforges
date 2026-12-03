@@ -229,31 +229,40 @@
     },
     "Brand": {
       "shredders": {
-        "name": "Shredders"
+        "name": "Shredders",
+        "bonus": "+3 crew style after runs where you race, chase or land extreme tricks."
       },
       "hackers": {
-        "name": "Hackers"
+        "name": "Hackers",
+        "bonus": "+3 crew style after runs where you salvage parts or mess with tech."
       },
       "goodKids": {
-        "name": "Good Kids"
+        "name": "Good Kids",
+        "bonus": "+3 crew style after runs where you help others or take a stand."
       },
       "punks": {
-        "name": "Punks"
+        "name": "Punks",
+        "bonus": "+3 crew style after runs where you leave your mark or make a statement."
       },
       "partiers": {
-        "name": "Partiers"
+        "name": "Partiers",
+        "bonus": "+3 crew style after runs where you throw a party or have a good time."
       },
       "weirdos": {
-        "name": "Weirdos"
+        "name": "Weirdos",
+        "bonus": "+3 crew style after runs where you take an unconventional approach."
       },
       "couriers": {
-        "name": "Couriers"
+        "name": "Couriers",
+        "bonus": "+3 crew style after runs where you deliver something."
       },
       "ultranauts": {
-        "name": "Ultranauts"
+        "name": "Ultranauts",
+        "bonus": "+3 crew style after runs where you find a new world or deal with dimensional weirdness."
       },
       "underdogs": {
-        "name": "Underdogs"
+        "name": "Underdogs",
+        "bonus": "+3 crew style after runs where you get in over your heads."
       }
     },
     "FactionKind": {
@@ -305,7 +314,9 @@
       "doom": "doom",
       "hype": "hype",
       "clearSlam": "slam cleared",
-      "traitUse": "trait use"
+      "traitUse": "trait use",
+      "legacy": "legacy",
+      "crewStyle": "crew style"
     },
     "Reason": {
       "trick": "trick",
@@ -326,7 +337,10 @@
       "pepTalk": "Pep Talk",
       "lucky": "Lucky",
       "walkItOff": "Walk It Off",
-      "mod": "mod"
+      "mod": "mod",
+      "perk": "perk",
+      "fracture": "fracture",
+      "contribution": "contribution"
     },
     "Dare": {
       "noGain": "— Dare: gain —",
@@ -934,6 +948,78 @@
       "advancedPortalTech": {
         "name": "Advanced Portal Tech",
         "summary": "Lets you use \"double\" and \"triple\" thin-zones. +1d6 to Portal Discovery."
+      },
+      "sludgeFlares": {
+        "name": "Sludge Flares",
+        "summary": "Crack the stick and a container's worth of sticky foam gushes out. Pack of two."
+      },
+      "hardlightMarker": {
+        "name": "Hardlight Marker",
+        "summary": "Draw floating, glass-strong lines of solid light."
+      },
+      "maserGrenades": {
+        "name": "Maser Grenades",
+        "summary": "Explode into a field of microwaves that cooks what's inside. Pack of two."
+      },
+      "smartCord": {
+        "name": "Smart Cord",
+        "summary": "A hundred feet of rope that ties and anchors itself on command."
+      },
+      "fustMix": {
+        "name": "The Mix",
+        "summary": "A disc of curated songs, always the right one for the moment."
+      },
+      "beamFilter": {
+        "name": "Beam Filter",
+        "summary": "Changes your raygun's energy type and how the beam looks."
+      },
+      "gravityStickers": {
+        "name": "Gravity Stickers",
+        "summary": "Each sticker cancels a lot of weight from what it's stuck to. Pack of three."
+      },
+      "panicFuelLine": {
+        "name": "Energy Fuel-Line",
+        "summary": "A cup of energy drink that never runs out."
+      },
+      "stasisStickers": {
+        "name": "Stasis Stickers",
+        "summary": "Slow entropy in whatever they're stuck to. Pack of three."
+      },
+      "augBand": {
+        "name": "Aug Band",
+        "summary": "Projects filters onto your face, up to passing as someone else."
+      },
+      "particleBondTights": {
+        "name": "Particle Bond Tights",
+        "summary": "Nope scrapes, bites and other lacerations for only 1 trouble."
+      },
+      "printedAblatine": {
+        "name": "3D-Printed Ablatine",
+        "summary": "Avoid one physical slam for free. Resets at your next In the Lab."
+      },
+      "knockoffTee": {
+        "name": "Knock-off Tee",
+        "summary": "Nope slams from lasers and other energy for only 1 trouble."
+      },
+      "escapeBag": {
+        "name": "Escape Bag",
+        "summary": "Single use: instead of a serious injury, a cushion sphere drops you back home."
+      },
+      "awfBracelet": {
+        "name": "AWF Bracelet",
+        "summary": "Nope slime, tentacles and mouths for only 1 trouble."
+      },
+      "duraweaveJacket": {
+        "name": "Duraweave Jacket",
+        "summary": "Nope bruising, bludgeoning and crushing for only 1 trouble."
+      },
+      "linkPatchDuo": {
+        "name": "Link Patch Duo",
+        "summary": "Two patches: swap places in the same universe and talk telepathically (emoji only)."
+      },
+      "slamPatch": {
+        "name": "Slam Patch",
+        "summary": "Avoid one physical slam for free. Then it fades for good."
       }
     },
     "Lab": {
@@ -1004,13 +1090,163 @@
       "spentUntilLab": "Used: comes back at the next In the Lab",
       "spendTurboTitle": "Spend {n} turbo",
       "spendTurboHint": "Choose which turbo points to spend.",
-      "spend": "Spend"
+      "spend": "Spend",
+      "singleUse": "single use",
+      "specialGear": "Special gear",
+      "nopeTag": "nope {kind}: 1 trouble",
+      "used": "Used"
     },
     "SlamKind": {
       "physical": "physical",
       "energy": "energy",
       "kinetic": "kinetic",
-      "dodgeable": "dodgeable"
+      "dodgeable": "dodgeable",
+      "laceration": "laceration",
+      "slime": "slime/tentacle",
+      "blunt": "blunt"
+    },
+    "FameTier": {
+      "0": "Nobodies",
+      "1": "Up & Comers",
+      "2": "Well-Established",
+      "3": "Major Players",
+      "4": "Rising Stars",
+      "5": "Legends"
+    },
+    "Perk": {
+      "masks": {
+        "name": "Masks",
+        "summary": "Colourful air filters: survive Haz 1 worlds."
+      },
+      "advancedPortalTech": {
+        "name": "Advanced Portal Tech",
+        "summary": "Portal through thicker zones."
+      },
+      "hazwear": {
+        "name": "Hazwear",
+        "summary": "Protective suits in many styles: survive Haz 2 worlds."
+      },
+      "stickerSpotted": {
+        "name": "Sticker Spotted",
+        "summary": "The crew's name somewhere it will last. +1 legacy each."
+      },
+      "protectiveFans": {
+        "name": "Protective Fans",
+        "summary": "Loyal fans who clap back and keep watch. Reroll challenges."
+      },
+      "blurb": {
+        "name": "Blurb",
+        "summary": "A quick mention in the scene's magazine. +1 with two factions."
+      },
+      "logicBinders": {
+        "name": "Logic Binders",
+        "summary": "Protect your math: survive Haz 3 worlds."
+      },
+      "smallPressMerch": {
+        "name": "Small-Press Merch",
+        "summary": "Shirts, stickers, pins and patches. +1 hype."
+      },
+      "improvedHangout": {
+        "name": "Improved Hangout",
+        "summary": "Move into an off-world skate shop, pizza place, lab…"
+      },
+      "diehardFans": {
+        "name": "Diehard Fans",
+        "summary": "Fans for life. +1 legacy each."
+      },
+      "nameOnShoe": {
+        "name": "Name on a Shoe",
+        "summary": "A custom shoe, deck or similar with your name. +1 hype."
+      },
+      "eponymous": {
+        "name": "Eponymous",
+        "summary": "A route, spot or trick named after the crew. +1 legacy each."
+      },
+      "article": {
+        "name": "Article",
+        "summary": "A full article about you. +1 with two factions."
+      },
+      "tastemakerFans": {
+        "name": "Tastemaker Fans",
+        "summary": "Influencers and industry people. +2 crew style per run."
+      },
+      "quantumHangout": {
+        "name": "Quantum Hangout",
+        "summary": "Your hangout in your own private demiplane."
+      },
+      "imageRights": {
+        "name": "Image Rights",
+        "summary": "Your own action figures and game skins. +1 legacy each."
+      },
+      "screamingFans": {
+        "name": "Screaming Fans",
+        "summary": "A horde of groupies and stans. +1 hype."
+      },
+      "coverStory": {
+        "name": "Cover Story",
+        "summary": "You're on the cover. +1 legacy each."
+      }
+    },
+    "CrewUI": {
+      "hypeTitle": "+1 hype: {source}",
+      "hypeHint": "Which hype box does the crew gain?",
+      "confirm": "Confirm",
+      "noFactions": "Add factions to the crew first.",
+      "factionsTitle": "{source}: +1 with {n} factions",
+      "factionsHint": "Choose {n} factions to move +1.",
+      "reachedTier": "Fame: {tier}!",
+      "raiseFame": "Raise fame",
+      "maxFame": "The crew is already Legends.",
+      "needStyle": "Needs {n} crew style.",
+      "raiseConfirm": "Spend {n} crew style to become {tier}?",
+      "buyPerk": "Buy perk",
+      "freeStarting": "free (starting perk)",
+      "styleCost": "{n} style",
+      "why": {
+        "unknown": "Unknown perk.",
+        "owned": "Already owned.",
+        "tier": "Fame tier too low.",
+        "style": "Not enough crew style."
+      },
+      "perkHint": "Crew style available: {n}. Your first perk can be Masks or Advanced Portal Tech for free.",
+      "buy": "Buy",
+      "boughtPerk": "New perk: {perk}",
+      "addBrand": "Add brand",
+      "brandHint": "Pick up to {n} brands. Each one gives +3 crew style after a run that fits it.",
+      "brandWhy": {
+        "unknown": "Unknown brand.",
+        "duplicate": "Already one of your brands.",
+        "full": "No free brand slot."
+      },
+      "takeFracture": "Take a fracture",
+      "fractureHint": "What strained the crew? Be descriptive.",
+      "breakUpTitle": "The crew breaks up!",
+      "breakUpConfirm": "Every fracture box is full: the crew breaks up. Every member marks 1 doom and one or more must leave. Continue?",
+      "breakUpDoom": "The crew broke up",
+      "breakUpMessage": "Every member marks 1 doom. Who leaves? Getting back together takes a big sacrifice.",
+      "endOfRun": "End of run: crew style",
+      "endOfRunHint": "Check the brands that fit this run: +3 crew style each.",
+      "noBrands": "No brands yet.",
+      "gainedStyle": "+{n} crew style",
+      "noStyle": "You have no style to give.",
+      "contribute": "Give style to the crew",
+      "contributeTip": "Move some of your style to the crew to buy fame and perks.",
+      "contributeHint": "How much of your style goes to {crew}? (up to {max})",
+      "contributed": "{name} gave {n} style to the crew.",
+      "perks": "Perks",
+      "noPerks": "No perks yet.",
+      "deletePerkConfirm": "Remove this perk? Its effects stay as they are.",
+      "fameManual": "Manual correction. Use \"Raise fame\" to pay and apply the benefits.",
+      "benefit": {
+        "opportunities": "+1 to opportunities",
+        "challenges": "+1 to challenges",
+        "rebrand": "You may rebrand",
+        "neutralFactions": "+1 and −1 with two neutral factions",
+        "freePortal": "Gain 1 free two-way portal",
+        "fourFactions": "Four factions move further from neutral",
+        "thirdBrand": "Gain a third brand",
+        "hype": "+1 hype"
+      }
     }
   }
 }

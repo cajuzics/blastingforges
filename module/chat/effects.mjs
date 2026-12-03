@@ -89,6 +89,14 @@ async function applyResource(actor, e) {
       return item.update({ "system.used": Math.min(usesPerRun(e.key), (item.system.used ?? 0) + 1) });
     }
 
+    case "legacy":
+      return actor.update({
+        "system.chronicle": [...s.chronicle, { kind: "legacy", text: e.text ?? "", earnedAt: Date.now() }]
+      });
+
+    case "crewStyle":
+      return actor.update({ "system.style.value": Math.max(0, s.style.value + e.delta) });
+
     case "doom":
       return actor.update({
         "system.chronicle": [...s.chronicle, { kind: "doom", text: e.text, earnedAt: Date.now() }]

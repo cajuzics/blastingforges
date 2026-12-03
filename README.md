@@ -1,0 +1,15 @@
+# Blasting Forges
+
+An unofficial Foundry VTT (v14) game system for playing hoverboard-and-raygun teen adventures with the rules from *Slugblaster* by Mikey Hamm.
+
+This repository contains only original code and summarized rules. It does not include the rulebook text. You need your own copy of the book to play.
+
+## Development
+
+- No build step: the system is plain ES modules, Handlebars templates and CSS.
+- Rule logic that does not depend on Foundry lives in `module/rules/` and is covered by tests in `tests/`.
+- Run the tests with `npm test` (Node 22+).
+
+## Installing for local testing
+
+Clone this repository into your Foundry data folder as `Data/systems/blastingforges`, then restart Foundry.

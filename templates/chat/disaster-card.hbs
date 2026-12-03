@@ -1,0 +1,42 @@
+<div class="bf-disaster-card status-{{state.status}} {{#if result.isDisaster}}is-disaster{{/if}}">
+  <header class="bf-card-header">
+    {{#if actor.img}}<img src="{{actor.img}}" alt="{{actor.name}}">{{/if}}
+    <div>
+      <h3>{{actor.name}}</h3>
+      <span class="bf-card-kind">{{localize "BLASTING.Disaster.title"}} · {{localize reasonLabel}}</span>
+    </div>
+  </header>
+
+  {{#if open}}
+  <p>{{localize "BLASTING.Disaster.pool" dice=state.dice}}</p>
+  <button type="button" class="bf-roll-button" data-owner-only data-card-action="roll"><i class="fa-solid fa-dice"></i> {{localize "BLASTING.Disaster.roll"}}</button>
+  {{/if}}
+
+  {{#if result}}
+  <div class="bf-card-result outcome-{{result.outcome}}">
+    {{#if state.automatic}}
+    <p class="bf-problem">{{localize "BLASTING.Disaster.automatic"}}</p>
+    {{else}}
+    <div class="bf-dice">{{#each result.dice}}<span class="bf-die {{#if top}}top{{/if}}">{{v}}</span>{{/each}}</div>
+    {{/if}}
+    <h2 class="bf-outcome">{{localize result.outcomeLabel}}</h2>
+    {{#if result.effects.length}}
+    <ul class="bf-effects">{{#each result.effects}}<li><strong>{{who}}</strong> {{signed}} {{localize label}}</li>{{/each}}</ul>
+    {{/if}}
+  </div>
+  {{/if}}
+
+  {{#if needsDoom}}
+  <div class="bf-doom" data-owner-only>
+    <span class="bf-card-label">{{localize "BLASTING.Disaster.doomPrompt"}}</span>
+    <input type="text" name="doomText" placeholder="{{localize 'BLASTING.Disaster.doomPlaceholder'}}">
+    <div class="bf-gm-buttons">
+      <button type="button" data-card-action="randomIdea"><i class="fa-solid fa-dice"></i> {{localize "BLASTING.Disaster.randomIdea"}}</button>
+      <button type="button" data-card-action="doom"><i class="fa-solid fa-skull"></i> {{localize "BLASTING.Disaster.recordDoom"}}</button>
+    </div>
+  </div>
+  {{/if}}
+  {{#if state.doom}}
+  <p class="bf-doom-recorded"><i class="fa-solid fa-skull"></i> {{state.doom}}</p>
+  {{/if}}
+</div>

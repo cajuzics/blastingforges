@@ -268,7 +268,10 @@
       "NeedGM": "This needs a GM online (or the card's author) to apply.",
       "NoCharacter": "Assign a character to your user to help.",
       "NoPool": "You can't spend from that pool.",
-      "PoolEmpty": "That pool is empty."
+      "PoolEmpty": "That pool is empty.",
+      "DescribeProblem": "Describe the snag or slam first.",
+      "DescribeDoom": "Describe the doom first.",
+      "NoPlayerCharacters": "No characters owned by players."
     },
     "GM": "GM",
     "Outcome": {
@@ -280,14 +283,19 @@
       "style": "style",
       "trouble": "trouble",
       "attitude": "attitude",
-      "bite": "bite"
+      "bite": "bite",
+      "slam": "slam",
+      "doom": "doom"
     },
     "Reason": {
       "trick": "trick",
       "dare": "dare",
       "steezey": "Steezey",
       "refill": "attitude refill",
-      "talent": "talent"
+      "talent": "talent",
+      "problem": "problem",
+      "nope": "nope",
+      "disaster": "disaster"
     },
     "Dare": {
       "noGain": "— Dare: gain —",
@@ -328,6 +336,62 @@
     },
     "Alert": {
       "TroubleFull": "{name} marked the last trouble box: disaster roll!"
+    },
+    "Problem": {
+      "snag": "Snag",
+      "slam": "Slam",
+      "bite": "Bite",
+      "accept": "Take it",
+      "nope": "Nope!",
+      "nopeIntensifier": "Nope only the \"super\"",
+      "gmTitle": "GM: choose the problem",
+      "placeholder": "Describe it (e.g. bruised ribs, the alarm goes off)",
+      "ideasTitle": "Ideas",
+      "ideas": {
+        "1": "A new threat or obstacle shows up",
+        "2": "The task gets harder: start or extend a track",
+        "3": "Things get more dangerous: future problems are worse",
+        "4": "A twist changes what the scene is about",
+        "5": "You lose an asset or a piece of gear",
+        "6": "A slam: bruised, slimed, humiliated, glitching device"
+      },
+      "status": {
+        "pending": "waiting for the player",
+        "accepted": "taken",
+        "noped": "noped!",
+        "partial": "noped the \"super\"",
+        "done": "noted"
+      }
+    },
+    "Disaster": {
+      "title": "Disaster",
+      "reason": {
+        "endOfRun": "end of the run",
+        "troubleFull": "trouble full",
+        "slamsFull": "no slam box left",
+        "bite": "GM bite"
+      },
+      "pool": "Roll {dice}d6 (one per empty trouble box). The highest counts.",
+      "roll": "Roll disaster",
+      "automatic": "Disaster strikes, no roll.",
+      "outcome": {
+        "easy": "Easy street! +1 style",
+        "closeCall": "Close call! +1 trouble",
+        "disaster": "Disaster!"
+      },
+      "doomPrompt": "What went really wrong? This becomes doom.",
+      "doomPlaceholder": "Describe the doom",
+      "randomIdea": "Random idea",
+      "recordDoom": "Record doom",
+      "ideas": {
+        "1": "Injury: you need a hospital",
+        "2": "Loss: your signature device is lost, stolen or wrecked",
+        "3": "Peelback damage: yanked home violently",
+        "4": "Peelback accident: tossed somewhere in the multiverse",
+        "5": "Capture: Rescue (or your parents) catch you",
+        "6": "Personal: the worst text you could get"
+      },
+      "requestAll": "Disaster rolls"
     }
   }
 }

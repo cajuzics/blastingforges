@@ -88,5 +88,13 @@ export const TRAIT_KEYS = Object.freeze({
 /** Traits that let you mark 1 trouble to turn a 1-3 into a 4/5. */
 export const TALENT_TRAITS = Object.freeze(["skill", "rawTalent", "knowHow", "passion", "quirk"]);
 
+export const SOCKET_ACTIONS = Object.freeze({
+  mutateCard: "mutateCard",
+  applyEffects: "applyEffects"
+});
+
+/** Trait that adds +1d6 to disaster rolls (The Guts). */
+export const WALKING_DISASTER = "walkingDisaster";
+
 /** Game phases controlled by the GM phase HUD. */
 export const PHASES = Object.freeze(["run", "disaster", "cleanup", "downtime"]);

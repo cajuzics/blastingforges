@@ -12,6 +12,8 @@ import { registerSettings } from "./settings.mjs";
 import { onRenderChatMessage, registerSocket } from "./chat/cards.mjs";
 import { createActionCard, registerActionCard } from "./chat/action-card.mjs";
 import { createDisasterCard, requestDisasterRolls, registerDisasterCard } from "./chat/disaster-card.mjs";
+import { openTraitPicker, resetTraitUses, traitItemData } from "./apps/traits.mjs";
+import * as traits from "./rules/traits.mjs";
 import * as rules from "./rules/rolls.mjs";
 import * as constants from "./rules/constants.mjs";
 
@@ -20,7 +22,11 @@ const { SYSTEM_ID } = constants;
 Hooks.once("init", () => {
   console.log(`${SYSTEM_ID} | Initializing`);
 
-  game.blastingforges = { rules, constants, createActionCard, createDisasterCard, requestDisasterRolls };
+  game.blastingforges = {
+    rules, constants, traits,
+    createActionCard, createDisasterCard, requestDisasterRolls,
+    openTraitPicker, resetTraitUses, traitItemData
+  };
   registerActionCard();
   registerDisasterCard();
 

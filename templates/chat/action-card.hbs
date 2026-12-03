@@ -17,6 +17,7 @@
     <span data-tooltip="BLASTING.Card.diceHint"><i class="fa-solid fa-dice-six"></i> {{totals.dice}}d6</span>
     <span data-tooltip="BLASTING.Kick"><i class="fa-solid fa-bolt"></i> {{totals.kicks}}</span>
     {{#if totals.permanentDice}}<span class="bf-chip">{{localize "BLASTING.Card.chillDie"}}</span>{{/if}}
+    {{#each bonuses}}<span class="bf-chip bf-trait-chip">{{localize label}}{{#if dice}} +{{dice}}d6{{/if}}{{#if kicks}} +{{kicks}} <i class="fa-solid fa-bolt"></i>{{/if}}</span>{{/each}}
   </div>
 
   {{#if contributions.length}}
@@ -59,8 +60,43 @@
       <select name="dareCost">{{selectOptions dareCosts selected=state.dare.cost blank="BLASTING.Dare.noCost" localize=true}}</select>
     </div>
 
+    {{#if traitOptions.any}}
+    <div class="bf-card-traits" data-roller-only>
+      <span class="bf-card-label">{{localize "BLASTING.Traits"}}</span>
+      {{#with traitOptions}}
+      {{#if patient}}
+      <label class="bf-trait-option"><span>{{localize "BLASTING.Trait.patient.name"}}</span>
+        <select data-trait-option="patient">{{selectOptions dieOrKick selected=patient.value blank="—" localize=true}}</select>
+      </label>
+      {{/if}}
+      {{#if doubleDare}}
+      <label class="bf-trait-option" data-tooltip="BLASTING.Trait.option.doubleDareHint"><span>{{localize "BLASTING.Trait.doubleDare.name"}}</span>
+        <select data-trait-option="doubleDare">{{selectOptions twoDiceOrKicks selected=doubleDare.value blank="—" localize=true}}</select>
+      </label>
+      {{/if}}
+      {{#if sacrificeBody}}
+      <label class="bf-trait-option" data-tooltip="BLASTING.Trait.option.sacrificeHint"><input type="checkbox" data-trait-option="sacrificeBody" {{checked sacrificeBody.checked}}> {{localize "BLASTING.Trait.sacrificeBody.name"}} (+2d6)</label>
+      {{#if sacrificeBody.checked}}<input type="text" data-trait-option="sacrificeText" value="{{sacrificeBody.text}}" placeholder="{{localize 'BLASTING.Trait.option.sacrificePlaceholder'}}">{{/if}}
+      {{/if}}
+      {{#if lateralThinking}}
+      <label class="bf-trait-option" data-tooltip="BLASTING.Trait.option.lateralHint"><input type="checkbox" data-trait-option="lateralThinking" {{checked lateralThinking.checked}}> {{localize "BLASTING.Trait.lateralThinking.name"}}</label>
+      {{/if}}
+      {{#if technobabble}}
+      <label class="bf-trait-option" data-tooltip="BLASTING.Trait.option.technobabbleHint"><input type="checkbox" data-trait-option="technobabble" {{checked technobabble.checked}} {{disabled technobabble.disabled}}> {{localize "BLASTING.Trait.technobabble.name"}} (+1d6) <small>{{localize "BLASTING.Trait.usesLeft" n=technobabble.usesLeft}}</small></label>
+      {{/if}}
+      {{/with}}
+    </div>
+    {{/if}}
+
     <div class="bf-card-buttons" data-roller-only>
       <button type="button" class="bf-trick-toggle {{#if state.isTrick}}active{{/if}}" data-card-action="trick">{{localize "BLASTING.Card.checkIt"}}</button>
+      {{#if traitOptions.middleFinger}}
+      {{#if traitOptions.middleFinger.spent}}
+      <span class="bf-chip bf-spent" data-tooltip="BLASTING.Trait.option.middleFingerSpent"><i class="fa-solid fa-hand-middle-finger"></i> {{localize "BLASTING.Trait.option.spentThisRun"}}</span>
+      {{else}}
+      <button type="button" class="bf-middle-finger" data-card-action="middleFinger" data-tooltip="BLASTING.Trait.option.middleFingerHint"><i class="fa-solid fa-hand-middle-finger"></i> {{localize "BLASTING.Trait.middleFinger.name"}}</button>
+      {{/if}}
+      {{/if}}
       <button type="button" class="bf-roll-button" data-card-action="roll"><i class="fa-solid fa-dice"></i> {{localize "BLASTING.Card.roll"}}</button>
     </div>
   </div>
@@ -72,6 +108,7 @@
       {{#each result.dice}}<span class="bf-die {{#if top}}top{{/if}}">{{v}}</span>{{/each}}
     </div>
     <h2 class="bf-outcome">{{localize result.outcomeLabel}}</h2>
+    {{#if result.middleFinger}}<p class="bf-chip">{{localize "BLASTING.Trait.option.middleFingerUsed"}}</p>{{/if}}
     {{#if result.talentUsed}}<p class="bf-chip">{{localize "BLASTING.Card.talentUsed"}}</p>{{/if}}
     {{#if result.problem}}
     <p class="bf-problem">{{#if result.worseProblems}}{{localize "BLASTING.Card.worseProblem"}}{{else}}{{localize "BLASTING.Card.problem"}}{{/if}}</p>
@@ -95,11 +132,13 @@
     <li class="bf-problem-entry type-{{type}} status-{{status}}">
       <span class="bf-problem-type">{{localize typeLabel}}{{#if super}} · {{localize "BLASTING.Super"}}{{/if}}</span>
       {{#if text}}<strong>{{text}}</strong>{{/if}}
+      <small class="bf-problem-target">{{who}}{{#if covered}} · {{localize "BLASTING.Problem.coveredFor" name=covered}}{{/if}}</small>
       {{#if pending}}
       <div class="bf-slam-answer">
         <button type="button" data-card-action="answer" data-id="{{id}}" data-choice="accept">{{localize "BLASTING.Problem.accept"}}</button>
         <button type="button" data-card-action="answer" data-id="{{id}}" data-choice="nope">{{localize "BLASTING.Problem.nope"}} ({{nopeCost}} <i class="fa-solid fa-triangle-exclamation"></i>)</button>
         {{#if super}}<button type="button" data-card-action="answer" data-id="{{id}}" data-choice="nopeIntensifier">{{localize "BLASTING.Problem.nopeIntensifier"}} (2 <i class="fa-solid fa-triangle-exclamation"></i>)</button>{{/if}}
+        <button type="button" class="bf-take-slam" data-card-action="takeSlam" data-id="{{id}}" data-tooltip="BLASTING.Problem.takeForHint"><i class="fa-solid fa-shield-heart"></i> {{localize "BLASTING.Problem.takeFor"}}</button>
       </div>
       {{else}}
       <small>{{localize statusLabel}}</small>

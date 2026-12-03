@@ -2,6 +2,7 @@ import { counter, boostKickPool } from "./fields.mjs";
 import {
   TROUBLE_MAX, BASE_SLAM_SLOTS, PERSONALITIES, BASE_TURBO, COMPONENT_TYPES
 } from "../rules/constants.mjs";
+import { bonusSlamSlots } from "../rules/traits.mjs";
 
 const {
   SchemaField, StringField, BooleanField, ArrayField, HTMLField,
@@ -67,7 +68,9 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
 
     this.trouble.max = TROUBLE_MAX;
     this.trouble.empty = TROUBLE_MAX - this.trouble.value;
-    this.slamSlots = BASE_SLAM_SLOTS + this.bonusSlamSlots;
+    // Embedded items are prepared before the actor's derived data.
+    this.traitKeys = (this.parent?.items ?? []).filter(i => i.type === "trait").map(i => i.system.key).filter(Boolean);
+    this.slamSlots = BASE_SLAM_SLOTS + this.bonusSlamSlots + bonusSlamSlots(this.traitKeys);
 
     this.legacy = this.chronicle.filter(e => e.kind === "legacy").length;
     this.doom = this.chronicle.filter(e => e.kind === "doom").length;

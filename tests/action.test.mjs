@@ -17,7 +17,7 @@ test("totals count boosts, kicks, dare and the Chill die", () => {
   s = addContribution(s, c("a", "turbo", "boost"));
   s = addContribution(s, c("b", "hype", "kick", roller, crew));
   s = setDare(s, { gain: "die", cost: "trouble" });
-  assert.deepEqual(totals(s), { boosts: 1, kicks: 1, dice: 4, permanentDice: 1, helpers: [] });
+  assert.deepEqual(totals(s), { boosts: 1, kicks: 1, dice: 4, permanentDice: 1, helpers: [], bonuses: [] });
 });
 
 test("contributions are idempotent by id and removable", () => {

@@ -26,8 +26,13 @@
   </div>
   {{/if}}
 
+  {{#if canBeTaken}}
+  <button type="button" class="bf-take-disaster" data-card-action="takeDisaster" data-tooltip="BLASTING.Disaster.takeHint"><i class="fa-solid fa-hand-holding-heart"></i> {{localize "BLASTING.Disaster.take"}}</button>
+  {{/if}}
+  {{#if takenBy}}<p class="bf-chip">{{localize "BLASTING.Disaster.takenBy" name=takenBy}}</p>{{/if}}
+
   {{#if needsDoom}}
-  <div class="bf-doom" data-owner-only>
+  <div class="bf-doom" data-doom-owner-only>
     <span class="bf-card-label">{{localize "BLASTING.Disaster.doomPrompt"}}</span>
     <input type="text" name="doomText" placeholder="{{localize 'BLASTING.Disaster.doomPlaceholder'}}">
     <div class="bf-gm-buttons">

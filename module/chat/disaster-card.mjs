@@ -23,14 +23,18 @@ export function registerDisasterCard() {
         const next = Consequences.rollDisasterState(s, d.results);
         return { state: next, effects: next.result.effects };
       },
-      recordDoom: (s, d) => Consequences.recordDoom(s, d.text)
+      recordDoom: (s, d) => Consequences.recordDoom(s, d.text),
+      takeDisaster: (s, d) => Consequences.takeDisaster(s, d.byUuid)
     }
   });
 }
 
+function hasWalkingDisaster(actor) {
+  return !!actor?.items.some(i => i.type === "trait" && i.system.key === WALKING_DISASTER);
+}
+
 function disasterDice(actor) {
-  const walking = actor.items.some(i => i.type === "trait" && i.system.key === WALKING_DISASTER);
-  return disasterPoolSize(actor.system.trouble.value, { bonusDice: walking ? 1 : 0 });
+  return disasterPoolSize(actor.system.trouble.value, { bonusDice: hasWalkingDisaster(actor) ? 1 : 0 });
 }
 
 export async function createDisasterCard(actor, { automatic = false, reason = "endOfRun" } = {}) {
@@ -65,6 +69,8 @@ async function renderCard(state) {
       effects: displayEffects(r.effects)
     },
     needsDoom: r?.outcome === "disaster" && !state.doom,
+    canBeTaken: r?.outcome === "disaster" && !state.doom && !state.takenBy,
+    takenBy: state.takenBy ? (fromUuidSync(state.takenBy)?.name ?? "?") : null,
     ideas: [1, 2, 3, 4, 5, 6].map(n => ({ n, text: game.i18n.localize(`BLASTING.Disaster.ideas.${n}`) }))
   });
 }
@@ -74,7 +80,13 @@ async function onCardAction(event, message) {
   if (!button) return;
   event.preventDefault();
   const state = getState(message);
-  const actor = fromUuidSync(state.actorUuid);
+  if (button.dataset.cardAction === "takeDisaster") {
+    const mine = game.user.character;
+    if (!hasWalkingDisaster(mine) || !mine.isOwner) return;
+    return mutate(message, "takeDisaster", { byUuid: mine.uuid }).catch(err => ui.notifications.error(err.message));
+  }
+  // The doom is written by whoever receives it.
+  const actor = fromUuidSync(Consequences.doomTarget(state));
   if (!actor?.isOwner) return;
   try {
     switch (button.dataset.cardAction) {
@@ -106,7 +118,14 @@ function bindCard(message, html, state) {
   const card = html.querySelector(".bf-disaster-card");
   if (!card || !state) return;
   const owner = !!fromUuidSync(state.actorUuid)?.isOwner;
+  const doomOwner = !!fromUuidSync(Consequences.doomTarget(state))?.isOwner;
   card.querySelectorAll("[data-owner-only]").forEach(el => { if (!owner) el.remove(); });
+  card.querySelectorAll("[data-doom-owner-only]").forEach(el => { if (!doomOwner) el.remove(); });
+  // Walking Disaster: another player's character with the trait can take it.
+  const mine = game.user.character;
+  card.querySelectorAll("[data-card-action=takeDisaster]").forEach(el => {
+    if (game.user.isGM || !mine?.isOwner || mine.uuid === state.actorUuid || !hasWalkingDisaster(mine)) el.remove();
+  });
   card.addEventListener("click", ev => onCardAction(ev, message));
 }
 

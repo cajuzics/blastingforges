@@ -18,6 +18,8 @@ import {
 } from "./cards.mjs";
 import { applyEffects } from "./effects.mjs";
 import { usesPerRun } from "../rules/traits.mjs";
+import { turboSplits } from "../rules/devices.mjs";
+import { spendTurbo } from "../apps/lab.mjs";
 
 const TEMPLATE = `systems/${SYSTEM_ID}/templates/chat/action-card.hbs`;
 
@@ -81,7 +83,9 @@ async function renderCard(state) {
     statusLabel: `BLASTING.Problem.status.${p.status}`,
     pending: p.status === "pending",
     nopeCost: p.super ? 4 : 2,
-    covered: p.coveredUuid ? name(p.coveredUuid) : null
+    covered: p.coveredUuid ? name(p.coveredUuid) : null,
+    avoidedWith: p.avoidedWith ? modName(p.avoidedWith) : null,
+    defenses: p.status === "pending" ? slamDefenses(p) : null
   }));
   return foundry.applications.handlebars.renderTemplate(TEMPLATE, {
     state,
@@ -105,6 +109,37 @@ async function renderCard(state) {
   });
 }
 
+function modName(key) {
+  return game.i18n.localize(`BLASTING.Mod.${key}.name`);
+}
+
+/**
+ * Ways to avoid or cheapen a pending slam:
+ *  - the target's mods that avoid slams (Gravity Spasm, Chrono Clip, Ablatine Plates...);
+ *  - other characters' Guardian Mode robots;
+ *  - signatures that nope a kind of slam for 1 trouble (Powered Armour, Photonic Jacket).
+ * Buttons carry the actor whose resources pay, so each player only sees their own.
+ */
+function slamDefenses(problem) {
+  const target = fromUuidSync(problem.targetUuid);
+  const kind = k => game.i18n.localize(`BLASTING.SlamKind.${k}`);
+  const avoidFrom = (actor, allyOnly) => actor.items
+    .filter(i => i.type === "mod" && i.system.installed && i.system.avoid && !i.system.spent && (!allyOnly || i.system.avoid.ally))
+    .map(i => ({
+      actorUuid: actor.uuid, modId: i.id,
+      label: game.i18n.format("BLASTING.Problem.avoidWith", {
+        mod: allyOnly ? `${i.name} · ${actor.name}` : i.name,
+        cost: i.system.avoid.turbo ? game.i18n.format("BLASTING.Lab.turboCost", { n: i.system.avoid.turbo }) : game.i18n.localize("BLASTING.Lab.oncePerLab")
+      })
+    }));
+  const avoid = target ? avoidFrom(target, false) : [];
+  for (const other of game.actors.filter(a => a.type === "character" && a.uuid !== problem.targetUuid)) avoid.push(...avoidFrom(other, true));
+  const cheapNope = (target?.items ?? [])
+    .filter(i => i.type === "signature" && i.system.nope)
+    .map(i => ({ source: i.system.key, label: game.i18n.format("BLASTING.Problem.nopeCheap", { name: i.name, kind: kind(i.system.nope) }) }));
+  return { avoid, cheapNope, any: avoid.length + cheapNope.length > 0 };
+}
+
 /** Trait controls offered to the roller on an open card. */
 function traitOptionsContext(state, roller) {
   const has = k => (state.traits ?? []).includes(k);
@@ -116,10 +151,12 @@ function traitOptionsContext(state, roller) {
     doubleDare: has("doubleDare") ? { value: o.doubleDare ?? "" } : null,
     lateralThinking: has("lateralThinking") && state.isTrick ? { checked: o.lateralThinking } : null,
     technobabble: has("technobabble") ? { checked: o.technobabble, usesLeft: left("technobabble"), disabled: !o.technobabble && left("technobabble") <= 0 } : null,
+    buttonMasher: has("buttonMasher") ? { value: o.buttonMasher ?? "" } : null,
     middleFinger: has("middleFinger") ? { usesLeft: left("middleFinger"), spent: left("middleFinger") <= 0, maxKicks: Action.MIDDLE_FINGER_MAX_KICKS } : null
   };
   ctx.any = Object.values(ctx).some(Boolean);
   ctx.dieOrKick = { die: "BLASTING.Trait.option.die", kick: "BLASTING.Trait.option.kick" };
+  ctx.masherChoices = { locked: "BLASTING.Trait.option.masherLocked", other: "BLASTING.Trait.option.masherOther" };
   ctx.twoDiceOrKicks = { die: "BLASTING.Trait.option.twoDice", kick: "BLASTING.Trait.option.twoKicks" };
   return ctx;
 }
@@ -217,9 +254,20 @@ async function onCardAction(event, message) {
         const problem = state.problems?.find(p => p.id === button.dataset.id);
         const target = problem && fromUuidSync(problem.targetUuid);
         if (!target?.isOwner) return;
+        const discounted = button.dataset.discounted ? Number(button.dataset.discounted) : null;
         return mutate(message, "answerSlam", {
-          problemId: problem.id, choice: button.dataset.choice, traitKeys: traitKeysOf(target)
+          problemId: problem.id, choice: button.dataset.choice, traitKeys: traitKeysOf(target),
+          discounted, source: button.dataset.source ?? null
         });
+      }
+      case "avoid": {
+        const problem = state.problems?.find(p => p.id === button.dataset.id);
+        const actor = fromUuidSync(button.dataset.actor);
+        const mod = actor?.items.get(button.dataset.mod);
+        if (!problem || problem.status !== "pending" || !actor?.isOwner || !mod?.system.avoid) return;
+        if (!(await spendTurbo(actor, mod.system.avoid.turbo ?? 0))) return;
+        if (mod.system.avoid.oncePerLab) await mod.update({ "system.spent": true });
+        return mutate(message, "answerSlam", { problemId: problem.id, choice: "avoid", source: mod.system.key, byUuid: actor.uuid });
       }
       case "takeSlam": {
         const character = game.user.character;
@@ -274,6 +322,16 @@ async function rollCard(message, { middleFinger = false } = {}) {
   if (middleFinger && t.kicks > Action.MIDDLE_FINGER_MAX_KICKS) {
     return ui.notifications.warn("BLASTING.Warn.MiddleFingerKicks", { localize: true });
   }
+  // Button Masher: pay its turbo before rolling.
+  const masher = traitKeys.includes("buttonMasher") ? state.traitOptions?.buttonMasher : null;
+  if (masher) {
+    const t = roller.system.turbo;
+    if (!turboSplits({ boost: t.boost.value, kick: t.kick.value }, Action.BUTTON_MASHER_TURBO[masher]).length) {
+      return ui.notifications.warn("BLASTING.Lab.noTurbo", { localize: true });
+    }
+    // The player chooses boost or kick before the dice are rolled.
+    if (!(await spendTurbo(roller, Action.BUTTON_MASHER_TURBO[masher]))) return;
+  }
 
   let results = [6];
   const extra = {};
@@ -288,7 +346,7 @@ async function rollCard(message, { middleFinger = false } = {}) {
     t.helpers.map(u => [u, fromUuidSync(u)?.system?.personality ?? ""])
   );
   const next = Action.resolveAction(state, results, { traitKeys, helperPersonalities, middleFinger });
-  // Spend once-per-run uses right away, on the roller's own items, before anything else.
+  // Spend once-per-run uses and Button Masher turbo right away, before anything else.
   for (const key of needs) await spendTraitUse(roller, key);
   await saveState(message, next, extra);
   await applyEffects(next.result.effects.filter(e => e.resource !== "traitUse"));
@@ -330,6 +388,10 @@ function bindCard(message, html, state) {
   card.querySelectorAll("[data-card-action=answer]").forEach(el => {
     const p = state.problems?.find(x => x.id === el.dataset.id);
     if (!fromUuidSync(p?.targetUuid)?.isOwner) el.remove();
+  });
+  // Avoid buttons: only for the owner of the actor who pays.
+  card.querySelectorAll("[data-card-action=avoid]").forEach(el => {
+    if (!fromUuidSync(el.dataset.actor)?.isOwner) el.remove();
   });
   // "Take it for them": players whose character is not the slam's target.
   const mine = game.user.character;

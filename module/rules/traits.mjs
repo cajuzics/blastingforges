@@ -16,7 +16,7 @@ export const TRAITS = Object.freeze({
   // The Grit
   patient: { personality: "grit", mode: "card" },
   sacrificeBody: { personality: "grit", mode: "card" },
-  diligent: { personality: "grit", mode: "passive", later: "lab" },
+  diligent: { personality: "grit", mode: "auto", later: "downtime" }, // lab reroll now; Being Good bonus in stage 8
   walkItOff: { personality: "grit", mode: "auto" },
   skill: { personality: "grit", mode: "talent", specialty: true },
   // The Guts
@@ -28,8 +28,8 @@ export const TRAITS = Object.freeze({
   // The Smarts
   lateralThinking: { personality: "smarts", mode: "card" },
   technobabble: { personality: "smarts", mode: "card", usesPerRun: 2 },
-  powerUser: { personality: "smarts", mode: "passive", later: "mods" },
-  readsTheManual: { personality: "smarts", mode: "passive", later: "mods" },
+  powerUser: { personality: "smarts", mode: "auto" },
+  readsTheManual: { personality: "smarts", mode: "auto" },
   knowHow: { personality: "smarts", mode: "talent", specialty: true },
   // The Heart
   teamPlayer: { personality: "heart", mode: "auto" },
@@ -40,7 +40,7 @@ export const TRAITS = Object.freeze({
   // The Chill
   steezey: { personality: "chill", mode: "auto" },
   ummGuys: { personality: "chill", mode: "passive" },
-  buttonMasher: { personality: "chill", mode: "passive", later: "mods" },
+  buttonMasher: { personality: "chill", mode: "card" },
   lucky: { personality: "chill", mode: "sheet", usesPerRun: 1 },
   quirk: { personality: "chill", mode: "talent", specialty: true }
 });

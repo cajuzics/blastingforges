@@ -192,6 +192,21 @@
         },
         "tier": {
           "label": "Fame tier"
+        },
+        "secondary": {
+          "label": "Secondary signature"
+        },
+        "startingModTaken": {
+          "label": "Starting mod taken"
+        },
+        "signatureId": {
+          "label": "Installed on (signature id)"
+        },
+        "kitbashed": {
+          "label": "Kitbashed"
+        },
+        "spent": {
+          "label": "Used until next In the Lab"
         }
       }
     },
@@ -310,7 +325,8 @@
       "walkingDisaster": "Walking Disaster",
       "pepTalk": "Pep Talk",
       "lucky": "Lucky",
-      "walkItOff": "Walk It Off"
+      "walkItOff": "Walk It Off",
+      "mod": "mod"
     },
     "Dare": {
       "noGain": "— Dare: gain —",
@@ -375,11 +391,14 @@
         "accepted": "taken",
         "noped": "noped!",
         "partial": "noped the \"super\"",
-        "done": "noted"
+        "done": "noted",
+        "avoided": "avoided"
       },
       "coveredFor": "taking it for {name}",
       "takeFor": "I'll take it",
-      "takeForHint": "Your character takes this slam instead."
+      "takeForHint": "Your character takes this slam instead.",
+      "avoidWith": "{mod}: avoid ({cost})",
+      "nopeCheap": "Nope! with {name}"
     },
     "Disaster": {
       "title": "Disaster",
@@ -523,8 +542,7 @@
         "passive": "narrative"
       },
       "later": {
-        "lab": "The lab part is automated in a later stage.",
-        "mods": "Mod automation arrives with devices and the lab."
+        "downtime": "The Being Good bonus is automated with downtime (stage 8)."
       },
       "option": {
         "die": "+1d6",
@@ -539,7 +557,10 @@
         "middleFingerHint": "Automatic 6, no roll. At most 2 kicks.",
         "middleFingerUsed": "Middle Finger: automatic 6",
         "middleFingerSpent": "Middle Finger was already used this run.",
-        "spentThisRun": "used this run"
+        "spentThisRun": "used this run",
+        "masherLocked": "locked mod (1 turbo)",
+        "masherOther": "another device's mod (2 turbo)",
+        "masherHint": "Use a locked mod for this action. Problems are worse."
       },
       "picker": {
         "title": "Add a trait",
@@ -571,6 +592,425 @@
       "deleteTitle": "Remove {name}?",
       "deleteConfirm": "This trait will be removed from the character.",
       "useAvailable": "Use available this run"
+    },
+    "Signature": {
+      "gravityBlaster": {
+        "name": "Gravity Blaster",
+        "function": "Roll to hit things at a distance with crushing force (or non-lethal gravity bursts)."
+      },
+      "realityCannon": {
+        "name": "Reality Cannon",
+        "function": "Roll to scramble things with a reality beam, permanently or temporarily."
+      },
+      "roboticCompanion": {
+        "name": "Robotic Companion",
+        "function": "A loyal robot, smart as a dog: follows you, carries things, roll for simple tasks."
+      },
+      "poweredArmour": {
+        "name": "Powered Armour",
+        "function": "Nope physical slams (falls, crushing, hits) for only 1 trouble. Suits up fast."
+      },
+      "skipmodeRunners": {
+        "name": "Skipmode Runners",
+        "function": "Powered soles: run, jump and slide fast enough to keep up with hoverboards."
+      },
+      "riftninjaSneakers": {
+        "name": "Riftninja Sneakers",
+        "function": "Phase slightly out of reality, ghostly enough to help you sneak around."
+      },
+      "photonicJacket": {
+        "name": "Photonic Jacket",
+        "function": "Display colours and images on the fabric. Nope energy slams (lasers…) for only 1 trouble."
+      },
+      "negafrictionSword": {
+        "name": "Negafriction Sword",
+        "function": "Roll to slice, chop and stab (or smack things non-lethally with the sheath)."
+      },
+      "hyperopticVisor": {
+        "name": "Hyperoptic Visor",
+        "function": "A hands-free HUD: info, photos, video, texts, everything a phone does."
+      },
+      "kineticDeck": {
+        "name": "Kinetic Deck",
+        "function": "Go fast over solid ground. Make the board super heavy at will, to attack or protect it."
+      },
+      "voidwearBackpack": {
+        "name": "Voidwear Backpack",
+        "function": "A pocket dimension for anything smaller than a person. Roll to see if an everyday item is in there."
+      },
+      "hardlightBoard": {
+        "name": "Hardlight Board",
+        "function": "Ride a board of solid light. Make it vanish and reappear at will."
+      }
+    },
+    "Mod": {
+      "powerCell": {
+        "name": "Power Cell",
+        "summary": "Turbo gains 1 kick."
+      },
+      "stabilizer": {
+        "name": "Stabilizer",
+        "summary": "Turbo gains 1 boost."
+      },
+      "enduranceEngine": {
+        "name": "Endurance Engine",
+        "summary": "Roll to lift, push and pull things at a distance with a tractor's power."
+      },
+      "agilityPin": {
+        "name": "Agility Pin",
+        "summary": "Roll to handle things at a distance with the precision of two hands."
+      },
+      "impulseRig": {
+        "name": "Impulse Rig",
+        "summary": "Roll to launch yourself, grapple with your beam or get a burst of speed."
+      },
+      "gravitySpasm": {
+        "name": "Gravity Spasm",
+        "summary": "Spend 1 turbo to avoid a physical slam with a brief force field."
+      },
+      "fieldInverter": {
+        "name": "Field Inverter",
+        "summary": "Roll to change the gravity of a room-sized area: stronger, weaker, reversed, sideways."
+      },
+      "parameterDial": {
+        "name": "Parameter Dial",
+        "summary": "Roll to briefly tweak minor features of a target: colour, texture, smell, temperature…"
+      },
+      "exponentCoil": {
+        "name": "Exponent Coil",
+        "summary": "Roll to briefly create 2d6 alternate versions of something. One is usually evil."
+      },
+      "subjectivityDiode": {
+        "name": "Subjectivity Diode",
+        "summary": "Create a temporary illusory reality inside one target's senses."
+      },
+      "matterLens": {
+        "name": "Matter Lens",
+        "summary": "Roll to create lots of soft matter that slowly forms random objects and terrain."
+      },
+      "conceptInverter": {
+        "name": "Concept Inverter",
+        "summary": "Roll to invert one of a target's adjectives (dry becomes wet). Big changes need kick."
+      },
+      "weapons": {
+        "name": "Weapons",
+        "summary": "Roll to have your robot attack, at range or in melee, with weapons you design."
+      },
+      "guardianMode": {
+        "name": "Guardian Mode",
+        "summary": "Spend 1 turbo: your robot protects you or a nearby teammate from a physical slam."
+      },
+      "neuralNetwork": {
+        "name": "Neural Network",
+        "summary": "Your robot thinks like a human child and keeps learning. Mark 1 legacy."
+      },
+      "heavyDutyServos": {
+        "name": "Heavy-Duty Servos",
+        "summary": "Roll to lift very heavy things, crush things slowly or jump great distances."
+      },
+      "mobilityBoosters": {
+        "name": "Mobility Boosters",
+        "summary": "Roll to go really fast over solid ground, with room for a passenger."
+      },
+      "weaponsSystem": {
+        "name": "Weapons System",
+        "summary": "Roll to attack at range or in melee with built-in weapons you design."
+      },
+      "ablatinePlates": {
+        "name": "Ablatine Plates",
+        "summary": "Avoid one physical slam. Resets at your next In the Lab."
+      },
+      "omegaEngine": {
+        "name": "Omega Engine",
+        "summary": "Spend 2 turbo to transform for a few minutes: +1 kick on related actions, roll for a big force field."
+      },
+      "antiNegafrictionOutsoles": {
+        "name": "Anti-Negafriction Outsoles",
+        "summary": "Run up walls and hang from ceilings. Risky moves still need a roll."
+      },
+      "energyTenser": {
+        "name": "Energy Tenser",
+        "summary": "With a running start, roll to teleport in-universe. Unseen destination: worse problems."
+      },
+      "temporalScrubber": {
+        "name": "Temporal Scrubber",
+        "summary": "You skipped through the boring part: refill 1 hype and mark 1 trouble."
+      },
+      "chronoClip": {
+        "name": "Chrono Clip",
+        "summary": "Spend 1 turbo to avoid a physical slam by skipping a few seconds ahead."
+      },
+      "causalityHoop": {
+        "name": "Causality Hoop",
+        "summary": "Spend 2 turbo to rewind a few seconds and retry. Game resources stay as they are."
+      },
+      "hyperphaser": {
+        "name": "Hyperphaser",
+        "summary": "Roll to phase through walls and other matter."
+      },
+      "poweredMidsoles": {
+        "name": "Powered Midsoles",
+        "summary": "Run, jump and slide fast enough to keep up with hoverboards."
+      },
+      "reactionSwitch": {
+        "name": "Reaction Switch",
+        "summary": "Spend 1 turbo to avoid a physical slam by turning ghostly."
+      },
+      "planeHaunt": {
+        "name": "Plane Haunt",
+        "summary": "Spend 1 turbo to make an extra you (shared resources). Or spend 1 turbo to clear 2 trouble.",
+        "cover": "Plane Haunt: clear 2 trouble"
+      },
+      "flashPatterns": {
+        "name": "Flash Patterns",
+        "summary": "Roll to blind, daze or entrance anyone who can see your jacket."
+      },
+      "ambiancePanel": {
+        "name": "Ambiance Panel",
+        "summary": "Project translucent graphics near you, or roll for a convincing illusion."
+      },
+      "photoBypass": {
+        "name": "Photo Bypass",
+        "summary": "Roll to bend light around you and blend into the surroundings."
+      },
+      "hardlightUpscaling": {
+        "name": "Hardlight Upscaling",
+        "summary": "Roll to add hardlight extras to your jacket: tentacles, giant fists, brief wings."
+      },
+      "conceptPrism": {
+        "name": "Concept Prism",
+        "summary": "Spend 1 turbo to split into 3d6 colourful copies of yourself. Hard to control."
+      },
+      "slipRattle": {
+        "name": "Slip Rattle",
+        "summary": "Roll to teleport in-universe by slicing spacetime. Unseen destination: worse problems."
+      },
+      "fieldProjector": {
+        "name": "Field Projector",
+        "summary": "Roll to remove the friction from a room-sized area for a while."
+      },
+      "refCoating": {
+        "name": "Ref Coating",
+        "summary": "Spend 1 turbo to avoid an energy slam (lasers…) and redirect it."
+      },
+      "negafrictionWake": {
+        "name": "Negafriction Wake",
+        "summary": "Roll to speed up as your sword pulls you through matter, even air."
+      },
+      "subdimensionalEdge": {
+        "name": "Subdimensional Edge",
+        "summary": "Roll to slice dimensions off a target for a minute or two (3D to 2D…)."
+      },
+      "realmwareLens": {
+        "name": "Realmware Lens",
+        "summary": "Roll to see energy fields and invisible beings. Also works as a spacetime ampimeter."
+      },
+      "omniscienceAperture": {
+        "name": "Omniscience Aperture",
+        "summary": "See through walls and all around you. Spend 1 turbo to avoid a dodgeable slam."
+      },
+      "spacetimePeriscope": {
+        "name": "Spacetime Periscope",
+        "summary": "Roll to spy on a neighbouring universe through the membrane."
+      },
+      "poweredCrunkFilter": {
+        "name": "Powered Crunk Filter",
+        "summary": "Mark +1 style when a successful trick gets a dope picture or video."
+      },
+      "neuralImaging": {
+        "name": "Adv. Neural Imaging",
+        "summary": "Roll to see and record surface thoughts. Kick makes it secret or deeper."
+      },
+      "proximityLock": {
+        "name": "Proximity Lock",
+        "summary": "Your deck comes back to you when it can."
+      },
+      "stasisAnchor": {
+        "name": "Stasis Anchor",
+        "summary": "Freeze your deck in place, immovable, until you turn it off."
+      },
+      "densityPedal": {
+        "name": "Density Pedal",
+        "summary": "Roll to change your own mass dramatically: lighter than air or heavier than uranium."
+      },
+      "inertialVortex": {
+        "name": "Inertial Vortex",
+        "summary": "Roll to slow everything in a room-sized area. Or spend 1 turbo to avoid a kinetic slam."
+      },
+      "dimensionalBallast": {
+        "name": "Dimensional Ballast",
+        "summary": "Roll to shed or add dimensions to yourself for a while."
+      },
+      "astralIntake": {
+        "name": "Astral Intake",
+        "summary": "Spend 1 turbo and roll to pull a specific, unlikely item from the multiverse."
+      },
+      "omniSiphon": {
+        "name": "Omni-Siphon",
+        "summary": "Roll to vent multiversal energy: makeshift weapon, jump pack or charger."
+      },
+      "chaosVent": {
+        "name": "Chaos Vent",
+        "summary": "Spend 1 turbo: your bag becomes a one-way portal to a random world."
+      },
+      "collapsiblePanels": {
+        "name": "Collapsible Panels",
+        "summary": "Fold the bag into itself, leaving only the zipper tab."
+      },
+      "reversibleZipper": {
+        "name": "Reversible Zipper",
+        "summary": "Roll to turn the bag inside out, pulling a room-sized area into it."
+      },
+      "photonVent": {
+        "name": "Photon Vent",
+        "summary": "Roll to leave trails of brittle hardlight that float until they fade."
+      },
+      "energyLattice": {
+        "name": "Energy Lattice",
+        "summary": "Roll to reshape the board into tools, weapons and other objects."
+      },
+      "photonExciter": {
+        "name": "Photon Exciter",
+        "summary": "Roll to damage what you grind, slide, ollie over or hit with the board."
+      },
+      "flickerSwitch": {
+        "name": "Flicker Switch",
+        "summary": "Spend 1 turbo to avoid a physical slam by blinking out of existence."
+      },
+      "matterPhotonizer": {
+        "name": "Matter Photonizer",
+        "summary": "Spend 2 turbo to become pure light while the world pauses (about an hour or 100 feet)."
+      }
+    },
+    "GearItem": {
+      "grapplingHook": {
+        "name": "Grappling Hook",
+        "summary": "Launcher with a sticky dart and a hundred feet of retractable cable."
+      },
+      "spacetimeAmpimeter": {
+        "name": "Spacetime Ampimeter",
+        "summary": "Measures spacetime thickness to find thin-zones. +1d6 to Portal Discovery."
+      },
+      "hackingTools": {
+        "name": "Hacking Tools",
+        "summary": "Hacking gauntlet, data spikes, keyloggers… and old-fashioned lock picks."
+      },
+      "multiversalMaps": {
+        "name": "Multiversal Maps",
+        "summary": "Overlaid terrain maps of several worlds, so you know where a portal lands."
+      },
+      "repairTools": {
+        "name": "Repair Tools",
+        "summary": "Everything needed to repair, salvage or modify tech away from home."
+      },
+      "smallDrone": {
+        "name": "Small Drone",
+        "summary": "Scouting, filming stunts, carrying small things. Battery dies at the worst time."
+      },
+      "proCamera": {
+        "name": "Pro Camera Gear",
+        "summary": "Anything better or different than your phone's camera."
+      },
+      "mask": {
+        "name": "Mask",
+        "summary": "Filters and oxygen lattice so you can breathe on other worlds."
+      },
+      "peelbackKit": {
+        "name": "Peelback Kit",
+        "summary": "First aid for a friend who suffered a peelback accident."
+      },
+      "hazwear": {
+        "name": "Hazwear",
+        "summary": "Skinsuits and protective gear for toxic, radioactive or crushing worlds."
+      },
+      "backupPortalDevice": {
+        "name": "Backup Portaling Device",
+        "summary": "A second way home if your hoverboard is lost."
+      },
+      "logicBinder": {
+        "name": "Logic Binder",
+        "summary": "Keeps your reality intact in universes with different physical laws."
+      },
+      "advancedPortalTech": {
+        "name": "Advanced Portal Tech",
+        "summary": "Lets you use \"double\" and \"triple\" thin-zones. +1d6 to Portal Discovery."
+      }
+    },
+    "Lab": {
+      "lockedByPhase": "Devices can only be changed during downtime (or with Actually Reads the Manual).",
+      "free": "free",
+      "noSignatureSlot": "No room for another signature.",
+      "secondaryHint": "Power User: this second signature shares your turbo and holds one mod.",
+      "signatureHint": "Your signature is your go-to device. Then pick one starting mod for free.",
+      "pickSignature": "Choose a signature",
+      "addSignature": "Add signature",
+      "addSecondary": "Add secondary signature (Power User)",
+      "universal": "Universal mods",
+      "kitbashed": "Kitbashed: mods from other signatures",
+      "kitbashedTag": "kitbashed",
+      "why": {
+        "unknown": "Unknown mod.",
+        "duplicate": "Already installed.",
+        "secondaryFull": "The secondary signature holds one mod.",
+        "cost": "Not enough components."
+      },
+      "startingModHint": "Your starting mod is free.",
+      "componentsHint": "Your components: {list}.",
+      "installTitle": "Install a mod on {name}",
+      "install": "Install mod",
+      "installed": "Mod installed: {mod}",
+      "startingMod": "starting mod (free)",
+      "pickStartingMod": "Pick your starting mod (free)",
+      "uninstallTitle": "Uninstall {mod}?",
+      "uninstallConfirm": "You salvage what you paid: {list}.",
+      "uninstall": "Uninstall and salvage",
+      "noTurbo": "Not enough turbo.",
+      "take": "Take",
+      "chooseComponent": "Choose a component",
+      "table": {
+        "5": "choose",
+        "6": "choose and roll again"
+      },
+      "rerollPrompt": "You rolled {result}. Diligent: reroll?",
+      "rolledComponent": "Random component",
+      "noExchange": "You need three matching components to exchange.",
+      "exchange": "Exchange 3 for 1",
+      "exchangeHint": "Three matching components become one of your choice.",
+      "exchangeRow": "3 {from} → 1 {to}",
+      "noStyle": "In the Lab costs 1 style.",
+      "beat": "In the Lab",
+      "beatHint": "Downtime beat (1 style): tinker, install, exchange and roll a random component.",
+      "beatConfirm": "Spend 1 style on In the Lab? Once-per-lab mods reset and you roll a random component. Install, uninstall and exchange on this tab.",
+      "beatMessage": "Tinkering, designing, crafting, shopping…",
+      "rollComponent": "Random component",
+      "pickGear": "Add gear",
+      "gearHint": "Build it with components, or add it for free (starting gear, rewards).",
+      "build": "Build (pay components)",
+      "addFree": "Add for free",
+      "secondary": "secondary",
+      "nope": {
+        "physical": "nope physical: 1 trouble",
+        "energy": "nope energy: 1 trouble"
+      },
+      "nopeHint": "Its function lets you nope this kind of slam for 1 trouble; the button appears on the slam.",
+      "looks": "Looks",
+      "looksPlaceholder": "chunky plastic, sticker-covered…",
+      "avoidTag": "avoids {kind} slam ({cost})",
+      "avoidHint": "When you get this kind of slam, the card shows a button to avoid it.",
+      "activate": "{name} ({cost})",
+      "turboCost": "{n} turbo",
+      "oncePerLab": "once per lab",
+      "noCost": "no turbo",
+      "spentUntilLab": "Used: comes back at the next In the Lab",
+      "spendTurboTitle": "Spend {n} turbo",
+      "spendTurboHint": "Choose which turbo points to spend.",
+      "spend": "Spend"
+    },
+    "SlamKind": {
+      "physical": "physical",
+      "energy": "energy",
+      "kinetic": "kinetic",
+      "dodgeable": "dodgeable"
     }
   }
 }

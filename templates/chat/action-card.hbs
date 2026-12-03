@@ -81,6 +81,11 @@
       {{#if lateralThinking}}
       <label class="bf-trait-option" data-tooltip="BLASTING.Trait.option.lateralHint"><input type="checkbox" data-trait-option="lateralThinking" {{checked lateralThinking.checked}}> {{localize "BLASTING.Trait.lateralThinking.name"}}</label>
       {{/if}}
+      {{#if buttonMasher}}
+      <label class="bf-trait-option" data-tooltip="BLASTING.Trait.option.masherHint"><span>{{localize "BLASTING.Trait.buttonMasher.name"}}</span>
+        <select data-trait-option="buttonMasher">{{selectOptions masherChoices selected=buttonMasher.value blank="—" localize=true}}</select>
+      </label>
+      {{/if}}
       {{#if technobabble}}
       <label class="bf-trait-option" data-tooltip="BLASTING.Trait.option.technobabbleHint"><input type="checkbox" data-trait-option="technobabble" {{checked technobabble.checked}} {{disabled technobabble.disabled}}> {{localize "BLASTING.Trait.technobabble.name"}} (+1d6) <small>{{localize "BLASTING.Trait.usesLeft" n=technobabble.usesLeft}}</small></label>
       {{/if}}
@@ -138,10 +143,17 @@
         <button type="button" data-card-action="answer" data-id="{{id}}" data-choice="accept">{{localize "BLASTING.Problem.accept"}}</button>
         <button type="button" data-card-action="answer" data-id="{{id}}" data-choice="nope">{{localize "BLASTING.Problem.nope"}} ({{nopeCost}} <i class="fa-solid fa-triangle-exclamation"></i>)</button>
         {{#if super}}<button type="button" data-card-action="answer" data-id="{{id}}" data-choice="nopeIntensifier">{{localize "BLASTING.Problem.nopeIntensifier"}} (2 <i class="fa-solid fa-triangle-exclamation"></i>)</button>{{/if}}
+        {{#each defenses.cheapNope}}
+        <button type="button" data-card-action="answer" data-id="{{../id}}" data-choice="nope" data-discounted="1" data-source="{{source}}">{{label}} ({{#if ../super}}2{{else}}1{{/if}} <i class="fa-solid fa-triangle-exclamation"></i>)</button>
+        {{#if ../super}}<button type="button" data-card-action="answer" data-id="{{../id}}" data-choice="nopeIntensifier" data-discounted="1" data-source="{{source}}">{{localize "BLASTING.Problem.nopeIntensifier"}} · {{label}} (1 <i class="fa-solid fa-triangle-exclamation"></i>)</button>{{/if}}
+        {{/each}}
+        {{#each defenses.avoid}}
+        <button type="button" class="bf-avoid" data-card-action="avoid" data-id="{{../id}}" data-actor="{{actorUuid}}" data-mod="{{modId}}"><i class="fa-solid fa-shield"></i> {{label}}</button>
+        {{/each}}
         <button type="button" class="bf-take-slam" data-card-action="takeSlam" data-id="{{id}}" data-tooltip="BLASTING.Problem.takeForHint"><i class="fa-solid fa-shield-heart"></i> {{localize "BLASTING.Problem.takeFor"}}</button>
       </div>
       {{else}}
-      <small>{{localize statusLabel}}</small>
+      <small>{{localize statusLabel}}{{#if avoidedWith}} · {{avoidedWith}}{{/if}}</small>
       {{/if}}
     </li>
     {{/each}}

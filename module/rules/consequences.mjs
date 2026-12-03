@@ -44,7 +44,7 @@ export function takeSlamFor(state, problemId, byUuid) {
  * - "nopeIntensifier": super slams only; pay one nope and take the plain slam.
  * @param {number|null} discounted  per-nope cost when gear applies (e.g. 1)
  */
-export function answerSlam(state, problemId, choice, { discounted = null, traitKeys = [] } = {}) {
+export function answerSlam(state, problemId, choice, { discounted = null, traitKeys = [], source = null, byUuid = null } = {}) {
   const problems = state.problems ?? [];
   const p = problems.find(x => x.id === problemId);
   if (!p || p.type !== "slam" || p.status !== "pending") throw new Error("This slam was already answered.");
@@ -57,6 +57,10 @@ export function answerSlam(state, problemId, choice, { discounted = null, traitK
     const cost = nopeCost({ isSuper: p.super, full: true, discounted });
     effects.push({ actorUuid: p.targetUuid, resource: "trouble", delta: cost, reason: "nope" });
     status = "noped";
+  } else if (choice === "avoid") {
+    // A mod (Gravity Spasm, Chrono Clip, Guardian Mode...) avoids the slam; its cost is paid by the caller.
+    if (!source) throw new Error("Name what avoids the slam.");
+    status = "avoided";
   } else if (choice === "nopeIntensifier" && p.super) {
     const cost = nopeCost({ isSuper: true, full: false, discounted });
     effects.push({ actorUuid: p.targetUuid, resource: "trouble", delta: cost, reason: "nope" });
@@ -69,7 +73,9 @@ export function answerSlam(state, problemId, choice, { discounted = null, traitK
   if (p.coveredUuid && p.coveredUuid !== p.targetUuid && traitKeys.includes("teamPlayer")) {
     effects.push({ actorUuid: p.targetUuid, resource: "style", delta: 1, reason: "teamPlayer" });
   }
-  const next = problems.map(x => x.id === problemId ? { ...x, status } : x);
+  const extra = choice === "avoid" ? { avoidedWith: source, avoidedBy: byUuid ?? p.targetUuid } : {};
+  if (discounted !== null && choice !== "avoid") extra.discountedBy = source;
+  const next = problems.map(x => x.id === problemId ? { ...x, status, ...extra } : x);
   return { state: { ...state, problems: next }, effects };
 }
 

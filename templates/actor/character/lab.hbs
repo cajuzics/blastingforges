@@ -1,24 +1,67 @@
 <section class="tab bf-tab {{tab.cssClass}}" data-group="primary" data-tab="lab">
-  <div class="bf-components">
-    {{#each components}}
-    <label class="bf-component {{key}}">
-      <span>{{localize (concat "BLASTING.Component." key)}}</span>
-      <input type="number" name="system.components.{{key}}" value="{{value}}" min="0">
-    </label>
-    {{/each}}
+  <div class="bf-lab-bar">
+    <div class="bf-components">
+      {{#each components}}
+      <label class="bf-component {{key}}">
+        <span>{{localize (concat "BLASTING.Component." key)}}</span>
+        <input type="number" name="system.components.{{key}}" value="{{value}}" min="0">
+      </label>
+      {{/each}}
+    </div>
+    <div class="bf-lab-buttons">
+      <button type="button" data-action="labBeat" data-tooltip="BLASTING.Lab.beatHint"><i class="fa-solid fa-flask"></i> {{localize "BLASTING.Lab.beat"}}</button>
+      <button type="button" data-action="rollComponent"><i class="fa-solid fa-dice"></i> {{localize "BLASTING.Lab.rollComponent"}}</button>
+      <button type="button" data-action="exchangeComponents"><i class="fa-solid fa-right-left"></i> {{localize "BLASTING.Lab.exchange"}}</button>
+    </div>
   </div>
-  {{#each items.signatures}}
-  <section class="bf-signature">
-    <h3>{{name}}</h3>
-    <div class="bf-function">{{{system.function}}}</div>
+  {{#unless lab.canTinker}}<p class="bf-hint bf-locked"><i class="fa-solid fa-lock"></i> {{localize "BLASTING.Lab.lockedByPhase"}}</p>{{/unless}}
+
+  {{#each lab.signatures}}
+  <section class="bf-signature" data-item-id="{{id}}">
+    <header>
+      <img src="{{img}}" alt="">
+      <h3>{{name}}</h3>
+      {{#if secondary}}<span class="bf-badge">{{localize "BLASTING.Lab.secondary"}}</span>{{/if}}
+      {{#if nopeLabel}}<span class="bf-badge" data-tooltip="BLASTING.Lab.nopeHint">{{localize nopeLabel}}</span>{{/if}}
+      <a data-action="editItem" data-tooltip="BLASTING.Trait.edit"><i class="fa-solid fa-pen"></i></a>
+      <a data-action="deleteItem" data-tooltip="BLASTING.Trait.delete"><i class="fa-solid fa-trash"></i></a>
+    </header>
+    <div class="bf-function">{{{function}}}</div>
+    <label class="bf-specialty"><span>{{localize "BLASTING.Lab.looks"}}</span>
+      <input type="text" data-item-field="system.looks" value="{{looks}}" placeholder="{{localize 'BLASTING.Lab.looksPlaceholder'}}">
+    </label>
+
+    <h4>{{localize "BLASTING.Mods"}} {{#if secondary}}<small>({{mods.length}}/1)</small>{{/if}}</h4>
+    {{#each mods}}
+    <div class="bf-card bf-mod {{#if spent}}is-spent{{/if}}" data-item-id="{{id}}">
+      <header>
+        <strong>{{name}}</strong>
+        {{#if universal}}<span class="bf-badge">{{localize "BLASTING.Universal"}}</span>{{/if}}
+        {{#if kitbashed}}<span class="bf-badge">{{localize "BLASTING.Lab.kitbashedTag"}}</span>{{/if}}
+        {{#if avoidLabel}}<span class="bf-badge" data-tooltip="BLASTING.Lab.avoidHint">{{avoidLabel}}</span>{{/if}}
+        <a data-action="uninstallMod" data-tooltip="BLASTING.Lab.uninstall"><i class="fa-solid fa-screwdriver"></i></a>
+      </header>
+      <div>{{{summary}}}</div>
+      {{#if actions.length}}
+      <div class="bf-mod-actions">
+        {{#each actions}}<button type="button" data-action="activateMod" data-mod-action="{{id}}">{{label}}</button>{{/each}}
+      </div>
+      {{/if}}
+      {{#if oncePerLab}}
+      <label class="bf-mod-spent"><input type="checkbox" data-item-field="system.spent" {{checked spent}}> {{localize "BLASTING.Lab.spentUntilLab"}}</label>
+      {{/if}}
+    </div>
+    {{else}}
+    <p class="bf-empty">{{localize "BLASTING.Empty.mods"}}</p>
+    {{/each}}
+    {{#if canAddMod}}
+    <a class="bf-add" data-action="installMod"><i class="fa-solid fa-plus"></i> {{#if freeMod}}{{localize "BLASTING.Lab.pickStartingMod"}}{{else}}{{localize "BLASTING.Lab.install"}}{{/if}}</a>
+    {{/if}}
   </section>
   {{else}}
   <p class="bf-empty">{{localize "BLASTING.Empty.signature"}}</p>
   {{/each}}
-  <h3>{{localize "BLASTING.Mods"}}</h3>
-  {{#each items.mods}}
-  <div class="bf-card"><strong>{{name}}</strong>{{#if system.universal}} <span class="bf-badge">{{localize "BLASTING.Universal"}}</span>{{/if}}<div>{{{system.summary}}}</div></div>
-  {{else}}
-  <p class="bf-empty">{{localize "BLASTING.Empty.mods"}}</p>
-  {{/each}}
+  {{#if lab.canAddSignature}}
+  <a class="bf-add" data-action="addSignature"><i class="fa-solid fa-plus"></i> {{#if lab.signatures.length}}{{localize "BLASTING.Lab.addSecondary"}}{{else}}{{localize "BLASTING.Lab.addSignature"}}{{/if}}</a>
+  {{/if}}
 </section>

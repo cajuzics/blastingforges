@@ -4,6 +4,7 @@
 import { COMPONENT_TYPES, PERSONALITIES } from "../rules/constants.mjs";
 import { counter } from "./fields.mjs";
 import { TRAITS, usesPerRun } from "../rules/traits.mjs";
+import { SIGNATURES, MODS } from "../rules/devices.mjs";
 
 const { SchemaField, StringField, BooleanField, HTMLField, NumberField } = foundry.data.fields;
 
@@ -48,8 +49,16 @@ export class SignatureData extends foundry.abstract.TypeDataModel {
     return {
       ...baseSchema(),
       function: new HTMLField({ initial: "" }),
-      looks: new StringField({ initial: "" })
+      looks: new StringField({ initial: "" }),
+      /** Power User's second signature: shares the turbo pool, room for one mod. */
+      secondary: new BooleanField({ initial: false }),
+      /** The free starting mod was already picked. */
+      startingModTaken: new BooleanField({ initial: false })
     };
+  }
+
+  prepareDerivedData() {
+    this.nope = SIGNATURES[this.key]?.nope ?? null;
   }
 }
 
@@ -60,8 +69,20 @@ export class ModData extends foundry.abstract.TypeDataModel {
       ...baseSchema(),
       cost: componentCost(),
       universal: new BooleanField({ initial: false }),
-      installed: new BooleanField({ initial: false })
+      installed: new BooleanField({ initial: false }),
+      /** Id of the signature item this mod is installed on. */
+      signatureId: new StringField({ initial: "" }),
+      kitbashed: new BooleanField({ initial: false }),
+      /** Once-per-lab mods (Ablatine Plates) already used. Reset by In the Lab. */
+      spent: new BooleanField({ initial: false })
     };
+  }
+
+  prepareDerivedData() {
+    const def = MODS[this.key];
+    this.avoid = def?.avoid ?? null;
+    this.actions = def?.actions ?? [];
+    this.turboBonus = def?.turbo ?? null;
   }
 }
 

@@ -1001,7 +1001,10 @@
       "turboCost": "{n} turbo",
       "oncePerLab": "uma vez por laboratório",
       "noCost": "sem turbo",
-      "spentUntilLab": "Usado: volta no próximo No Laboratório"
+      "spentUntilLab": "Usado: volta no próximo No Laboratório",
+      "spendTurboTitle": "Gastar {n} de turbo",
+      "spendTurboHint": "Escolha quais pontos de turbo gastar.",
+      "spend": "Gastar"
     },
     "SlamKind": {
       "physical": "físico",

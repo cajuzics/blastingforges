@@ -102,3 +102,11 @@ test("every signature, mod and gear has a name and text", async () => {
   for (const k of Object.keys(GEAR)) assert.ok(en.GearItem[k]?.name && en.GearItem[k]?.summary, k);
   for (const k of SLAM_KINDS) assert.ok(en.SlamKind[k], k);
 });
+
+test("turbo can be paid with boost or kick, the player chooses", async () => {
+  const { turboSplits } = await import("../module/rules/devices.mjs");
+  assert.deepEqual(turboSplits({ boost: 2, kick: 2 }, 1), [{ boost: 1, kick: 0 }, { boost: 0, kick: 1 }]);
+  assert.deepEqual(turboSplits({ boost: 1, kick: 2 }, 2), [{ boost: 1, kick: 1 }, { boost: 0, kick: 2 }]);
+  assert.deepEqual(turboSplits({ boost: 0, kick: 1 }, 1), [{ boost: 0, kick: 1 }]);
+  assert.deepEqual(turboSplits({ boost: 0, kick: 0 }, 1), []);
+});

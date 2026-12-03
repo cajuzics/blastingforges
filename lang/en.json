@@ -1001,7 +1001,10 @@
       "turboCost": "{n} turbo",
       "oncePerLab": "once per lab",
       "noCost": "no turbo",
-      "spentUntilLab": "Used: comes back at the next In the Lab"
+      "spentUntilLab": "Used: comes back at the next In the Lab",
+      "spendTurboTitle": "Spend {n} turbo",
+      "spendTurboHint": "Choose which turbo points to spend.",
+      "spend": "Spend"
     },
     "SlamKind": {
       "physical": "physical",

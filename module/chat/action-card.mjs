@@ -18,7 +18,8 @@ import {
 } from "./cards.mjs";
 import { applyEffects } from "./effects.mjs";
 import { usesPerRun } from "../rules/traits.mjs";
-import { turboSpend } from "../rules/devices.mjs";
+import { turboSplits } from "../rules/devices.mjs";
+import { spendTurbo } from "../apps/lab.mjs";
 
 const TEMPLATE = `systems/${SYSTEM_ID}/templates/chat/action-card.hbs`;
 
@@ -264,12 +265,7 @@ async function onCardAction(event, message) {
         const actor = fromUuidSync(button.dataset.actor);
         const mod = actor?.items.get(button.dataset.mod);
         if (!problem || problem.status !== "pending" || !actor?.isOwner || !mod?.system.avoid) return;
-        const cost = mod.system.avoid.turbo ?? 0;
-        if (cost) {
-          const next = turboSpend({ boost: actor.system.turbo.boost.value, kick: actor.system.turbo.kick.value }, cost);
-          if (!next) return ui.notifications.warn("BLASTING.Lab.noTurbo", { localize: true });
-          await actor.update({ "system.turbo.boost.value": next.boost, "system.turbo.kick.value": next.kick });
-        }
+        if (!(await spendTurbo(actor, mod.system.avoid.turbo ?? 0))) return;
         if (mod.system.avoid.oncePerLab) await mod.update({ "system.spent": true });
         return mutate(message, "answerSlam", { problemId: problem.id, choice: "avoid", source: mod.system.key, byUuid: actor.uuid });
       }
@@ -328,10 +324,13 @@ async function rollCard(message, { middleFinger = false } = {}) {
   }
   // Button Masher: pay its turbo before rolling.
   const masher = traitKeys.includes("buttonMasher") ? state.traitOptions?.buttonMasher : null;
-  let turboAfter = null;
   if (masher) {
-    turboAfter = turboSpend({ boost: roller.system.turbo.boost.value, kick: roller.system.turbo.kick.value }, Action.BUTTON_MASHER_TURBO[masher]);
-    if (!turboAfter) return ui.notifications.warn("BLASTING.Lab.noTurbo", { localize: true });
+    const t = roller.system.turbo;
+    if (!turboSplits({ boost: t.boost.value, kick: t.kick.value }, Action.BUTTON_MASHER_TURBO[masher]).length) {
+      return ui.notifications.warn("BLASTING.Lab.noTurbo", { localize: true });
+    }
+    // The player chooses boost or kick before the dice are rolled.
+    if (!(await spendTurbo(roller, Action.BUTTON_MASHER_TURBO[masher]))) return;
   }
 
   let results = [6];
@@ -349,7 +348,6 @@ async function rollCard(message, { middleFinger = false } = {}) {
   const next = Action.resolveAction(state, results, { traitKeys, helperPersonalities, middleFinger });
   // Spend once-per-run uses and Button Masher turbo right away, before anything else.
   for (const key of needs) await spendTraitUse(roller, key);
-  if (turboAfter) await roller.update({ "system.turbo.boost.value": turboAfter.boost, "system.turbo.kick.value": turboAfter.kick });
   await saveState(message, next, extra);
   await applyEffects(next.result.effects.filter(e => e.resource !== "traitUse"));
 }

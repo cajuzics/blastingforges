@@ -5,7 +5,7 @@
 import { SYSTEM_ID, COMPONENT_TYPES } from "../rules/constants.mjs";
 import {
   SIGNATURES, MODS, GEAR, modsFor, canAfford, applyCost, exchangeComponents, labComponent,
-  canInstall, turboSpend, canTinker, isKitbashed
+  canInstall, turboSplits, canTinker, isKitbashed
 } from "../rules/devices.mjs";
 import { applyEffects } from "../chat/effects.mjs";
 
@@ -72,6 +72,33 @@ function radio(value, html, { disabled = false, checked = false } = {}) {
   return `<label class="bf-pick-row ${disabled ? "disabled" : ""}">
     <input type="radio" name="choice" value="${esc(value)}" ${disabled ? "disabled" : ""} ${checked ? "checked" : ""}>
     <span>${html}</span></label>`;
+}
+
+/**
+ * Spend N turbo, letting the player choose boost or kick when both work.
+ * @returns {Promise<boolean>} false when there isn't enough turbo or the player cancels
+ */
+export async function spendTurbo(actor, amount) {
+  if (!amount) return true;
+  const t = actor.system.turbo;
+  const splits = turboSplits({ boost: t.boost.value, kick: t.kick.value }, amount);
+  if (!splits.length) {
+    ui.notifications.warn("BLASTING.Lab.noTurbo", { localize: true });
+    return false;
+  }
+  let pick = splits[0];
+  if (splits.length > 1) {
+    const label = s => [s.boost && `${s.boost} ${L("BLASTING.Boost")}`, s.kick && `${s.kick} ${L("BLASTING.Kick")}`].filter(Boolean).join(" + ");
+    const rows = splits.map((s, i) => radio(String(i), esc(label(s)), { checked: i === 0 })).join("");
+    const idx = await choose(F("BLASTING.Lab.spendTurboTitle", { n: amount }), L("BLASTING.Lab.spendTurboHint"), rows, L("BLASTING.Lab.spend"));
+    if (idx === null || idx === undefined) return false;
+    pick = splits[Number(idx)];
+  }
+  await actor.update({
+    "system.turbo.boost.value": t.boost.value - pick.boost,
+    "system.turbo.kick.value": t.kick.value - pick.kick
+  });
+  return true;
 }
 
 /* -------------------------------------------- */
@@ -184,11 +211,7 @@ export async function uninstallMod(actor, mod) {
 export async function activateMod(actor, mod, actionId) {
   const action = mod.system.actions.find(a => a.id === actionId);
   if (!action) return;
-  if (action.turbo) {
-    const next = turboSpend({ boost: actor.system.turbo.boost.value, kick: actor.system.turbo.kick.value }, action.turbo);
-    if (!next) return ui.notifications.warn("BLASTING.Lab.noTurbo", { localize: true });
-    await actor.update({ "system.turbo.boost.value": next.boost, "system.turbo.kick.value": next.kick });
-  }
+  if (!(await spendTurbo(actor, action.turbo ?? 0))) return;
   const effects = [];
   if (action.trouble) effects.push({ actorUuid: actor.uuid, resource: "trouble", delta: action.trouble, reason: "mod" });
   if (action.hype && actor.crew) effects.push({ actorUuid: actor.crew.uuid, resource: "hype", delta: action.hype, reason: "mod" });

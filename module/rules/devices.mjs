@@ -214,6 +214,19 @@ export function turboSpend(turbo, amount) {
   return { boost, kick };
 }
 
+/**
+ * Every way to pay N turbo from the pool: [{ boost, kick }] spent amounts.
+ * The player chooses when there is more than one.
+ */
+export function turboSplits(turbo, amount) {
+  const out = [];
+  for (let b = amount; b >= 0; b--) {
+    const k = amount - b;
+    if (b <= turbo.boost && k <= turbo.kick) out.push({ boost: b, kick: k });
+  }
+  return out;
+}
+
 /** Number of signatures a character may have (Power User adds a secondary one). */
 export function signatureSlots(traitKeys) {
   return traitKeys.includes("powerUser") ? 2 : 1;

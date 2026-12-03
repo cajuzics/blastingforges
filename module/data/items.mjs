@@ -3,6 +3,7 @@
  */
 import { COMPONENT_TYPES, PERSONALITIES } from "../rules/constants.mjs";
 import { counter } from "./fields.mjs";
+import { TRAITS, usesPerRun } from "../rules/traits.mjs";
 
 const { SchemaField, StringField, BooleanField, HTMLField, NumberField } = foundry.data.fields;
 
@@ -26,8 +27,18 @@ export class TraitData extends foundry.abstract.TypeDataModel {
       personality: new StringField({ blank: true, initial: "", choices: () => ["", ...Object.keys(PERSONALITIES)] }),
       /** Free text for Talent-style traits ("You've always been amazing at ___"). */
       specialty: new StringField({ initial: "" }),
-      usesPerRun: counter()
+      /** Uses spent this run (Technobabble, Pep Talk, Middle Finger, Lucky). Reset on refresh. */
+      used: counter()
     };
+  }
+
+  prepareDerivedData() {
+    const def = TRAITS[this.key];
+    this.mode = def?.mode ?? "passive";
+    this.usesMax = usesPerRun(this.key);
+    this.usesLeft = Math.max(0, this.usesMax - this.used);
+    this.hasSpecialty = !!def?.specialty;
+    this.later = def?.later ?? null;
   }
 }
 

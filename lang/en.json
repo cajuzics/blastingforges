@@ -139,8 +139,8 @@
         "specialty": {
           "label": "Specialty"
         },
-        "usesPerRun": {
-          "label": "Uses per run"
+        "used": {
+          "label": "Uses spent this run"
         },
         "function": {
           "label": "Function"
@@ -196,7 +196,7 @@
       }
     },
     "Empty": {
-      "traits": "No traits yet. Drag traits here.",
+      "traits": "No traits yet. Click + to pick one.",
       "crew": "Link this character to a crew to see the shared crew sheet here.",
       "signature": "No signature device yet.",
       "mods": "No mods yet.",
@@ -271,7 +271,9 @@
       "PoolEmpty": "That pool is empty.",
       "DescribeProblem": "Describe the snag or slam first.",
       "DescribeDoom": "Describe the doom first.",
-      "NoPlayerCharacters": "No characters owned by players."
+      "NoPlayerCharacters": "No characters owned by players.",
+      "NoTraitUses": "{trait} has no uses left this run.",
+      "MiddleFingerKicks": "Middle Finger allows at most 2 kicks."
     },
     "GM": "GM",
     "Outcome": {
@@ -285,7 +287,10 @@
       "attitude": "attitude",
       "bite": "bite",
       "slam": "slam",
-      "doom": "doom"
+      "doom": "doom",
+      "hype": "hype",
+      "clearSlam": "slam cleared",
+      "traitUse": "trait use"
     },
     "Reason": {
       "trick": "trick",
@@ -295,7 +300,17 @@
       "talent": "talent",
       "problem": "problem",
       "nope": "nope",
-      "disaster": "disaster"
+      "disaster": "disaster",
+      "sacrificeBody": "Sacrifice Your Body",
+      "doubleDare": "Double Dare",
+      "lateralThinking": "Lateral Thinking",
+      "technobabble": "Technobabble",
+      "middleFinger": "Middle Finger",
+      "teamPlayer": "Team Player",
+      "walkingDisaster": "Walking Disaster",
+      "pepTalk": "Pep Talk",
+      "lucky": "Lucky",
+      "walkItOff": "Walk It Off"
     },
     "Dare": {
       "noGain": "— Dare: gain —",
@@ -361,7 +376,10 @@
         "noped": "noped!",
         "partial": "noped the \"super\"",
         "done": "noted"
-      }
+      },
+      "coveredFor": "taking it for {name}",
+      "takeFor": "I'll take it",
+      "takeForHint": "Your character takes this slam instead."
     },
     "Disaster": {
       "title": "Disaster",
@@ -391,7 +409,166 @@
         "5": "Capture: Rescue (or your parents) catch you",
         "6": "Personal: the worst text you could get"
       },
-      "requestAll": "Disaster rolls"
+      "requestAll": "Disaster rolls",
+      "take": "Walking Disaster: take it",
+      "takeHint": "Your character takes this disaster (if they agree) and marks 2 style.",
+      "takenBy": "{name} takes the disaster"
+    },
+    "Trait": {
+      "patient": {
+        "name": "Patient",
+        "summary": "Reveal you were waiting for the right moment: +1d6 or +1 kick on that action."
+      },
+      "sacrificeBody": {
+        "name": "Sacrifice Your Body",
+        "summary": "Take a slam for +2d6 on the action. That slam can't be noped or avoided."
+      },
+      "diligent": {
+        "name": "Diligent",
+        "summary": "Reroll In the Lab. Once per downtime, clear 1 extra trouble when Being Good."
+      },
+      "walkItOff": {
+        "name": "Walk It Off",
+        "summary": "One extra slam box. Mark 1 style each time you take a slam."
+      },
+      "skill": {
+        "name": "Skill",
+        "summary": "Hours of practice in your specialty: mark 1 trouble to turn a 1–3 into a 4/5 when it helps."
+      },
+      "showOff": {
+        "name": "Show Off",
+        "summary": "+1d6 whenever you do a trick."
+      },
+      "snake": {
+        "name": "Snake",
+        "summary": "When it's unclear who goes first, you do."
+      },
+      "doubleDare": {
+        "name": "Double Dare",
+        "summary": "Instead of a dare, mark 2 trouble for +2d6 or +2 kick."
+      },
+      "walkingDisaster": {
+        "name": "Walking Disaster",
+        "summary": "+1d6 on disaster rolls. You may take a willing teammate's disaster and mark 2 style."
+      },
+      "rawTalent": {
+        "name": "Raw Talent",
+        "summary": "Natural gift in your specialty: mark 1 trouble to turn a 1–3 into a 4/5 when it helps."
+      },
+      "lateralThinking": {
+        "name": "Lateral Thinking",
+        "summary": "A trick with a creative approach marks 1 style even when it fails."
+      },
+      "technobabble": {
+        "name": "Technobabble",
+        "summary": "Twice per run, explain something with jargon or a fun metaphor: 1 style and +1d6."
+      },
+      "powerUser": {
+        "name": "Power User",
+        "summary": "A second signature that shares your turbo pool and holds one mod."
+      },
+      "readsTheManual": {
+        "name": "Actually Reads the Manual",
+        "summary": "Break mods into components and install mods on the fly (an action roll or a few minutes)."
+      },
+      "knowHow": {
+        "name": "Know-How",
+        "summary": "Deep knowledge of your specialty: mark 1 trouble to turn a 1–3 into a 4/5 when it helps."
+      },
+      "teamPlayer": {
+        "name": "Team Player",
+        "summary": "Mark 1 style when you take or nope a slam for someone else."
+      },
+      "pepTalk": {
+        "name": "Pep Talk",
+        "summary": "Once per run, refill 3 hype or clear a teammate's slam."
+      },
+      "middleFinger": {
+        "name": "Middle Finger",
+        "summary": "Once per run, an automatic 6 on an action, no roll. Up to 2 kicks."
+      },
+      "intuition": {
+        "name": "Intuition",
+        "summary": "You can tell who likes whom, what someone really wants, and when vibes are off."
+      },
+      "passion": {
+        "name": "Passion",
+        "summary": "You care deeply about your specialty: mark 1 trouble to turn a 1–3 into a 4/5 when it helps."
+      },
+      "steezey": {
+        "name": "Steezey",
+        "summary": "Mark 1 style whenever you roll doubles."
+      },
+      "ummGuys": {
+        "name": "Umm… Guys?",
+        "summary": "You notice what everyone else missed: hidden panels, perfect spots, looming monsters."
+      },
+      "buttonMasher": {
+        "name": "Button Masher",
+        "summary": "Spend 1 turbo to use a locked mod for one action (2 if it's from another device). Problems get worse."
+      },
+      "lucky": {
+        "name": "Lucky",
+        "summary": "Once per run, dumb luck helps you out."
+      },
+      "quirk": {
+        "name": "Quirk",
+        "summary": "Weirdly good at your specialty: mark 1 trouble to turn a 1–3 into a 4/5 when it helps."
+      },
+      "mode": {
+        "auto": "automatic",
+        "card": "on the roll card",
+        "sheet": "use from the sheet",
+        "talent": "talent",
+        "passive": "narrative"
+      },
+      "later": {
+        "lab": "The lab part is automated in a later stage.",
+        "mods": "Mod automation arrives with devices and the lab."
+      },
+      "option": {
+        "die": "+1d6",
+        "kick": "+1 kick",
+        "twoDice": "+2d6 (2 trouble)",
+        "twoKicks": "+2 kick (2 trouble)",
+        "doubleDareHint": "Replaces the dare: mark 2 trouble.",
+        "sacrificeHint": "You take a slam that can't be noped.",
+        "sacrificePlaceholder": "Which slam? (exhausted, strained…)",
+        "lateralHint": "Creative approach: 1 style even if the trick fails.",
+        "technobabbleHint": "Explain it with jargon or a fun metaphor: 1 style and +1d6.",
+        "middleFingerHint": "Automatic 6, no roll. At most 2 kicks.",
+        "middleFingerUsed": "Middle Finger: automatic 6"
+      },
+      "picker": {
+        "title": "Add a trait",
+        "hint": "Pick one of your personality's traits. One of your traits can come from another personality.",
+        "noPersonality": "Choose a personality on the sheet first to see your own traits on top.",
+        "yours": "(yours)",
+        "add": "Add trait",
+        "unknown": "Unknown trait.",
+        "duplicate": "You already have it.",
+        "offPersonality": "You already have a trait from another personality."
+      },
+      "use": {
+        "button": "Use",
+        "luckyConfirm": "Spend your Lucky for this run? Describe how dumb luck helps you.",
+        "luckyMessage": "Dumb luck strikes! How does it help?",
+        "pepHype": "Refill 3 hype for {crew}",
+        "pepSlam": "Clear {name}'s slam: {slam}",
+        "pepNothing": "No hype to refill and no teammate slams to clear.",
+        "pepPrompt": "Who needs the pep talk?",
+        "pepQuestion": "What do they need to hear the most right now?"
+      },
+      "usesLeft": "{n} left",
+      "specialty": "Specialty",
+      "specialtyPlaceholder": "e.g. flip tricks, writing code",
+      "perRun": "Per run",
+      "useSpent": "Use spent this run",
+      "fromOther": "From another personality",
+      "edit": "Edit",
+      "delete": "Remove",
+      "deleteTitle": "Remove {name}?",
+      "deleteConfirm": "This trait will be removed from the character."
     }
   }
 }

@@ -1,5 +1,6 @@
 import BlastingActorSheet from "./base-actor-sheet.mjs";
 import { createActionCard } from "../chat/action-card.mjs";
+import { openTraitPicker, useTrait } from "../apps/traits.mjs";
 import { SYSTEM_ID, PERSONALITIES, BRANDS, FACTION_KINDS, COMPONENT_TYPES } from "../rules/constants.mjs";
 
 const T = path => `systems/${SYSTEM_ID}/templates/actor/${path}`;
@@ -16,9 +17,50 @@ export default class CharacterSheet extends BlastingActorSheet {
     classes: ["character"],
     position: { width: 980, height: 720 },
     actions: {
-      rollAction: CharacterSheet.#onRollAction
+      rollAction: CharacterSheet.#onRollAction,
+      addTrait: CharacterSheet.#onAddTrait,
+      useTrait: CharacterSheet.#onUseTrait,
+      traitUses: CharacterSheet.#onTraitUses,
+      editItem: CharacterSheet.#onEditItem,
+      deleteItem: CharacterSheet.#onDeleteItem
     }
   };
+
+  #item(target) {
+    return this.document.items.get(target.closest("[data-item-id]")?.dataset.itemId);
+  }
+
+  static async #onAddTrait() {
+    await openTraitPicker(this.document);
+  }
+
+  static async #onUseTrait(event, target) {
+    const item = this.#item(target);
+    if (item) await useTrait(this.document, item);
+  }
+
+  /** Clicking a use pip marks it spent; clicking the last spent one clears it. */
+  static async #onTraitUses(event, target) {
+    const item = this.#item(target);
+    if (!item?.isOwner) return;
+    const n = Number(target.dataset.value);
+    await item.update({ "system.used": item.system.used === n ? n - 1 : n });
+  }
+
+  static #onEditItem(event, target) {
+    this.#item(target)?.sheet.render(true);
+  }
+
+  static async #onDeleteItem(event, target) {
+    const item = this.#item(target);
+    if (!item?.isOwner) return;
+    const ok = await foundry.applications.api.DialogV2.confirm({
+      window: { title: game.i18n.format("BLASTING.Trait.deleteTitle", { name: item.name }) },
+      content: `<p>${game.i18n.localize("BLASTING.Trait.deleteConfirm")}</p>`,
+      rejectClose: false
+    });
+    if (ok) await item.delete();
+  }
 
   /** Open a live action card in the chat. data-trick="true" starts it as a trick. */
   static async #onRollAction(event, target) {
@@ -86,7 +128,7 @@ export default class CharacterSheet extends BlastingActorSheet {
       ),
       crew: crew ? this.#prepareCrew(crew) : null,
       items: {
-        traits: actor.items.filter(i => i.type === "trait"),
+        traits: actor.items.filter(i => i.type === "trait").map(i => this.#prepareTrait(i, system.personality)),
         signatures: actor.items.filter(i => i.type === "signature"),
         mods: actor.items.filter(i => i.type === "mod"),
         gear: actor.items.filter(i => i.type === "gear"),
@@ -94,6 +136,25 @@ export default class CharacterSheet extends BlastingActorSheet {
       }
     });
     return context;
+  }
+
+  #prepareTrait(item, personality) {
+    const s = item.system;
+    return {
+      id: item.id,
+      name: item.name,
+      img: item.img,
+      key: s.key,
+      summary: s.summary,
+      specialty: s.specialty,
+      hasSpecialty: s.hasSpecialty,
+      offPersonality: !!(personality && s.personality && s.personality !== personality),
+      personalityLabel: s.personality ? `BLASTING.Personality.${s.personality}.name` : null,
+      modeLabel: `BLASTING.Trait.mode.${s.mode}`,
+      later: s.later ? `BLASTING.Trait.later.${s.later}` : null,
+      uses: s.usesMax ? Array.fromRange(s.usesMax, 1).map(n => ({ n, spent: n <= s.used })) : null,
+      canUse: s.mode === "sheet" && s.usesLeft > 0
+    };
   }
 
   #prepareCrew(crew) {

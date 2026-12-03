@@ -139,8 +139,8 @@
         "specialty": {
           "label": "Especialidade"
         },
-        "usesPerRun": {
-          "label": "Usos por rolé"
+        "used": {
+          "label": "Usos gastos neste rolé"
         },
         "function": {
           "label": "Função"
@@ -196,7 +196,7 @@
       }
     },
     "Empty": {
-      "traits": "Nenhum traço ainda. Arraste traços para cá.",
+      "traits": "Nenhum traço ainda. Clique em + para escolher.",
       "crew": "Ligue este personagem a uma turma para ver a ficha compartilhada aqui.",
       "signature": "Nenhum dispositivo de singularidade ainda.",
       "mods": "Nenhum mod ainda.",
@@ -271,7 +271,9 @@
       "PoolEmpty": "Esse pool está vazio.",
       "DescribeProblem": "Descreva a chateação ou o capote primeiro.",
       "DescribeDoom": "Descreva a desgraça primeiro.",
-      "NoPlayerCharacters": "Nenhum personagem pertence a jogadores."
+      "NoPlayerCharacters": "Nenhum personagem pertence a jogadores.",
+      "NoTraitUses": "{trait} não tem mais usos neste rolé.",
+      "MiddleFingerKicks": "O Dedo do Meio permite no máximo 2 de estímulo."
     },
     "GM": "MJ",
     "Outcome": {
@@ -285,7 +287,10 @@
       "attitude": "atitude",
       "bite": "virada",
       "slam": "capote",
-      "doom": "desgraça"
+      "doom": "desgraça",
+      "hype": "hype",
+      "clearSlam": "capote apagado",
+      "traitUse": "uso de traço"
     },
     "Reason": {
       "trick": "manobra",
@@ -295,7 +300,17 @@
       "talent": "talento",
       "problem": "problema",
       "nope": "nem",
-      "disaster": "desastre"
+      "disaster": "desastre",
+      "sacrificeBody": "Sacrifique Seu Corpo",
+      "doubleDare": "Ousadia Dupla",
+      "lateralThinking": "Pensamento Lateral",
+      "technobabble": "Jargão Técnico",
+      "middleFinger": "Dedo do Meio",
+      "teamPlayer": "Parte do Time",
+      "walkingDisaster": "Desastre Ambulante",
+      "pepTalk": "Papo Motivacional",
+      "lucky": "Sortudo",
+      "walkItOff": "Não Foi Nada"
     },
     "Dare": {
       "noGain": "— Ousadia: ganho —",
@@ -361,7 +376,10 @@
         "noped": "nem!",
         "partial": "nem no \"super\"",
         "done": "anotado"
-      }
+      },
+      "coveredFor": "assumindo por {name}",
+      "takeFor": "Eu assumo",
+      "takeForHint": "Seu personagem leva este capote no lugar."
     },
     "Disaster": {
       "title": "Desastre",
@@ -391,7 +409,166 @@
         "5": "Captura: a Resgate (ou seus pais) te pegam",
         "6": "Pessoal: a pior mensagem que você podia receber"
       },
-      "requestAll": "Rolagens de desastre"
+      "requestAll": "Rolagens de desastre",
+      "take": "Desastre Ambulante: assumir",
+      "takeHint": "Seu personagem assume este desastre (se a pessoa aceitar) e marca 2 de estilo.",
+      "takenBy": "{name} assume o desastre"
+    },
+    "Trait": {
+      "patient": {
+        "name": "Paciente",
+        "summary": "Revele que estava esperando a hora certa: +1d6 ou +1 de estímulo nessa ação."
+      },
+      "sacrificeBody": {
+        "name": "Sacrifique Seu Corpo",
+        "summary": "Sofra um capote para ganhar +2d6 na ação. Esse capote não aceita “nem!” nem pode ser evitado."
+      },
+      "diligent": {
+        "name": "Diligente",
+        "summary": "Rerrole No Laboratório. Uma vez por intervalo, apague 1 encrenca extra ao Se Comportar."
+      },
+      "walkItOff": {
+        "name": "Não Foi Nada",
+        "summary": "Uma caixa extra de capote. Marque 1 de estilo sempre que sofrer um capote."
+      },
+      "skill": {
+        "name": "Habilidade",
+        "summary": "Horas de prática na sua especialidade: marque 1 de encrenca para transformar um 1–3 em 4/5 quando ajudar."
+      },
+      "showOff": {
+        "name": "Exibido",
+        "summary": "+1d6 sempre que fizer uma manobra."
+      },
+      "snake": {
+        "name": "Fura-Fila",
+        "summary": "Quando não está claro quem vai primeiro, é você."
+      },
+      "doubleDare": {
+        "name": "Ousadia Dupla",
+        "summary": "Em vez de uma ousadia, marque 2 de encrenca para +2d6 ou +2 de estímulo."
+      },
+      "walkingDisaster": {
+        "name": "Desastre Ambulante",
+        "summary": "+1d6 em rolagens de desastre. Pode assumir o desastre de um colega que aceite e marcar 2 de estilo."
+      },
+      "rawTalent": {
+        "name": "Talento Natural",
+        "summary": "Dom natural na sua especialidade: marque 1 de encrenca para transformar um 1–3 em 4/5 quando ajudar."
+      },
+      "lateralThinking": {
+        "name": "Pensamento Lateral",
+        "summary": "Uma manobra com abordagem criativa marca 1 de estilo mesmo se falhar."
+      },
+      "technobabble": {
+        "name": "Jargão Técnico",
+        "summary": "Duas vezes por rolé, explique algo com jargão ou uma metáfora divertida: 1 de estilo e +1d6."
+      },
+      "powerUser": {
+        "name": "Usuário Avançado",
+        "summary": "Uma segunda singularidade que divide seu turbo e comporta um mod."
+      },
+      "readsTheManual": {
+        "name": "Leitor de Manual",
+        "summary": "Desmonte mods em componentes e instale mods na hora (uma rolagem de ação ou alguns minutos)."
+      },
+      "knowHow": {
+        "name": "O Macete",
+        "summary": "Conhecimento profundo da sua especialidade: marque 1 de encrenca para transformar um 1–3 em 4/5 quando ajudar."
+      },
+      "teamPlayer": {
+        "name": "Parte do Time",
+        "summary": "Marque 1 de estilo quando levar ou der “nem!” num capote por outra pessoa."
+      },
+      "pepTalk": {
+        "name": "Papo Motivacional",
+        "summary": "Uma vez por rolé, recupere 3 de hype ou apague um capote de um colega."
+      },
+      "middleFinger": {
+        "name": "Dedo do Meio",
+        "summary": "Uma vez por rolé, um 6 automático numa ação, sem rolar. Até 2 de estímulo."
+      },
+      "intuition": {
+        "name": "Intuição",
+        "summary": "Você percebe quem gosta de quem, o que alguém quer de verdade e quando a vibe está estranha."
+      },
+      "passion": {
+        "name": "Paixão",
+        "summary": "Você se importa muito com sua especialidade: marque 1 de encrenca para transformar um 1–3 em 4/5 quando ajudar."
+      },
+      "steezey": {
+        "name": "Marrento",
+        "summary": "Marque 1 de estilo sempre que rolar um par."
+      },
+      "ummGuys": {
+        "name": "Hum… Pessoal?",
+        "summary": "Você nota o que ninguém viu: painéis ocultos, picos perfeitos, monstros à espreita."
+      },
+      "buttonMasher": {
+        "name": "Macetador de Botões",
+        "summary": "Gaste 1 de turbo para usar um mod bloqueado por uma ação (2 se for de outro dispositivo). Os problemas pioram."
+      },
+      "lucky": {
+        "name": "Sortudo",
+        "summary": "Uma vez por rolé, a pura sorte te ajuda."
+      },
+      "quirk": {
+        "name": "Peculiaridade",
+        "summary": "Estranhamente bom na sua especialidade: marque 1 de encrenca para transformar um 1–3 em 4/5 quando ajudar."
+      },
+      "mode": {
+        "auto": "automático",
+        "card": "no card de rolagem",
+        "sheet": "usar pela ficha",
+        "talent": "talento",
+        "passive": "narrativo"
+      },
+      "later": {
+        "lab": "A parte do laboratório é automatizada numa etapa futura.",
+        "mods": "A automação de mods chega com dispositivos e laboratório."
+      },
+      "option": {
+        "die": "+1d6",
+        "kick": "+1 estímulo",
+        "twoDice": "+2d6 (2 encrenca)",
+        "twoKicks": "+2 estímulo (2 encrenca)",
+        "doubleDareHint": "Substitui a ousadia: marque 2 de encrenca.",
+        "sacrificeHint": "Você sofre um capote que não aceita “nem!”.",
+        "sacrificePlaceholder": "Qual capote? (exausto, fatigado…)",
+        "lateralHint": "Abordagem criativa: 1 de estilo mesmo se a manobra falhar.",
+        "technobabbleHint": "Explique com jargão ou uma metáfora divertida: 1 de estilo e +1d6.",
+        "middleFingerHint": "6 automático, sem rolar. No máximo 2 de estímulo.",
+        "middleFingerUsed": "Dedo do Meio: 6 automático"
+      },
+      "picker": {
+        "title": "Adicionar traço",
+        "hint": "Escolha um traço da sua personalidade. Um dos seus traços pode vir de outra personalidade.",
+        "noPersonality": "Escolha uma personalidade na ficha para ver os seus traços no topo.",
+        "yours": "(sua)",
+        "add": "Adicionar traço",
+        "unknown": "Traço desconhecido.",
+        "duplicate": "Você já tem esse.",
+        "offPersonality": "Você já tem um traço de outra personalidade."
+      },
+      "use": {
+        "button": "Usar",
+        "luckyConfirm": "Gastar seu Sortudo neste rolé? Descreva como a pura sorte te ajuda.",
+        "luckyMessage": "A pura sorte aparece! Como ela ajuda?",
+        "pepHype": "Recuperar 3 de hype para {crew}",
+        "pepSlam": "Apagar o capote de {name}: {slam}",
+        "pepNothing": "Não há hype para recuperar nem capotes de colegas para apagar.",
+        "pepPrompt": "Quem precisa do papo motivacional?",
+        "pepQuestion": "O que essa pessoa mais precisa ouvir agora?"
+      },
+      "usesLeft": "restam {n}",
+      "specialty": "Especialidade",
+      "specialtyPlaceholder": "ex.: flip tricks, programação",
+      "perRun": "Por rolé",
+      "useSpent": "Uso gasto neste rolé",
+      "fromOther": "De outra personalidade",
+      "edit": "Editar",
+      "delete": "Remover",
+      "deleteTitle": "Remover {name}?",
+      "deleteConfirm": "Este traço será removido do personagem."
     }
   }
 }

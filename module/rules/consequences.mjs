@@ -24,13 +24,27 @@ export function addProblem(state, { id, type, text = "", isSuper = false, target
 }
 
 /**
+ * A teammate steps in and takes a pending slam for its target.
+ * The slam's original target is kept in `coveredUuid`.
+ */
+export function takeSlamFor(state, problemId, byUuid) {
+  const problems = state.problems ?? [];
+  const p = problems.find(x => x.id === problemId);
+  if (!p || p.type !== "slam" || p.status !== "pending") throw new Error("This slam was already answered.");
+  if (!byUuid || byUuid === p.targetUuid) throw new Error("Pick another character to take the slam.");
+  const coveredUuid = p.coveredUuid ?? p.targetUuid;
+  const next = problems.map(x => x.id === problemId ? { ...x, targetUuid: byUuid, coveredUuid } : x);
+  return { ...state, problems: next };
+}
+
+/**
  * The player answers a pending slam.
  * - "accept": write the slam on the sheet.
  * - "nope": avoid it entirely (2 trouble, or 4 for a super slam).
  * - "nopeIntensifier": super slams only; pay one nope and take the plain slam.
  * @param {number|null} discounted  per-nope cost when gear applies (e.g. 1)
  */
-export function answerSlam(state, problemId, choice, { discounted = null } = {}) {
+export function answerSlam(state, problemId, choice, { discounted = null, traitKeys = [] } = {}) {
   const problems = state.problems ?? [];
   const p = problems.find(x => x.id === problemId);
   if (!p || p.type !== "slam" || p.status !== "pending") throw new Error("This slam was already answered.");
@@ -51,6 +65,10 @@ export function answerSlam(state, problemId, choice, { discounted = null } = {})
   } else {
     throw new Error(`Invalid answer ${choice}`);
   }
+  // Team Player (The Heart): 1 style when taking or noping a slam for someone else.
+  if (p.coveredUuid && p.coveredUuid !== p.targetUuid && traitKeys.includes("teamPlayer")) {
+    effects.push({ actorUuid: p.targetUuid, resource: "style", delta: 1, reason: "teamPlayer" });
+  }
   const next = problems.map(x => x.id === problemId ? { ...x, status } : x);
   return { state: { ...state, problems: next }, effects };
 }
@@ -65,7 +83,7 @@ export function answerSlam(state, problemId, choice, { discounted = null } = {})
  * @param {string}  opts.reason     "endOfRun" | "troubleFull" | "slamsFull" | "bite"
  */
 export function newDisasterState({ actorUuid, dice = 0, automatic = false, reason = "endOfRun" }) {
-  const state = { version: 1, actorUuid, dice, automatic, reason, status: "open", result: null, doom: null };
+  const state = { version: 1, actorUuid, dice, automatic, reason, status: "open", result: null, doom: null, takenBy: null };
   if (automatic) {
     state.status = "rolled";
     state.result = { results: [], highest: 0, outcome: "disaster", effects: [] };
@@ -82,6 +100,26 @@ export function rollDisasterState(state, results) {
   return { ...state, status: "rolled", result: { results, highest: r.highest, outcome: r.outcome, effects } };
 }
 
+/**
+ * Walking Disaster (The Guts): take a teammate's disaster (they must agree at the table).
+ * The doom goes to the one who takes it, who also marks 2 style.
+ */
+export function takeDisaster(state, byUuid) {
+  if (state.result?.outcome !== "disaster") throw new Error("Only a disaster can be taken.");
+  if (state.doom) throw new Error("Doom was already recorded.");
+  if (state.takenBy) throw new Error("Someone already took this disaster.");
+  if (!byUuid || byUuid === state.actorUuid) throw new Error("Pick another character.");
+  return {
+    state: { ...state, takenBy: byUuid },
+    effects: [{ actorUuid: byUuid, resource: "style", delta: 2, reason: "walkingDisaster" }]
+  };
+}
+
+/** Who receives the doom of a disaster card. */
+export function doomTarget(state) {
+  return state.takenBy ?? state.actorUuid;
+}
+
 /** Record the doom earned from a disaster (text written by the player or GM). */
 export function recordDoom(state, text) {
   if (state.result?.outcome !== "disaster") throw new Error("Only a disaster gives doom.");
@@ -90,7 +128,7 @@ export function recordDoom(state, text) {
   if (!doom) throw new Error("Describe the doom.");
   return {
     state: { ...state, doom },
-    effects: [{ actorUuid: state.actorUuid, resource: "doom", text: doom, reason: "disaster" }]
+    effects: [{ actorUuid: doomTarget(state), resource: "doom", text: doom, reason: "disaster" }]
   };
 }
 

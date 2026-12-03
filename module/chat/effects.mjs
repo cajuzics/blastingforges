@@ -58,7 +58,34 @@ async function applyResource(actor, e) {
     case "slam": {
       const { slams, triggersDisaster } = addSlam(s.slams, { text: e.text, super: !!e.super }, s.slamSlots);
       if (triggersDisaster) return createDisasterCard(actor, { automatic: true, reason: "slamsFull" });
+      const update = { "system.slams": slams };
+      // Walk It Off (The Grit): mark 1 style every time you take a slam.
+      if (s.traitKeys?.includes("walkItOff")) update["system.style.value"] = s.style.value + 1;
+      return actor.update(update);
+    }
+
+    case "clearSlam": {
+      const slams = s.slams.filter((_, i) => i !== e.index);
       return actor.update({ "system.slams": slams });
+    }
+
+    case "hype": {
+      // Refill crew hype: boost first, then kick, never above the maximum.
+      const h = s.hype;
+      if (!h) return;
+      let boost = h.boost.value;
+      let kick = h.kick.value;
+      for (let n = 0; n < e.delta; n++) {
+        if (boost < h.boost.max) boost++;
+        else if (kick < h.kick.max) kick++;
+      }
+      return actor.update({ "system.hype.boost.value": boost, "system.hype.kick.value": kick });
+    }
+
+    case "traitUse": {
+      const item = actor.items.find(i => i.type === "trait" && i.system.key === e.key);
+      if (!item) return;
+      return item.update({ "system.used": Math.min(item.system.usesMax, item.system.used + 1) });
     }
 
     case "doom":

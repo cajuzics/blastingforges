@@ -181,3 +181,36 @@
 .bf-disaster-card input[type="text"] { width: 100%; background: rgba(255,255,255,.1); color: var(--bf-cream); }
 .bf-disaster-card .bf-card-label { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: .1em; margin-top: 6px; }
 .bf-disaster-card .bf-effects { list-style: none; padding: 0; font-size: 12px; }
+
+/* -------------------------------------------- */
+/*  Traits (stage 4, provisional look)          */
+/* -------------------------------------------- */
+.blastingforges .bf-traits h3 { display: flex; align-items: center; gap: 0.5rem; }
+.blastingforges .bf-add-inline { margin-left: auto; font-size: 0.9em; }
+.blastingforges .bf-trait header { display: flex; align-items: center; gap: 0.4rem; }
+.blastingforges .bf-trait header img { width: 22px; height: 22px; border: none; }
+.blastingforges .bf-trait header strong { flex: 1; }
+.blastingforges .bf-trait-mode { font-size: 0.75em; text-transform: uppercase; opacity: 0.7; }
+.blastingforges .bf-trait-summary p { margin: 0.25rem 0; }
+.blastingforges .bf-trait.off-personality { border-style: dashed; }
+.blastingforges .bf-specialty { display: flex; align-items: center; gap: 0.4rem; }
+.blastingforges .bf-specialty input { flex: 1; }
+.blastingforges .bf-trait-uses { display: flex; align-items: center; gap: 0.3rem; margin-top: 0.3rem; }
+.blastingforges .bf-trait-uses button { margin-left: auto; width: auto; padding: 0 0.6rem; }
+.blastingforges .bf-box.use { border-radius: 50%; }
+.blastingforges .bf-trait-note { display: block; opacity: 0.7; font-style: italic; }
+
+.bf-trait-picker .bf-pick-list { max-height: 60vh; overflow-y: auto; }
+.bf-trait-picker .bf-pick-group summary { font-weight: bold; cursor: pointer; padding: 0.3rem 0; }
+.bf-trait-picker .bf-pick-row { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.3rem 0; }
+.bf-trait-picker .bf-pick-row.disabled { opacity: 0.5; }
+.bf-trait-picker .bf-why { color: #b0413e; }
+
+.bf-action-card .bf-card-traits { display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; align-items: center; }
+.bf-action-card .bf-trait-option { display: flex; align-items: center; gap: 0.3rem; }
+.bf-action-card .bf-trait-option select { width: auto; }
+.bf-action-card .bf-trait-chip { background: #7b3fe4; color: #f4efe1; }
+.bf-action-card .bf-middle-finger { background: #c6f432; color: #111; }
+.bf-action-card .bf-problem-target { display: block; opacity: 0.75; }
+.bf-disaster-card .bf-take-disaster { margin-top: 0.4rem; }
+.bf-trait-message h3 { margin: 0 0 0.3rem; }

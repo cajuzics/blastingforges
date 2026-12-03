@@ -31,7 +31,11 @@ export function registerActionCard() {
       addContribution: (s, d) => Action.addContribution(s, d.contribution),
       removeContribution: (s, d) => Action.removeContribution(s, d.id),
       addProblem: (s, d) => Consequences.addProblem(s, d.problem),
-      answerSlam: (s, d) => Consequences.answerSlam(s, d.problemId, d.choice, { discounted: d.discounted ?? null })
+      setTraitOption: (s, d) => Action.setTraitOption(s, d.key, d.value),
+      takeSlamFor: (s, d) => Consequences.takeSlamFor(s, d.problemId, d.byUuid),
+      answerSlam: (s, d) => Consequences.answerSlam(s, d.problemId, d.choice, {
+        discounted: d.discounted ?? null, traitKeys: d.traitKeys ?? []
+      })
     }
   });
 }
@@ -40,11 +44,20 @@ export function registerActionCard() {
 /*  Creating and rendering                      */
 /* -------------------------------------------- */
 
+function traitKeysOf(actor) {
+  return actor?.items.filter(i => i.type === "trait").map(i => i.system.key).filter(Boolean) ?? [];
+}
+
+function traitItem(actor, key) {
+  return actor?.items.find(i => i.type === "trait" && i.system.key === key) ?? null;
+}
+
 export async function createActionCard(actor, { isTrick = false } = {}) {
   const state = Action.newActionState({
     rollerUuid: actor.uuid,
     personality: actor.system.personality,
-    isTrick
+    isTrick,
+    traits: traitKeysOf(actor)
   });
   return createCard("action", state, { speaker: ChatMessage.getSpeaker({ actor }) });
 }
@@ -66,7 +79,8 @@ async function renderCard(state) {
     typeLabel: `BLASTING.Problem.${p.type}`,
     statusLabel: `BLASTING.Problem.status.${p.status}`,
     pending: p.status === "pending",
-    nopeCost: p.super ? 4 : 2
+    nopeCost: p.super ? 4 : 2,
+    covered: p.coveredUuid ? name(p.coveredUuid) : null
   }));
   return foundry.applications.handlebars.renderTemplate(TEMPLATE, {
     state,
@@ -82,10 +96,31 @@ async function renderCard(state) {
       outcomeLabel: `BLASTING.Outcome.${r.outcome}`,
       effects: displayEffects(r.effects)
     },
+    traitOptions: traitOptionsContext(state, roller),
+    bonuses: t.bonuses.map(b => ({ ...b, label: `BLASTING.Trait.${b.key}.name` })),
     dareGains: Object.fromEntries(Action.DARE_GAINS.map(g => [g, `BLASTING.Dare.gain.${g}`])),
     dareCosts: Object.fromEntries(Action.DARE_COSTS.map(c => [c, `BLASTING.Dare.cost.${c}`])),
     suggestions: problemSuggestions()
   });
+}
+
+/** Trait controls offered to the roller on an open card. */
+function traitOptionsContext(state, roller) {
+  const has = k => (state.traits ?? []).includes(k);
+  const o = { ...Action.newActionState().traitOptions, ...(state.traitOptions ?? {}) };
+  const usesLeft = k => traitItem(roller, k)?.system.usesLeft ?? 0;
+  const ctx = {
+    patient: has("patient") ? { value: o.patient ?? "" } : null,
+    sacrificeBody: has("sacrificeBody") ? { checked: o.sacrificeBody, text: o.sacrificeText } : null,
+    doubleDare: has("doubleDare") ? { value: o.doubleDare ?? "" } : null,
+    lateralThinking: has("lateralThinking") && state.isTrick ? { checked: o.lateralThinking } : null,
+    technobabble: has("technobabble") ? { checked: o.technobabble, usesLeft: usesLeft("technobabble"), disabled: !o.technobabble && usesLeft("technobabble") <= 0 } : null,
+    middleFinger: has("middleFinger") ? { usesLeft: usesLeft("middleFinger"), maxKicks: Action.MIDDLE_FINGER_MAX_KICKS } : null
+  };
+  ctx.any = Object.values(ctx).some(Boolean);
+  ctx.dieOrKick = { die: "BLASTING.Trait.option.die", kick: "BLASTING.Trait.option.kick" };
+  ctx.twoDiceOrKicks = { die: "BLASTING.Trait.option.twoDice", kick: "BLASTING.Trait.option.twoKicks" };
+  return ctx;
 }
 
 /** Generic problem ideas for the GM (scene-specific tables arrive with the GM tools). */
@@ -158,6 +193,8 @@ async function onCardAction(event, message) {
         return mutate(message, "setTrick", { isTrick: !state.isTrick });
       case "roll":
         return enqueue(message.id, () => rollCard(message));
+      case "middleFinger":
+        return enqueue(message.id, () => rollCard(message, { middleFinger: true }));
       case "talent":
         return enqueue(message.id, () => useTalentOnCard(message));
       case "problem": {
@@ -178,7 +215,14 @@ async function onCardAction(event, message) {
         const problem = state.problems?.find(p => p.id === button.dataset.id);
         const target = problem && fromUuidSync(problem.targetUuid);
         if (!target?.isOwner) return;
-        return mutate(message, "answerSlam", { problemId: problem.id, choice: button.dataset.choice });
+        return mutate(message, "answerSlam", {
+          problemId: problem.id, choice: button.dataset.choice, traitKeys: traitKeysOf(target)
+        });
+      }
+      case "takeSlam": {
+        const character = game.user.character;
+        if (!character?.isOwner) return ui.notifications.warn("BLASTING.Warn.NoCharacter", { localize: true });
+        return mutate(message, "takeSlamFor", { problemId: button.dataset.id, byUuid: character.uuid });
       }
     }
   } catch (err) {
@@ -198,23 +242,51 @@ async function onCardChange(event, message) {
     if (!dare && !state.dare) return;
     return mutate(message, "setDare", { dare });
   }
+  const traitKey = el.dataset.traitOption;
+  if (traitKey) {
+    let value;
+    if (el.type === "checkbox") value = el.checked;
+    else if (traitKey === "sacrificeText") value = el.value;
+    else value = el.value || null;
+    return mutate(message, "setTraitOption", { key: traitKey, value });
+  }
 }
 
-async function rollCard(message) {
+async function rollCard(message, { middleFinger = false } = {}) {
   const state = getState(message);
   const roller = fromUuidSync(state.rollerUuid);
   if (!roller?.isOwner || !message.canUserModify(game.user, "update") || state.status !== "open") return;
-  const t = Action.totals(state);
-  const roll = await new Roll(`${t.dice}d6`).evaluate();
-  if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
-  const results = roll.dice[0].results.map(r => r.result);
+  // Traits may have changed since the card opened.
+  const traitKeys = traitKeysOf(roller);
+  const t = Action.totals({ ...state, traits: traitKeys });
 
-  const traitKeys = roller.items.filter(i => i.type === "trait").map(i => i.system.key).filter(Boolean);
+  // Once-per-run traits need a use left.
+  const needs = [state.traitOptions?.technobabble && "technobabble", middleFinger && "middleFinger"].filter(Boolean);
+  for (const key of needs) {
+    if (!(traitItem(roller, key)?.system.usesLeft > 0)) {
+      return ui.notifications.warn(game.i18n.format("BLASTING.Warn.NoTraitUses", {
+        trait: game.i18n.localize(`BLASTING.Trait.${key}.name`)
+      }));
+    }
+  }
+  if (middleFinger && t.kicks > Action.MIDDLE_FINGER_MAX_KICKS) {
+    return ui.notifications.warn("BLASTING.Warn.MiddleFingerKicks", { localize: true });
+  }
+
+  let results = [6];
+  const extra = {};
+  if (!middleFinger) {
+    const roll = await new Roll(`${t.dice}d6`).evaluate();
+    if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
+    results = roll.dice[0].results.map(r => r.result);
+    extra.rolls = [JSON.stringify(roll.toJSON())];
+  }
+
   const helperPersonalities = Object.fromEntries(
     t.helpers.map(u => [u, fromUuidSync(u)?.system?.personality ?? ""])
   );
-  const next = Action.resolveAction(state, results, { traitKeys, helperPersonalities });
-  await saveState(message, next, { rolls: [JSON.stringify(roll.toJSON())] });
+  const next = Action.resolveAction(state, results, { traitKeys, helperPersonalities, middleFinger });
+  await saveState(message, next, extra);
   await applyEffects(next.result.effects);
 }
 
@@ -243,6 +315,12 @@ function bindCard(message, html, state) {
   card.querySelectorAll("[data-card-action=answer]").forEach(el => {
     const p = state.problems?.find(x => x.id === el.dataset.id);
     if (!fromUuidSync(p?.targetUuid)?.isOwner) el.remove();
+  });
+  // "Take it for them": players whose character is not the slam's target.
+  const mine = game.user.character;
+  card.querySelectorAll("[data-card-action=takeSlam]").forEach(el => {
+    const p = state.problems?.find(x => x.id === el.dataset.id);
+    if (!mine?.isOwner || game.user.isGM || mine.uuid === p?.targetUuid) el.remove();
   });
   if (!isRoller) card.querySelectorAll(".bf-card-open input, .bf-card-open select").forEach(el => { el.disabled = true; });
   card.addEventListener("click", ev => onCardAction(ev, message));

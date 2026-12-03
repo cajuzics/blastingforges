@@ -39,6 +39,18 @@ export default class BlastingActorSheet extends HandlebarsApplicationMixin(Actor
     this.element.querySelectorAll("[data-crew-path]").forEach(input => {
       input.addEventListener("change", this.#onCrewFieldChange.bind(this));
     });
+    this.element.querySelectorAll("[data-item-field]").forEach(input => {
+      input.addEventListener("change", this.#onItemFieldChange.bind(this));
+    });
+  }
+
+  /** Inputs with data-item-id + data-item-field edit an embedded item. */
+  async #onItemFieldChange(event) {
+    event.stopPropagation();
+    const input = event.currentTarget;
+    const item = this.document.items.get(input.closest("[data-item-id]")?.dataset.itemId);
+    if (!item?.isOwner) return;
+    await item.update({ [input.dataset.itemField]: BlastingActorSheet._inputValue(input) });
   }
 
   /** Read a value from an input respecting its type. */

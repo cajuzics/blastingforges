@@ -36,9 +36,13 @@
   </div>
 
   <div class="bf-crew-stats">
-    <span class="bf-stat-label">{{localize "BLASTING.Hype"}}</span>
-    <span class="bf-stat-label">{{localize "BLASTING.CrewStyle"}}</span>
-    <span class="bf-stat-label">{{localize "BLASTING.CrewUI.fameShort"}}</span>
+    <span class="bf-stat-label bf-left">{{localize "BLASTING.Hype"}}</span>
+    <span class="bf-stat-label">{{localize "BLASTING.CrewStyle"}}
+      {{#unless isCrewSheet}}<a class="bf-stat-plus" data-action="contributeStyle" data-tooltip="BLASTING.CrewUI.contributeTip" aria-label="{{localize 'BLASTING.CrewUI.contribute'}}"><i class="fa-solid fa-plus"></i></a>{{/unless}}
+    </span>
+    <span class="bf-stat-label">{{localize "BLASTING.CrewUI.fameShort"}}
+      {{#if crew.fame.nextCost}}{{#if crew.canEdit}}<a class="bf-stat-plus" data-action="crewRaiseFame" data-tooltip="{{crew.fame.raiseTooltip}}" aria-label="{{localize 'BLASTING.CrewUI.raiseFameShort'}}"><i class="fa-solid fa-plus"></i></a>{{/if}}{{/if}}
+    </span>
 
     <div class="bf-crew-hype bf-pool-boxes">
       {{#each crew.hype.boost}}<a class="bf-box die {{#if filled}}filled{{/if}}" data-action="setCounter" data-path="system.hype.boost.value" data-value="{{n}}" data-tooltip="BLASTING.Boost"></a>{{/each}}
@@ -52,16 +56,6 @@
       <span class="bf-fame-star" data-tooltip="{{crew.fame.tooltip}}"><span class="bf-ico ico-fame"></span><b>{{crew.fame.tier}}</b></span>
       {{#if isCrewSheet}}
       <label class="bf-fame-manual" data-tooltip="BLASTING.CrewUI.fameManual"><input type="number" min="0" max="5" name="system.fame.tier" value="{{crew.system.fame.tier}}" {{disabled (not crew.canEdit)}}></label>
-      {{/if}}
-    </div>
-
-    <span></span>
-    <div class="bf-stat-actions">
-      {{#unless isCrewSheet}}<button type="button" class="bf-icon-button" data-action="contributeStyle" data-tooltip="BLASTING.CrewUI.contributeTip" aria-label="{{localize 'BLASTING.CrewUI.contribute'}}"><i class="fa-solid fa-hand-holding-heart"></i></button>{{/unless}}
-    </div>
-    <div class="bf-stat-actions">
-      {{#if crew.fame.nextCost}}
-      <button type="button" class="bf-icon-button" data-action="crewRaiseFame" {{disabled (not crew.canEdit)}} data-tooltip="{{crew.fame.raiseTooltip}}" aria-label="{{localize 'BLASTING.CrewUI.raiseFameShort'}}"><i class="fa-solid fa-arrow-up"></i> ({{crew.fame.nextCost}})</button>
       {{/if}}
     </div>
   </div>

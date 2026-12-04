@@ -587,3 +587,16 @@
 
 /* Perk tier: stars for the fame tier it needs */
 .blastingforges .bf-perk-tier { display: inline-flex; gap: 1px; color: var(--bf-cream); font-size: 11px; cursor: help; }
+
+/* Stat box: Hype label left, "+" buttons beside the style and fame labels, number hugging its icon. */
+.blastingforges .bf-crew-stats .bf-stat-label.bf-left { justify-self: start; text-align: left; }
+.blastingforges .bf-crew-stats .bf-stat-label { display: inline-flex; align-items: center; gap: 6px; }
+.blastingforges .bf-stat-plus {
+  display: inline-grid; place-items: center; width: 18px; height: 18px; font-size: 10px;
+  background: var(--bf-black); color: var(--bf-lime);
+}
+.blastingforges .bf-stat-plus:hover { background: var(--bf-purple); color: var(--bf-cream); text-shadow: none; }
+.blastingforges .bf-crew-style-value { justify-content: center; gap: 2px; }
+.blastingforges .bf-crew-style-value input[type="number"] {
+  field-sizing: content; width: auto; min-width: 1ch; max-width: 4ch; text-align: center; padding: 0 2px;
+}

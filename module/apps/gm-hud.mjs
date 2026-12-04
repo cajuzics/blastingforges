@@ -60,6 +60,31 @@ export default class GmHud extends HandlebarsApplicationMixin(ApplicationV2) {
     hud: { template: `systems/${SYSTEM_ID}/templates/hud/gm-hud.hbs` }
   };
 
+  /**
+   * Collapsed state for this session. The GM always starts compact; players keep their last choice.
+   * After a while without touching the HUD, the GM's HUD folds back up.
+   */
+  collapsed = game.user.isGM ? true : game.settings.get(SYSTEM_ID, "hudCollapsed");
+  #idleTimer = null;
+
+  static IDLE_MS = 2 * 60 * 1000;
+
+  #resetIdle() {
+    clearTimeout(this.#idleTimer);
+    if (!game.user.isGM || this.collapsed) return;
+    this.#idleTimer = setTimeout(() => { this.collapsed = true; this.render(); }, GmHud.IDLE_MS);
+  }
+
+  async _onFirstRender(context, options) {
+    await super._onFirstRender(context, options);
+    this.element.addEventListener("pointerdown", () => this.#resetIdle());
+  }
+
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+    this.#resetIdle();
+  }
+
   async _prepareContext(options) {
     const isGM = game.user.isGM;
     const phase = Phases.currentPhase();
@@ -81,10 +106,9 @@ export default class GmHud extends HandlebarsApplicationMixin(ApplicationV2) {
     }
     return {
       isGM,
-      collapsed: game.settings.get(SYSTEM_ID, "hudCollapsed"),
+      collapsed: this.collapsed,
       phase,
       phaseLabel: `BLASTING.Phase.${phase}`,
-      phaseHint: `BLASTING.Phase.hint.${phase}`,
       phases: PHASES.map(p => ({ id: p, label: `BLASTING.Phase.${p}`, icon: PHASE_ICONS[p], active: p === phase })),
       nextPhaseLabel: `BLASTING.Phase.${GM.nextPhase(phase)}`,
       locked: game.settings.get(SYSTEM_ID, "lockByPhase"),
@@ -106,7 +130,8 @@ export default class GmHud extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static async #onToggleCollapse() {
-    await game.settings.set(SYSTEM_ID, "hudCollapsed", !game.settings.get(SYSTEM_ID, "hudCollapsed"));
+    this.collapsed = !this.collapsed;
+    if (!game.user.isGM) await game.settings.set(SYSTEM_ID, "hudCollapsed", this.collapsed);
     this.render();
   }
 

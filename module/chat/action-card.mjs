@@ -66,6 +66,35 @@ export async function createActionCard(actor, { isTrick = false } = {}) {
   return createCard("action", state, { speaker: ChatMessage.getSpeaker({ actor }) });
 }
 
+/** GM: hand a slam to a character outside a roll. It goes to the player as Accept / Nope!, like any slam. */
+export async function createGmSlamCard(actor, text) {
+  const base = { ...Action.newActionState({ rollerUuid: actor.uuid, personality: actor.system.personality, traits: traitKeysOf(actor) }), status: "rolled", gmSlam: true };
+  const { state } = Consequences.addProblem(base, { id: foundry.utils.randomID(), type: "slam", text });
+  return createCard("action", state, { speaker: ChatMessage.getSpeaker({ actor }) });
+}
+
+/** GM HUD: pick a character and write the slam ("super ..." makes it a super slam). */
+export async function openGmSlamDialog() {
+  if (!game.user.isGM) return;
+  const chars = game.actors.filter(a => a.type === "character" && a.hasPlayerOwner);
+  const list = chars.length ? chars : game.actors.filter(a => a.type === "character");
+  if (!list.length) return ui.notifications.warn("BLASTING.Lab.award.noCharacters", { localize: true });
+  const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
+  const res = await foundry.applications.api.DialogV2.prompt({
+    window: { title: game.i18n.localize("BLASTING.Problem.giveSlam") },
+    classes: ["blastingforges"],
+    content: `<select name="who">${list.map(a => `<option value="${a.id}">${esc(a.name)}</option>`).join("")}</select>
+      <input type="text" name="text" placeholder="${esc(game.i18n.localize("BLASTING.Problem.placeholder"))}" autofocus>
+      <p class="bf-hint">${esc(game.i18n.localize("BLASTING.Problem.giveSlamHint"))}</p>`,
+    ok: { label: game.i18n.localize("BLASTING.Problem.giveSlam"), callback: (event, button) => ({ who: button.form.elements.who.value, text: button.form.elements.text.value.trim() }) },
+    rejectClose: false
+  });
+  if (!res) return;
+  if (!res.text) return ui.notifications.warn("BLASTING.Warn.DescribeProblem", { localize: true });
+  const actor = game.actors.get(res.who);
+  if (actor) await createGmSlamCard(actor, res.text);
+}
+
 async function renderCard(state) {
   const roller = fromUuidSync(state.rollerUuid);
   const t = Action.totals(state);
@@ -96,6 +125,9 @@ async function renderCard(state) {
     problems,
     open: state.status === "open",
     rolled: state.status === "rolled",
+    // The GM picks a problem only when the roll calls for one (no 6, or a dare that costs a problem).
+    // ...and only until one is chosen.
+    gmProblem: state.status === "rolled" && !!r?.problem && !state.problems?.length && !state.gmSlam,
     result: r && {
       ...r,
       dice: r.results.map(v => ({ v, top: v === r.highest })),
@@ -103,6 +135,8 @@ async function renderCard(state) {
       effects: displayEffects(r.effects)
     },
     traitOptions: traitOptionsContext(state, roller),
+    pools: ["attitude", "turbo", "hype"].map(id => ({ id, label: `BLASTING.Pool.${id}` })),
+    dareLabel: state.dare ? `${game.i18n.localize(`BLASTING.Dare.gain.${state.dare.gain}`)} · ${game.i18n.localize(`BLASTING.Dare.cost.${state.dare.cost}`)}` : "",
     bonuses: t.bonuses.map(b => ({ ...b, label: `BLASTING.Trait.${b.key}.name` })),
     dareGains: Object.fromEntries(Action.DARE_GAINS.map(g => [g, `BLASTING.Dare.gain.${g}`])),
     dareCosts: Object.fromEntries(Action.DARE_COSTS.map(c => [c, `BLASTING.Dare.cost.${c}`])),
@@ -201,6 +235,21 @@ function actingCharacter(state) {
 /*  Card interaction                            */
 /* -------------------------------------------- */
 
+/** Option panels (dare, trait choices) the local user has open, per message. Purely client-side. */
+const OPEN_PANELS = new Map();
+
+function panelSet(message) {
+  if (!OPEN_PANELS.has(message.id)) OPEN_PANELS.set(message.id, new Set());
+  return OPEN_PANELS.get(message.id);
+}
+
+function togglePanel(message, card, key, force) {
+  const set = panelSet(message);
+  const open = force ?? !set.has(key);
+  if (open) set.add(key); else set.delete(key);
+  card.querySelector(`.bf-opt-panel[data-panel="${key}"]`)?.classList.toggle("open", open);
+}
+
 async function onCardAction(event, message) {
   const button = event.target.closest("[data-card-action]");
   if (!button) return;
@@ -233,6 +282,37 @@ async function onCardAction(event, message) {
       }
       case "trick":
         return mutate(message, "setTrick", { isTrick: !state.isTrick });
+      // Dare: the button opens the choice; confirming lights it; clicking it again clears the dare.
+      case "dareToggle": {
+        const card = button.closest(".bf-action-card");
+        if (state.dare) {
+          togglePanel(message, card, "dare", false);
+          return mutate(message, "setDare", { dare: null });
+        }
+        return togglePanel(message, card, "dare");
+      }
+      case "dareConfirm": {
+        const card = button.closest(".bf-action-card");
+        const gain = card.querySelector("[name=dareGain]")?.value;
+        const cost = card.querySelector("[name=dareCost]")?.value;
+        if (!gain || !cost) return ui.notifications.warn("BLASTING.Card.dareIncomplete", { localize: true });
+        togglePanel(message, card, "dare", false);
+        return mutate(message, "setDare", { dare: { gain, cost } });
+      }
+      // Trait choices work the same way: open the choice, or clear it when already set.
+      case "optToggle": {
+        const key = button.dataset.key;
+        const card = button.closest(".bf-action-card");
+        if (state.traitOptions?.[key]) {
+          togglePanel(message, card, key, false);
+          return mutate(message, "setTraitOption", { key, value: null });
+        }
+        return togglePanel(message, card, key);
+      }
+      case "optFlip": {
+        const key = button.dataset.key;
+        return mutate(message, "setTraitOption", { key, value: !state.traitOptions?.[key] });
+      }
       // Awaited so that any failure shows up as a notification instead of vanishing.
       case "roll":
         return await enqueue(message.id, () => rollCard(message));
@@ -288,16 +368,11 @@ async function onCardChange(event, message) {
   const el = event.target;
   const state = getState(message);
   if (el.name === "description") return mutate(message, "setDescription", { description: el.value });
-  if (el.name === "dareGain" || el.name === "dareCost") {
-    const root = el.closest(".bf-action-card");
-    const gain = root.querySelector("[name=dareGain]").value;
-    const cost = root.querySelector("[name=dareCost]").value;
-    const dare = gain && cost ? { gain, cost } : null;
-    if (!dare && !state.dare) return;
-    return mutate(message, "setDare", { dare });
-  }
+  // The dare is applied with its Confirm button.
+  if (el.name === "dareGain" || el.name === "dareCost") return;
   const traitKey = el.dataset.traitOption;
   if (traitKey) {
+    if (el.tagName === "SELECT") panelSet(message).delete(traitKey);
     let value;
     if (el.type === "checkbox") value = el.checked;
     else if (traitKey === "sacrificeText") value = el.value;
@@ -385,6 +460,11 @@ function bindCard(message, html, state) {
   const canHelp = !isRoller && !!game.user.character;
   card.querySelectorAll("[data-roller-only]").forEach(el => { if (!isRoller) el.remove(); });
   card.querySelectorAll("[data-helper-only]").forEach(el => { if (!canHelp) el.remove(); });
+  if (!isRoller && !canHelp) card.querySelectorAll("[data-spenders]").forEach(el => el.remove());
+  // Re-open the option panels this user had open before the card re-rendered.
+  for (const key of OPEN_PANELS.get(message.id) ?? []) card.querySelector(`.bf-opt-panel[data-panel="${key}"]`)?.classList.add("open");
+  // Drop Foundry's own message frame: the card is the whole message.
+  html.classList.add("bf-chat-card");
   card.querySelectorAll("[data-card-action=remove]").forEach(el => {
     const c = state.contributions.find(x => x.id === el.dataset.id);
     if (!fromUuidSync(c?.poolOwnerUuid)?.isOwner) el.remove();

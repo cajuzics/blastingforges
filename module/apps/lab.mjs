@@ -52,7 +52,7 @@ export function costLabel(cost) {
 async function announce(actor, title, body) {
   return ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
-    content: `<div class="bf-lab-message"><h3><i class="fa-solid fa-screwdriver-wrench"></i> ${esc(title)}</h3>${body}</div>`
+    content: `<div class="bf-lab-message bf-msg bf-msg-blue">${actor ? `<span class="bf-msg-who">${esc(actor.name)}</span>` : ""}<h3><i class="fa-solid fa-screwdriver-wrench"></i> ${esc(title)}</h3>${body}</div>`
   });
 }
 
@@ -139,11 +139,17 @@ function modsOn(actor, signature) {
   return actor.items.filter(i => i.type === "mod" && i.system.installed && i.system.signatureId === signature.id);
 }
 
+/** Installing paid mods needs In the Lab this downtime (the GM is never locked). */
+export function labOpen(actor) {
+  return game.user.isGM || !!actor.system.beats?.labThisDowntime;
+}
+
 export async function openModInstaller(actor, signature) {
   if (!guardTinker(actor)) return;
   const sigKey = signature.system.key;
   const installed = modsOn(actor, signature).map(m => m.system.key);
   const free = !signature.system.startingModTaken && !signature.system.secondary;
+  if (!free && !labOpen(actor)) return ui.notifications.warn("BLASTING.Lab.needLabBeat", { localize: true });
   const comps = actor.system.components;
   const row = k => {
     const m = MODS[k];
@@ -294,7 +300,9 @@ export async function labBeat(actor) {
     rejectClose: false
   });
   if (!ok) return;
-  await actor.update({ "system.style.value": actor.system.style.value - 1 });
+  await actor.update({ "system.style.value": actor.system.style.value - 1, "system.beats.labThisDowntime": true });
+  // Take the player straight to the Lab tab.
+  if (actor.sheet?.rendered) actor.sheet.changeTab("lab", "primary");
   // Once-per-lab defences come back (Ablatine Plates, 3D-Printed Ablatine); single-use ones don't.
   const spent = actor.items.filter(i => i.system.spent && i.system.avoid?.oncePerLab).map(i => ({ _id: i.id, "system.spent": false }));
   if (spent.length) await actor.updateEmbeddedDocuments("Item", spent);
@@ -336,4 +344,64 @@ export async function openGearPicker(actor) {
     name: L(`BLASTING.GearItem.${result.key}.name`), type: "gear", img: GEAR_ICON,
     system: { key: result.key, summary: `<p>${esc(L(`BLASTING.GearItem.${result.key}.summary`))}</p>`, cost: g.cost }
   }]);
+}
+
+/* -------------------------------------------- */
+/*  GM: award components (run rewards, opportunities, looting) */
+/* -------------------------------------------- */
+
+/**
+ * GM dialog to hand out components: for each player character, set specific amounts
+ * and/or roll on the lab table (an even draw among the four components; the d6 lab table and Diligent are only for In the Lab).
+ */
+export async function awardComponents() {
+  if (!game.user.isGM) return;
+  const pcs = game.actors.filter(a => a.type === "character" && a.hasPlayerOwner);
+  if (!pcs.length) return ui.notifications.warn("BLASTING.Lab.award.noCharacters", { localize: true });
+  const head = COMPONENT_TYPES.map(k => `<th data-tooltip="${esc(L(`BLASTING.Component.${k}`))}"><span class="bf-ico ico-${k}"></span></th>`).join("");
+  const rows = pcs.map(a => `<tr>
+    <td><label><input type="checkbox" name="pick-${a.id}" checked> ${esc(a.name)}</label></td>
+    ${COMPONENT_TYPES.map(k => `<td><input type="number" name="n-${a.id}-${k}" value="0" min="0" step="1"></td>`).join("")}
+    <td><input type="checkbox" name="roll-${a.id}" data-tooltip="${esc(L("BLASTING.Lab.award.rollTip"))}"></td>
+  </tr>`).join("");
+  const content = `<p class="bf-hint">${esc(L("BLASTING.Lab.award.hint"))}</p>
+    <table class="bf-award-table"><thead><tr><th></th>${head}<th>${esc(L("BLASTING.Lab.award.roll"))}</th></tr></thead><tbody>${rows}</tbody></table>`;
+  const plan = await Dialog().wait({
+    window: { title: L("BLASTING.Lab.award.title") },
+    classes: ["blastingforges", "bf-award"],
+    position: { width: 520 },
+    content,
+    buttons: [
+      {
+        action: "ok", label: L("BLASTING.Lab.award.give"), default: true,
+        callback: (event, button) => {
+          const el = button.form.elements;
+          return pcs.filter(a => el[`pick-${a.id}`]?.checked).map(a => ({
+            actor: a,
+            amounts: Object.fromEntries(COMPONENT_TYPES.map(k => [k, Math.max(0, Math.floor(Number(el[`n-${a.id}-${k}`]?.value) || 0))])),
+            roll: !!el[`roll-${a.id}`]?.checked
+          }));
+        }
+      },
+      { action: "cancel", label: L("Cancel") }
+    ],
+    rejectClose: false
+  });
+  if (!plan?.length) return;
+  for (const { actor, amounts, roll } of plan) {
+    // No reward table in the book: a random award is an even draw among the four components.
+    if (roll) {
+      const draw = await new Roll(`1d${COMPONENT_TYPES.length}`).evaluate();
+      if (game.dice3d) await game.dice3d.showForRoll(draw, game.user, true);
+      amounts[COMPONENT_TYPES[draw.total - 1]] += 1;
+    }
+    const given = COMPONENT_TYPES.filter(k => amounts[k] > 0);
+    if (given.length) {
+      const comps = { ...actor.system.components };
+      for (const k of given) comps[k] += amounts[k];
+      await actor.update({ "system.components": comps });
+      await announce(actor, L("BLASTING.Lab.award.title"),
+        `<p>+ ${given.map(k => `${amounts[k]} ${esc(L(`BLASTING.Component.${k}`))}`).join(", ")}</p>`);
+    }
+  }
 }

@@ -29,13 +29,14 @@
   </div>
 
   {{#unless collapsed}}
-  <p class="bf-hud-hint">{{localize phaseHint}}</p>
 
   {{#if isGM}}
   <div class="bf-hud-actions">
     <button type="button" data-action="refresh"><i class="fa-solid fa-battery-full"></i> {{localize "BLASTING.Refresh.title"}}</button>
     <button type="button" data-action="disaster"><i class="fa-solid fa-skull"></i> {{localize "BLASTING.Disaster.requestAll"}}</button>
     <button type="button" data-action="cleanup"><i class="fa-solid fa-broom"></i> {{localize "BLASTING.Cleanup.title"}}</button>
+    <button type="button" data-action="giveSlam" data-tooltip="{{localize 'BLASTING.Problem.giveSlamHint'}}"><i class="fa-solid fa-person-falling-burst"></i> {{localize "BLASTING.Problem.giveSlam"}}</button>
+    <button type="button" data-action="awardComponents" data-tooltip="{{localize 'BLASTING.Lab.award.tip'}}"><i class="fa-solid fa-gift"></i> {{localize "BLASTING.Lab.award.button"}}</button>
     <button type="button" data-action="addTrack"><i class="fa-solid fa-plus"></i> {{localize "BLASTING.Tracks.add"}}</button>
     {{#if isDowntime}}
     <button type="button" data-action="opportunity"><i class="fa-solid fa-star"></i> {{localize "BLASTING.BeatUI.roll.opportunity"}}</button>

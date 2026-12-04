@@ -16,7 +16,8 @@
     "module/blastingforges.mjs"
   ],
   "styles": [
-    "styles/blastingforges.css"
+    "styles/blastingforges.css",
+    "styles/theme.css"
   ],
   "languages": [
     {

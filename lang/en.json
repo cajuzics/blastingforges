@@ -387,7 +387,11 @@
       "problem": "Problem: the GM chooses a snag or a slam.",
       "worseProblem": "Problem (worse, it was a trick): the GM chooses.",
       "useTalent": "Use your talent: mark 1 trouble to turn this into a 4/5",
-      "talentUsed": "Talent used: upgraded to 4/5"
+      "talentUsed": "Talent used: upgraded to 4/5",
+      "rollHoldHint": "Click to roll. Hold to roll a Check it!",
+      "traitsAndOptions": "Traits and options",
+      "dareShort": "Dare",
+      "dareIncomplete": "Pick the dare's gain and cost."
     },
     "Alert": {
       "TroubleFull": "{name} marked the last trouble box: disaster roll!"
@@ -422,7 +426,10 @@
       "takeFor": "I'll take it",
       "takeForHint": "Your character takes this slam instead.",
       "avoidWith": "{mod}: avoid ({cost})",
-      "nopeCheap": "Nope! with {name}"
+      "nopeCheap": "Nope! with {name}",
+      "giveSlam": "Give a slam",
+      "giveSlamHint": "Give a character a slam outside a roll. Write “super …” for a super slam. The player can accept or nope it.",
+      "gmSlamKind": "GM slam"
     },
     "Disaster": {
       "title": "Disaster",
@@ -1106,7 +1113,18 @@
       "nopeTag": "nope {kind}: 1 trouble",
       "used": "Used",
       "chooseRolled": "You rolled {n}: choose a component.",
-      "rollComponentHint": "Extra random component, outside the In the Lab beat (GM only: rewards, fixes)."
+      "rollComponentHint": "Extra random component, outside the In the Lab beat (GM only: rewards, fixes).",
+      "award": {
+        "button": "Award components",
+        "title": "Award components",
+        "tip": "Run prizes, opportunities, looting: give specific components or draw a random one for each character.",
+        "hint": "Tick who gets them. Set amounts of each component and/or tick Draw for 1 component drawn at random from the four.",
+        "roll": "Draw",
+        "rollTip": "Draw 1 component from the four (even odds)",
+        "give": "Award",
+        "noCharacters": "No player characters found."
+      },
+      "needLabBeat": "Do the In the Lab beat this downtime to install mods."
     },
     "SlamKind": {
       "physical": "physical",
@@ -1210,7 +1228,7 @@
       "raiseFame": "Raise fame",
       "maxFame": "The crew is already Legends.",
       "needStyle": "Needs {n} crew style.",
-      "raiseConfirm": "Spend {n} crew style to become {tier}?",
+      "raiseConfirm": "Spend {n} crew style to raise fame to {tier}?",
       "buyPerk": "Buy perk",
       "freeStarting": "free (starting perk)",
       "styleCost": "{n} style",
@@ -1243,7 +1261,7 @@
       "noStyle": "You have no style to give.",
       "contribute": "Give style to the crew",
       "contributeTip": "Move some of your style to the crew to buy fame and perks.",
-      "contributeHint": "How much of your style goes to {crew}? (up to {max})",
+      "contributeHint": "Give style to {crew}? How much? (you have {max})",
       "contributed": "{name} gave {n} style to the crew.",
       "perks": "Perks",
       "noPerks": "No perks yet.",
@@ -1259,7 +1277,17 @@
         "thirdBrand": "Gain a third brand",
         "hype": "+1 hype"
       },
-      "lockedByPhase": "Fame and perks are bought at clean-up or downtime (phase lock is on)."
+      "lockedByPhase": "Fame and perks are bought at clean-up or downtime (phase lock is on).",
+      "removeMember": "Remove from crew",
+      "removeMemberConfirm": "Remove {name} from {crew}? Their Crew tab goes back to empty.",
+      "removeMemberNoPermission": "Only that sheet's owner or the GM can remove this character from the crew.",
+      "noMembers": "No one in the crew yet.",
+      "removeBrand": "Remove brand",
+      "raiseFameShort": "Raise fame",
+      "factionName": "Faction",
+      "fameShort": "Fame",
+      "perkTier": "Needs fame {tier} ({name})",
+      "raiseFameTip": "Raise fame to {name}: costs {cost} crew style"
     },
     "Phase": {
       "run": "Run",
@@ -1278,7 +1306,9 @@
       "changed": "Phase: {phase}",
       "justChange": "Just change the phase",
       "askRefresh": "Start the run with a Refresh? Attitude, turbo, hype and per-run trait uses come back, and you gain bite.",
-      "askDisaster": "Ask every player character for a disaster roll now?"
+      "askDisaster": "Ask every player character for a disaster roll now?",
+      "newDowntime": "Start a new downtime? Arcs can advance again, Diligent's bonus comes back and the lab closes until the next In the Lab.",
+      "newDowntimeDone": "New downtime: arcs can advance again."
     },
     "Hud": {
       "toggle": "Show or hide details"
@@ -1396,7 +1426,11 @@
         "opportunity": "Roll an opportunity",
         "challenge": "Roll a challenge",
         "portal": "Portal Discovery roll"
-      }
+      },
+      "arcs": "Arcs",
+      "extras": "Others",
+      "arcNoteLong": "One beat per downtime, always in order.",
+      "arcDoneLong": "This arc already advanced this downtime."
     },
     "Portal": {
       "kind": {
@@ -1450,7 +1484,9 @@
         "contribution": "What did the crew give to slugblasting?",
         "together": "Does the crew last? What part of its legacy endures?",
         "hangOut": "Do you still hang out? When were you last all together?"
-      }
+      },
+      "rollLow": "Roll the low point",
+      "rollHigh": "Roll the high point"
     },
     "Beat": {
       "originStory": {
@@ -1865,6 +1901,16 @@
         "name": "Quahalia",
         "summary": "Glitching pandemonium at the edge of the sea of noise. Hold on to your atoms."
       }
+    },
+    "SlamUI": {
+      "unsuper": "Remove super",
+      "remove": "Remove slam",
+      "placeholder": "e.g. dizzy, or super dizzy"
+    },
+    "SheetUI": {
+      "editMode": "Edit mode",
+      "unlock": "Unlock sheet editing",
+      "lock": "Lock sheet editing"
     }
   }
 }

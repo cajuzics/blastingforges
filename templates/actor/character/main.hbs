@@ -3,46 +3,46 @@
     <ol class="bf-chronicle">
       {{#each chronicle}}
       <li class="bf-chronicle-entry {{kind}}" data-tooltip="{{text}}">
-        <i class="fa-solid {{#if isLegacy}}fa-star{{else}}fa-skull{{/if}}"></i>
+        <span class="bf-ico {{#if isLegacy}}ico-legacy{{else}}ico-doom{{/if}}"></span>
       </li>
       {{/each}}
-      <li><a data-action="arrayAdd" data-array="chronicle" data-template='{"kind":"legacy","text":""}' data-tooltip="BLASTING.Chronicle.addLegacy"><i class="fa-regular fa-star"></i>+</a></li>
-      <li><a data-action="arrayAdd" data-array="chronicle" data-template='{"kind":"doom","text":""}' data-tooltip="BLASTING.Chronicle.addDoom"><i class="fa-solid fa-skull"></i>+</a></li>
     </ol>
-    <input class="bf-name" type="text" name="name" value="{{document.name}}" placeholder="{{localize 'Name'}}">
-    {{#if crew}}<div class="bf-crew-tag">{{crew.actor.name}}</div>{{/if}}
+    <input class="bf-name" type="text" name="name" value="{{document.name}}" placeholder="{{localize 'Name'}}" data-edit-lock>
   </header>
 
   <div class="bf-details">
     {{#each detailKeys as |key|}}
     <label>
       <span>{{localize (concat "BLASTING.Character.FIELDS.details." key ".label")}}</span>
-      <input type="text" name="system.details.{{key}}" value="{{lookup ../system.details key}}">
+      <textarea class="bf-detail-text" name="system.details.{{key}}" rows="2" data-edit-lock>{{lookup ../system.details key}}</textarea>
     </label>
     {{/each}}
   </div>
 
   <div class="bf-pools">
-    <div class="bf-pool">
+    <div class="bf-pool attitude">
       <h4>{{localize "BLASTING.Attitude"}}</h4>
+      <div class="bf-pool-boxes">
       {{#if isChill}}
       <span class="bf-infinite" data-tooltip="BLASTING.Personality.chill.attitude">∞ +1d6</span>
       {{else}}
       {{#each attitude.boost}}<a class="bf-box die {{#if filled}}filled{{/if}}" data-action="setCounter" data-path="system.attitude.boost.value" data-value="{{n}}" data-tooltip="BLASTING.Boost"></a>{{/each}}
       {{#each attitude.kick}}<a class="bf-box kick {{#if filled}}filled{{/if}}" data-action="setCounter" data-path="system.attitude.kick.value" data-value="{{n}}" data-tooltip="BLASTING.Kick"></a>{{/each}}
       {{/if}}
+      </div>
     </div>
-    <div class="bf-pool">
+    <div class="bf-pool turbo">
       <h4>{{localize "BLASTING.Turbo"}}</h4>
+      <div class="bf-pool-boxes">
       {{#each turbo.boost}}<a class="bf-box die {{#if filled}}filled{{/if}}" data-action="setCounter" data-path="system.turbo.boost.value" data-value="{{n}}" data-tooltip="BLASTING.Boost"></a>{{/each}}
       {{#each turbo.kick}}<a class="bf-box kick {{#if filled}}filled{{/if}}" data-action="setCounter" data-path="system.turbo.kick.value" data-value="{{n}}" data-tooltip="BLASTING.Kick"></a>{{/each}}
+      </div>
     </div>
   </div>
 
   <div class="bf-columns">
     <section class="bf-traits">
       <h3>{{localize "BLASTING.Traits"}}
-        <a class="bf-add-inline" data-action="addTrait" data-tooltip="BLASTING.Trait.picker.title"><i class="fa-solid fa-plus"></i></a>
       </h3>
       {{#each items.traits}}
       <div class="bf-card bf-trait trait-{{key}} {{#if offPersonality}}off-personality{{/if}}" data-item-id="{{id}}">
@@ -50,8 +50,8 @@
           <img src="{{img}}" alt="">
           <strong>{{name}}</strong>
           <span class="bf-trait-mode" data-tooltip="{{#if personalityLabel}}{{localize personalityLabel}}{{/if}}">{{localize modeLabel}}</span>
-          <a data-action="editItem" data-tooltip="BLASTING.Trait.edit"><i class="fa-solid fa-pen"></i></a>
-          <a data-action="deleteItem" data-tooltip="BLASTING.Trait.delete"><i class="fa-solid fa-trash"></i></a>
+          <a class="bf-edit-only" data-action="editItem" data-tooltip="BLASTING.Trait.edit"><i class="fa-solid fa-pen"></i></a>
+          <a class="bf-edit-only" data-action="deleteItem" data-tooltip="BLASTING.Trait.delete"><i class="fa-solid fa-trash"></i></a>
         </header>
         <div class="bf-trait-summary">{{{summary}}}</div>
         {{#if hasSpecialty}}
@@ -75,18 +75,22 @@
       {{/each}}
     </section>
 
-    <section class="bf-slams">
-      <h3>{{localize "BLASTING.Slams"}} <small>({{system.slams.length}}/{{system.slamSlots}})</small></h3>
-      {{#each system.slams}}
-      <div class="bf-slam {{#if super}}is-super{{/if}}">
-        <label class="bf-super" data-tooltip="BLASTING.SuperSlam"><input type="checkbox" data-array="slams" data-index="{{@index}}" data-key="super" {{checked super}}> {{localize "BLASTING.Super"}}</label>
-        <input type="text" data-array="slams" data-index="{{@index}}" data-key="text" value="{{text}}">
-        <a data-action="arrayRemove" data-array="slams" data-index="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
+    <section class="bf-device">
+      {{#each lab.signatures}}
+      <h3>{{name}}</h3>
+      {{#each mods}}
+      <div class="bf-card bf-device-mod {{#if spent}}is-spent{{/if}}" data-item-id="{{id}}">
+        <header><strong>{{name}}</strong>{{#if universal}} <span class="bf-badge">{{localize "BLASTING.Universal"}}</span>{{/if}}</header>
+        <div class="bf-device-summary">{{{summary}}}</div>
+        {{#if actions.length}}<div class="bf-mod-actions">{{#each actions}}<button type="button" data-action="activateMod" data-mod-action="{{id}}">{{label}}</button>{{/each}}</div>{{/if}}
       </div>
+      {{else}}
+      <p class="bf-empty">{{localize "BLASTING.Empty.mods"}}</p>
       {{/each}}
-      {{#unless slamsFull}}
-      <a class="bf-add" data-action="arrayAdd" data-array="slams" data-template='{"text":"","super":false}'><i class="fa-solid fa-plus"></i> {{localize "BLASTING.AddSlam"}}</a>
-      {{/unless}}
+      {{else}}
+      <h3>{{localize "BLASTING.Tabs.lab"}}</h3>
+      <p class="bf-empty">{{localize "BLASTING.Empty.signature"}}</p>
+      {{/each}}
     </section>
   </div>
 </section>

@@ -39,7 +39,7 @@ function ownedPerks(crew) {
 async function announce(crew, title, body) {
   return ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor: crew }),
-    content: `<div class="bf-crew-message"><h3><i class="fa-solid fa-people-group"></i> ${esc(title)}</h3>${body}</div>`
+    content: `<div class="bf-crew-message bf-msg bf-msg-mustard">${crew ? `<span class="bf-msg-who">${esc(crew.name)}</span>` : ""}<h3><i class="fa-solid fa-people-group"></i> ${esc(title)}</h3>${body}</div>`
   });
 }
 
@@ -167,6 +167,20 @@ export async function addBrand(crew) {
   const c = canAddBrand(crew.system.brands, brand, crew.system.fame.tier);
   if (!c.ok) return ui.notifications.warn(`BLASTING.CrewUI.brandWhy.${c.reason}`, { localize: true });
   await crew.update({ "system.brands": [...crew.system.brands, brand] });
+}
+
+/** Take a character out of the crew: their sheet goes back to having no crew. */
+export async function removeMember(crew, memberUuid) {
+  if (!guard(crew)) return;
+  const member = memberUuid ? await fromUuid(memberUuid) : null;
+  if (!member) return;
+  if (!member.isOwner) return ui.notifications.warn("BLASTING.CrewUI.removeMemberNoPermission", { localize: true });
+  const ok = await Dialog().confirm({
+    window: { title: L("BLASTING.CrewUI.removeMember") },
+    content: `<p>${esc(F("BLASTING.CrewUI.removeMemberConfirm", { name: member.name, crew: crew.name }))}</p>`,
+    rejectClose: false
+  });
+  if (ok) await member.update({ "system.crew": null });
 }
 
 export async function removeBrand(crew, brand) {

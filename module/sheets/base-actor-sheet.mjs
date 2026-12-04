@@ -10,6 +10,8 @@
  */
 import * as CrewUI from "../apps/crew.mjs";
 import { FAME_TIERS, PERKS } from "../rules/crew.mjs";
+import { FACTION_MIN, FACTION_MAX } from "../rules/constants.mjs";
+import { normalizeSlam } from "../rules/rolls.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -22,6 +24,7 @@ export default class BlastingActorSheet extends HandlebarsApplicationMixin(Actor
     actions: {
       arrayAdd: BlastingActorSheet.#onArrayAdd,
       arrayRemove: BlastingActorSheet.#onArrayRemove,
+      slamDown: BlastingActorSheet.#onSlamDown,
       setCounter: BlastingActorSheet.#onSetCounter,
       crewRaiseFame: function () { return CrewUI.raiseFame(this._crewActor); },
       crewBuyPerk: function () { return CrewUI.buyPerk(this._crewActor); },
@@ -29,7 +32,9 @@ export default class BlastingActorSheet extends HandlebarsApplicationMixin(Actor
       crewRemoveBrand: function (event, target) { return CrewUI.removeBrand(this._crewActor, target.dataset.brand); },
       crewFracture: function () { return CrewUI.takeFracture(this._crewActor); },
       crewEndOfRun: function () { return CrewUI.endOfRun(this._crewActor); },
-      crewDeletePerk: BlastingActorSheet.#onDeletePerk
+      crewDeletePerk: BlastingActorSheet.#onDeletePerk,
+      toggleEditMode: BlastingActorSheet.#onToggleEditMode,
+      crewRemoveMember: function (event, target) { return CrewUI.removeMember(this._crewActor, target.closest("[data-member-uuid]")?.dataset.memberUuid); }
     }
   };
 
@@ -54,18 +59,78 @@ export default class BlastingActorSheet extends HandlebarsApplicationMixin(Actor
         tier,
         label: `BLASTING.FameTier.${tier}`,
         nextCost: s.nextFameCost,
+        raiseTooltip: s.nextFameCost === null ? "" : game.i18n.format("BLASTING.CrewUI.raiseFameTip", { cost: s.nextFameCost, name: game.i18n.localize(`BLASTING.FameTier.${Math.min(tier + 1, FAME_TIERS.length - 1)}`) }),
         canRaise: s.nextFameCost !== null && s.style.value >= s.nextFameCost,
         benefits: FAME_TIERS.slice(1, tier + 1).flatMap(t => t.benefits.map(b => `BLASTING.CrewUI.benefit.${b}`)),
+        // Benefits are applied when the tier is reached; the star's tooltip keeps them for reference.
+        tooltip: [game.i18n.localize(`BLASTING.FameTier.${tier}`),
+          ...FAME_TIERS.slice(1, tier + 1).flatMap(t => t.benefits.map(b => "• " + game.i18n.localize(`BLASTING.CrewUI.benefit.${b}`)))].join("<br>"),
         track: FAME_TIERS.map(t => ({ tier: t.tier, reached: t.tier <= tier, label: `BLASTING.FameTier.${t.tier}` }))
       },
       brandList: s.brands.map(b => ({ key: b, name: `BLASTING.Brand.${b}.name`, bonus: `BLASTING.Brand.${b}.bonus` })),
       canAddBrand: s.brands.length < s.brandSlots,
       perks: crew.items.filter(i => i.type === "perk").map(i => ({
         id: i.id, name: i.name, summary: i.system.summary, tier: i.system.tier,
+        tierStars: Array.from({ length: i.system.tier ?? 0 }),
+        tierLabel: game.i18n.format("BLASTING.CrewUI.perkTier", { tier: i.system.tier, name: game.i18n.localize(`BLASTING.FameTier.${i.system.tier}`) }),
         reroll: !!PERKS[i.system.key]?.reroll
       })),
-      fracturesFull: s.fractures.length >= s.fractureSlots
+      fracturesFull: s.fractures.length >= s.fractureSlots,
+      factionValues: Object.fromEntries(Array.from({ length: FACTION_MAX - FACTION_MIN + 1 }, (_, i) => {
+        const v = FACTION_MIN + i;
+        return [String(v), v > 0 ? `+${v}` : String(v)];
+      })),
+      factions: s.factions.map((f, i) => ({ ...f, index: i, valueKey: String(f.value ?? 0) }))
     };
+  }
+
+  /* -------------------------------------------- */
+  /*  Edit mode                                   */
+  /* -------------------------------------------- */
+
+  /**
+   * Edit mode (toggle in the window header). Off: fields marked `data-edit-lock` are disabled
+   * and `.bf-edit-only` controls are hidden, so play doesn't change the sheet by accident.
+   */
+  _editMode = null;
+
+  get editMode() {
+    if (this._editMode === null) this._editMode = this._defaultEditMode();
+    return this._editMode;
+  }
+
+  /** Overridden by subclasses (a brand-new character starts unlocked). */
+  _defaultEditMode() { return false; }
+
+  static #onToggleEditMode() {
+    this._editMode = !this.editMode;
+    this.render();
+  }
+
+  async _renderFrame(options) {
+    const frame = await super._renderFrame(options);
+    if (this.isEditable && this.window?.close) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "header-control icon fa-solid fa-pen-to-square bf-edit-toggle";
+      btn.dataset.action = "toggleEditMode";
+      this.window.close.before(btn);
+    }
+    return frame;
+  }
+
+  #applyEditMode() {
+    const on = this.editMode || !this.isEditable;
+    this.element.classList.toggle("bf-edit-off", !on);
+    const btn = this.window?.header?.querySelector(".bf-edit-toggle");
+    if (btn) {
+      btn.classList.toggle("active", this.editMode);
+      btn.setAttribute("aria-pressed", String(this.editMode));
+      const label = game.i18n.localize(this.editMode ? "BLASTING.SheetUI.lock" : "BLASTING.SheetUI.unlock");
+      btn.dataset.tooltip = label;
+      btn.setAttribute("aria-label", label);
+    }
+    if (!on) this.element.querySelectorAll("[data-edit-lock]").forEach(el => { el.disabled = true; });
   }
 
   /** The document whose arrays/counters a control edits. */
@@ -78,6 +143,7 @@ export default class BlastingActorSheet extends HandlebarsApplicationMixin(Actor
 
   async _onRender(context, options) {
     await super._onRender(context, options);
+    this.#applyEditMode();
     this.element.querySelectorAll("[data-array]").forEach(input => {
       input.addEventListener("change", this.#onArrayChange.bind(this));
     });
@@ -112,7 +178,10 @@ export default class BlastingActorSheet extends HandlebarsApplicationMixin(Actor
     if (!target?.isOwner) return;
     const { array, index, key } = input.dataset;
     const list = foundry.utils.deepClone(foundry.utils.getProperty(target.system, array));
-    foundry.utils.setProperty(list[Number(index)], key, BlastingActorSheet._inputValue(input));
+    const i = Number(index);
+    foundry.utils.setProperty(list[i], key, BlastingActorSheet._inputValue(input));
+    // Typing "super ..." on a slam turns it into a super slam.
+    if (array === "slams" && key === "text") list[i] = normalizeSlam(list[i]);
     await target.update({ [`system.${array}`]: list });
   }
 
@@ -141,6 +210,18 @@ export default class BlastingActorSheet extends HandlebarsApplicationMixin(Actor
     const list = foundry.utils.deepClone(foundry.utils.getProperty(doc.system, array));
     list.splice(Number(index), 1);
     await doc.update({ [`system.${array}`]: list });
+  }
+
+  /** The slam's X steps it down: a super slam loses the intensifier first, a plain slam is removed. */
+  static async #onSlamDown(event, target) {
+    const doc = this._targetFor(target);
+    if (!doc?.isOwner) return;
+    const index = Number(target.dataset.index);
+    const list = foundry.utils.deepClone(doc.system.slams);
+    if (!list[index]) return;
+    if (list[index].super) list[index].super = false;
+    else list.splice(index, 1);
+    await doc.update({ "system.slams": list });
   }
 
   /**

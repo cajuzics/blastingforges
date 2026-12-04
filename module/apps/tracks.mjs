@@ -31,7 +31,7 @@ export async function saveChase(chase) {
 
 async function say(title, body, icon = "fa-flag-checkered") {
   return ChatMessage.create({
-    content: `<div class="bf-gm-message"><h3><i class="fa-solid ${icon}"></i> ${esc(title)}</h3>${body ? `<p>${body}</p>` : ""}</div>`
+    content: `<div class="bf-track-message bf-msg bf-msg-orange"><h3><i class="fa-solid ${icon}"></i> ${esc(title)}</h3>${body ? `<p>${body}</p>` : ""}</div>`
   });
 }
 

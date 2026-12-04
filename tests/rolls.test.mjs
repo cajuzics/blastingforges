@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   actionOutcome, evaluatePool, actionPoolSize, trickStyle, canUpgradeWithTalent,
   refillsAttitude, markTrouble, disasterPoolSize, resolveDisaster, nopeCost,
-  addSlam, cleanupSlams, epilogueDice, epilogueBand
+  addSlam, cleanupSlams, epilogueDice, epilogueBand, parseSlamText, normalizeSlam
 } from "../module/rules/rolls.mjs";
 import { FAME_TIER_COSTS } from "../module/rules/constants.mjs";
 
@@ -94,4 +94,14 @@ test("epilogue dice and bands", () => {
 
 test("fame tier costs", () => {
   assert.deepEqual(FAME_TIER_COSTS, [0, 5, 7, 9, 9, 11]);
+});
+
+test("typing super in front of a slam makes it a super slam", () => {
+  assert.deepEqual(parseSlamText("Super lascado"), { text: "lascado", super: true });
+  assert.deepEqual(parseSlamText("superlascado"), { text: "lascado", super: true });
+  assert.deepEqual(parseSlamText("SUPER-zonzo"), { text: "zonzo", super: true });
+  assert.deepEqual(parseSlamText("Pé-quebrado"), { text: "Pé-quebrado", super: false });
+  assert.deepEqual(parseSlamText("super"), { text: "super", super: false });
+  assert.deepEqual(normalizeSlam({ text: "zonzo", super: true }), { text: "zonzo", super: true });
+  assert.deepEqual(addSlam([], { text: "Super zonzo", super: false }, 3).slams, [{ text: "zonzo", super: true }]);
 });

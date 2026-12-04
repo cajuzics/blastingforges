@@ -2,7 +2,7 @@
  * Pure rules for problems (snags, slams, bite) and disasters.
  */
 import { NOPE_COST } from "./constants.mjs";
-import { nopeCost, resolveDisaster } from "./rolls.mjs";
+import { nopeCost, resolveDisaster, parseSlamText } from "./rolls.mjs";
 
 export const PROBLEM_TYPES = Object.freeze(["snag", "slam", "bite"]);
 
@@ -13,9 +13,10 @@ export const PROBLEM_TYPES = Object.freeze(["snag", "slam", "bite"]);
 export function addProblem(state, { id, type, text = "", isSuper = false, targetUuid = null }) {
   if (state.status !== "rolled") throw new Error("Problems are added after the roll.");
   if (!PROBLEM_TYPES.includes(type)) throw new Error(`Unknown problem type ${type}`);
+  const parsed = type === "slam" ? parseSlamText(text) : { text: String(text), super: false };
   const problem = {
-    id, type, text: String(text),
-    super: type === "slam" && Boolean(isSuper),
+    id, type, text: parsed.text,
+    super: type === "slam" && (Boolean(isSuper) || parsed.super),
     targetUuid: targetUuid ?? state.rollerUuid,
     status: type === "slam" ? "pending" : "done"
   };

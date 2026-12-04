@@ -101,6 +101,8 @@ export async function mutate(message, op, data = {}) {
 }
 
 export function onRenderChatMessage(message, html) {
+  // System cards and notices are the whole message: drop Foundry's frame and sender line.
+  if (html.querySelector?.(".bf-msg, .bf-action-card, .bf-disaster-card")) html.classList.add("bf-chat-card");
   const card = getCard(message);
   if (!card) return;
   const def = TYPES.get(card.type);

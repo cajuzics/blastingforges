@@ -381,13 +381,17 @@
       "spend": "Gastar",
       "help": "Ajudar com seu personagem",
       "dare": "Ousadia (uma por rolagem)",
-      "checkIt": "Olha isso!",
+      "checkIt": "Saca só!",
       "roll": "Rolar",
       "rollAction": "Rolar ação",
       "problem": "Problema: o MJ escolhe uma chateação ou um capote.",
       "worseProblem": "Problema (pior, foi manobra): o MJ escolhe.",
       "useTalent": "Usar talento: marque 1 encrenca para virar 4/5",
-      "talentUsed": "Talento usado: virou 4/5"
+      "talentUsed": "Talento usado: virou 4/5",
+      "rollHoldHint": "Clique para rolar. Segure para rolar um Saca só!",
+      "traitsAndOptions": "Traços e opções",
+      "dareShort": "Ousadia",
+      "dareIncomplete": "Escolha o ganho e o custo da ousadia."
     },
     "Alert": {
       "TroubleFull": "{name} marcou a última caixa de encrenca: rolagem de desastre!"
@@ -422,7 +426,10 @@
       "takeFor": "Eu assumo",
       "takeForHint": "Seu personagem leva este capote no lugar.",
       "avoidWith": "{mod}: evitar ({cost})",
-      "nopeCheap": "Nem! com {name}"
+      "nopeCheap": "Nem! com {name}",
+      "giveSlam": "Dar capote",
+      "giveSlamHint": "Dá um capote a um personagem fora de uma rolagem. Escreva “super …” para um super capote. O jogador pode aceitar ou dar nem!.",
+      "gmSlamKind": "Capote do MJ"
     },
     "Disaster": {
       "title": "Desastre",
@@ -1106,7 +1113,18 @@
       "nopeTag": "nem! {kind}: 1 encrenca",
       "used": "Usado",
       "chooseRolled": "Você tirou {n}: escolha um componente.",
-      "rollComponentHint": "Componente aleatório extra, fora da batida No Laboratório (só MJ: recompensas, correções)."
+      "rollComponentHint": "Componente aleatório extra, fora da batida No Laboratório (só MJ: recompensas, correções).",
+      "award": {
+        "button": "Premiar componentes",
+        "title": "Premiar componentes",
+        "tip": "Prêmio de rolé, oportunidades, saque: dê componentes específicos ou sorteie um para cada um.",
+        "hint": "Marque quem recebe. Escolha quantidades de cada componente e/ou marque Sortear para ganhar 1 componente sorteado entre os quatro.",
+        "roll": "Sortear",
+        "rollTip": "Sortear 1 componente entre os quatro (chance igual)",
+        "give": "Premiar",
+        "noCharacters": "Nenhum personagem de jogador encontrado."
+      },
+      "needLabBeat": "Faça a batida No Laboratório neste intervalo para instalar mods."
     },
     "SlamKind": {
       "physical": "físico",
@@ -1210,7 +1228,7 @@
       "raiseFame": "Subir fama",
       "maxFame": "A turma já é Lenda.",
       "needStyle": "Precisa de {n} de estilo da turma.",
-      "raiseConfirm": "Gastar {n} de estilo da turma para virar {tier}?",
+      "raiseConfirm": "Gastar {n} de estilo de turma para subir a fama para {tier}?",
       "buyPerk": "Comprar vantagem",
       "freeStarting": "grátis (vantagem inicial)",
       "styleCost": "{n} de estilo",
@@ -1243,7 +1261,7 @@
       "noStyle": "Você não tem estilo para dar.",
       "contribute": "Dar estilo à turma",
       "contributeTip": "Passe parte do seu estilo para a turma comprar fama e vantagens.",
-      "contributeHint": "Quanto do seu estilo vai para {crew}? (até {max})",
+      "contributeHint": "Deseja doar estilo para {crew}? Quanto? (você tem {max})",
       "contributed": "{name} deu {n} de estilo para a turma.",
       "perks": "Vantagens",
       "noPerks": "Nenhuma vantagem ainda.",
@@ -1259,7 +1277,17 @@
         "thirdBrand": "Ganhe uma terceira marca",
         "hype": "+1 de hype"
       },
-      "lockedByPhase": "Fama e vantagens se compram na limpeza ou no intervalo (trava de fase ligada)."
+      "lockedByPhase": "Fama e vantagens se compram na limpeza ou no intervalo (trava de fase ligada).",
+      "removeMember": "Tirar da turma",
+      "removeMemberConfirm": "Tirar {name} de {crew}? A aba Turma da ficha dele fica vazia de novo.",
+      "removeMemberNoPermission": "Só o dono dessa ficha ou o MJ pode tirar esse personagem da turma.",
+      "noMembers": "Ninguém na turma ainda.",
+      "removeBrand": "Remover marca",
+      "raiseFameShort": "Subir fama",
+      "factionName": "Facção",
+      "fameShort": "Fama",
+      "perkTier": "Exige fama {tier} ({name})",
+      "raiseFameTip": "Subir fama para {name}: custa {cost} de estilo de turma"
     },
     "Phase": {
       "run": "Rolé",
@@ -1278,7 +1306,9 @@
       "changed": "Fase: {phase}",
       "justChange": "Só mudar a fase",
       "askRefresh": "Começar o rolé com Recarregar? Atitude, turbo, hype e usos por rolé dos traços voltam, e você ganha virada.",
-      "askDisaster": "Pedir agora a rolagem de desastre de todos os personagens?"
+      "askDisaster": "Pedir agora a rolagem de desastre de todos os personagens?",
+      "newDowntime": "Começar um novo intervalo? Os arcos voltam a avançar, o bônus do Diligente volta e o laboratório fecha até a próxima batida No Laboratório.",
+      "newDowntimeDone": "Novo intervalo: os arcos podem avançar de novo."
     },
     "Hud": {
       "toggle": "Mostrar ou esconder detalhes"
@@ -1396,7 +1426,11 @@
         "opportunity": "Rolar oportunidade",
         "challenge": "Rolar desafio",
         "portal": "Rolagem de Descoberta de Portal"
-      }
+      },
+      "arcs": "Arcos",
+      "extras": "Outros",
+      "arcNoteLong": "Uma batida por intervalo, sempre na ordem.",
+      "arcDoneLong": "Este arco já avançou neste intervalo."
     },
     "Portal": {
       "kind": {
@@ -1450,7 +1484,9 @@
         "contribution": "O que a turma deu para o slugblasting?",
         "together": "A turma dura? Que parte do legado dela permanece?",
         "hangOut": "Vocês ainda se encontram? Quando foi a última vez que estavam todos juntos?"
-      }
+      },
+      "rollLow": "Rolar ponto baixo",
+      "rollHigh": "Rolar ponto alto"
     },
     "Beat": {
       "originStory": {
@@ -1865,6 +1901,16 @@
         "name": "Quahalia",
         "summary": "Pandemônio bugado na beira do mar de ruído. Segure seus átomos."
       }
+    },
+    "SlamUI": {
+      "unsuper": "Tirar o super",
+      "remove": "Remover capote",
+      "placeholder": "ex.: zonzo, ou super zonzo"
+    },
+    "SheetUI": {
+      "editMode": "Modo de edição",
+      "unlock": "Ativar edição da ficha",
+      "lock": "Travar edição da ficha"
     }
   }
 }

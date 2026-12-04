@@ -6,7 +6,7 @@ import * as CrewUI from "../apps/crew.mjs";
 import { SYSTEM_ID, PERSONALITIES, BRANDS, FACTION_KINDS, COMPONENT_TYPES } from "../rules/constants.mjs";
 import { PHASE_TABS } from "../rules/gm.mjs";
 import * as Beats from "../apps/beats.mjs";
-import { BEATS, BEAT_GROUPS, ARC_GROUPS, beatsFor, canBuyBeat, isOneTime } from "../rules/beats.mjs";
+import { BEATS, ARC_GROUPS, beatsFor, canBuyBeat, isOneTime } from "../rules/beats.mjs";
 
 const T = path => `systems/${SYSTEM_ID}/templates/actor/${path}`;
 
@@ -32,21 +32,26 @@ export default class CharacterSheet extends BlastingActorSheet {
       installMod: CharacterSheet.#onInstallMod,
       uninstallMod: CharacterSheet.#onUninstallMod,
       activateMod: CharacterSheet.#onActivateMod,
-      labBeat: CharacterSheet.#onLabBeat,
-      rollComponent: CharacterSheet.#onRollComponent,
       exchangeComponents: CharacterSheet.#onExchange,
       addGear: CharacterSheet.#onAddGear,
       contributeStyle: CharacterSheet.#onContributeStyle,
       buyBeat: function (event, target) { return Beats.buyBeat(this.document, target.dataset.beat); },
+      beatTab: CharacterSheet.#onBeatTab,
       forgetBeat: function (event, target) { return Beats.forgetBeat(this.document, target.dataset.beat); },
-      rollEpilogue: function () { return Beats.rollEpilogue(this.document); }
+      rollEpilogue: function () { return Beats.rollEpilogue(this.document); } // kept for macros; the button lives in the GM HUD
     }
   };
 
   static #onAddSignature() { return Lab.openSignaturePicker(this.document); }
-  static #onLabBeat() { return Lab.labBeat(this.document); }
   /** Extra component roll outside the beat: GM only (rewards like Swag, fixes). */
-  static #onRollComponent() { if (game.user.isGM) return Lab.rollComponent(this.document); }
+  /** Switch the beat category without a full render. */
+  static #onBeatTab(event, target) {
+    const id = target.dataset.group;
+    this._beatTab = id;
+    const root = target.closest(".bf-beat-shop");
+    root?.querySelectorAll("[data-group]").forEach(el => el.classList.toggle("active", el.dataset.group === id));
+  }
+
   static #onExchange() { return Lab.exchange(this.document); }
   static #onAddGear() { return Lab.openGearPicker(this.document); }
   static #onContributeStyle() { return CrewUI.contributeStyle(this.document); }
@@ -108,8 +113,66 @@ export default class CharacterSheet extends BlastingActorSheet {
     await createActionCard(this.document, { isTrick: target.dataset.trick === "true" });
   }
 
+  /** How long the roll blob must be held to start the card as a "Check it!" trick. */
+  static HOLD_MS = 1500;
+
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+    this.#wireRollBlob(this.element.querySelector(".bf-roll-blob"));
+  }
+
+  /**
+   * The roll blob: a click opens the action card; holding it for HOLD_MS charges it
+   * (it grows, a "Check it!" shout floats up) and releasing then opens the card as a trick.
+   * Sliding off the button while holding cancels without rolling.
+   */
+  #wireRollBlob(blob) {
+    if (!blob) return;
+    let timer = null;
+    let charged = false;
+    let pressed = false;
+    const tooltip = blob.dataset.tooltip;
+    const reset = () => {
+      clearTimeout(timer);
+      pressed = charged = false;
+      blob.classList.remove("charging", "charged");
+      if (tooltip) blob.dataset.tooltip = tooltip;
+    };
+    const shout = () => {
+      const el = document.createElement("span");
+      el.className = "bf-shout";
+      el.textContent = game.i18n.localize("BLASTING.Card.checkIt");
+      blob.append(el);
+      el.addEventListener("animationend", () => el.remove());
+    };
+    blob.addEventListener("pointerdown", event => {
+      if (event.button !== 0) return;
+      reset();
+      pressed = true;
+      event.preventDefault(); // no focus ring from the press
+      // Hide the tooltip while the button is held.
+      delete blob.dataset.tooltip;
+      game.tooltip?.deactivate?.();
+      blob.setPointerCapture?.(event.pointerId);
+      blob.classList.add("charging");
+      timer = setTimeout(() => { charged = true; blob.classList.add("charged"); shout(); }, CharacterSheet.HOLD_MS);
+    });
+    blob.addEventListener("pointerup", event => {
+      if (!pressed) return;
+      const isTrick = charged;
+      const inside = blob.contains(document.elementFromPoint(event.clientX, event.clientY));
+      reset();
+      if (inside || isTrick) createActionCard(this.document, { isTrick });
+    });
+    blob.addEventListener("pointercancel", reset);
+    // Keyboard (Enter/Space) still rolls a plain action.
+    blob.addEventListener("click", event => {
+      if (event.detail === 0) createActionCard(this.document, { isTrick: false });
+    });
+  }
+
   static PARTS = {
-    sidebar: { template: T("parts/sidebar.hbs") },
+    sidebar: { template: T("parts/sidebar.hbs"), scrollable: [".bf-sidebar-scroll"] },
     tabs: { template: "templates/generic/tab-navigation.hbs" },
     main: { template: T("character/main.hbs"), scrollable: [""] },
     crew: { template: T("character/crew.hbs"), scrollable: [""] },
@@ -216,39 +279,68 @@ export default class CharacterSheet extends BlastingActorSheet {
     };
   }
 
-  /** The beat shop on the Growth tab: grouped beats with price, effects and why one can't be bought. */
+  /** Beats that come from elsewhere in the book (signature, map): listed apart as quick buys. */
+  static EXTRA_BEATS = ["inTheLab", "portalDiscovery"];
+
+  /** A character without a personality is still being made: start unlocked. */
+  _defaultEditMode() { return !this.document.system.personality; }
+
+  /** Selected beat category on the Growth tab (kept across renders). */
+  _beatTab = null;
+
+  /**
+   * The beat shop on the Growth tab: a menu of categories (arcs, beats, extras) and the beats of each,
+   * with price, state and why one can't be bought. A category with nothing to buy shows dimmed.
+   */
   #prepareBeats(actor) {
     const state = Beats.beatState(actor);
     const unlocked = Beats.canBuyBeatsNow();
     const groups = beatsFor(state.personality);
-    return {
-      unlocked,
-      isGM: game.user.isGM,
-      groups: BEAT_GROUPS.filter(g => groups[g].length).map(g => ({
+    const extras = CharacterSheet.EXTRA_BEATS;
+    const beat = key => {
+      const b = BEATS[key];
+      const check = canBuyBeat(key, state);
+      const bought = isOneTime(key) && state.bought.includes(key);
+      return {
+        key,
+        name: `BLASTING.Beat.${key}.name`,
+        summary: `BLASTING.Beat.${key}.summary`,
+        cost: b.cost,
+        isStyle: b.currency === "style",
+        bought,
+        canBuy: unlocked && check.ok,
+        reason: check.ok ? (unlocked ? "" : "BLASTING.BeatUI.lockedByPhase") : `BLASTING.BeatUI.reason.${check.reason}`
+      };
+    };
+    const crewStyle = this._crewActor?.system.style?.value;
+    const group = g => {
+      const beats = groups[g].filter(k => !extras.includes(k)).map(beat);
+      return {
         id: g,
         label: g === "personality" && state.personality
           ? game.i18n.format("BLASTING.BeatUI.group.personalityOf", { name: game.i18n.localize(`BLASTING.Personality.${state.personality}.name`) })
           : `BLASTING.BeatUI.group.${g}`,
         isArc: ARC_GROUPS.includes(g),
+        isTrait: g === "trait",
         arcDone: state.arcsThisDowntime.includes(g),
-        beats: groups[g].map(key => {
-          const b = BEATS[key];
-          const check = canBuyBeat(key, state);
-          const bought = isOneTime(key) && state.bought.includes(key);
-          return {
-            key,
-            name: `BLASTING.Beat.${key}.name`,
-            summary: `BLASTING.Beat.${key}.summary`,
-            cost: b.cost,
-            isStyle: b.currency === "style",
-            chips: Beats.effectChips(b.effects),
-            alts: (b.or ?? []).map(alt => Beats.effectChips(alt).map(c => c.text).join(", ")),
-            bought,
-            canBuy: unlocked && check.ok,
-            reason: check.ok ? (unlocked ? "" : "BLASTING.BeatUI.lockedByPhase") : `BLASTING.BeatUI.reason.${check.reason}`
-          };
-        })
-      }))
+        showCrewStyle: g === "crew" && crewStyle != null,
+        crewStyle,
+        beats,
+        any: beats.some(b => b.canBuy)
+      };
+    };
+    const arcs = ["personality", "family", "angst"].filter(g => groups[g].length).map(group);
+    const others = ["trait", "crew", "other"].filter(g => groups[g].length).map(group);
+    const all = [...arcs, ...others];
+    if (!all.some(g => g.id === this._beatTab)) this._beatTab = (all.find(g => g.any) ?? all[0])?.id ?? null;
+    for (const g of all) g.active = g.id === this._beatTab;
+    return {
+      unlocked,
+      isGM: game.user.isGM,
+      arcs,
+      others,
+      groups: all,
+      extras: extras.filter(k => BEATS[k]).map(beat)
     };
   }
 
@@ -269,7 +361,10 @@ export default class CharacterSheet extends BlastingActorSheet {
           secondary: sig.system.secondary,
           nopeLabel: sig.system.nope ? `BLASTING.Lab.nope.${sig.system.nope}` : null,
           freeMod: !sig.system.startingModTaken && !sig.system.secondary,
-          canAddMod: !sig.system.secondary || own.length < 1,
+          canAddMod: (!sig.system.secondary || own.length < 1)
+            && ((!sig.system.startingModTaken && !sig.system.secondary) || Lab.labOpen(actor)),
+          labClosed: (!sig.system.secondary || own.length < 1)
+            && !((!sig.system.startingModTaken && !sig.system.secondary) || Lab.labOpen(actor)),
           mods: own.map(m => ({
             id: m.id, name: m.name, summary: m.system.summary,
             universal: m.system.universal, kitbashed: m.system.kitbashed, spent: m.system.spent,
@@ -304,7 +399,6 @@ export default class CharacterSheet extends BlastingActorSheet {
       brandChoices: Object.fromEntries(BRANDS.map(b => [b, `BLASTING.Brand.${b}.name`])),
       brands: s.brands.map(b => ({ key: b })),
       factionKinds: Object.fromEntries(FACTION_KINDS.map(k => [k, `BLASTING.FactionKind.${k}`])),
-      factions: s.factions.map((f, i) => ({ ...f, index: i })),
       fractures: s.fractures.map((f, i) => ({ ...f, index: i })),
       members: s.members.map(m => ({ name: m.name, img: m.img, uuid: m.uuid })),
       ...BlastingActorSheet.crewContext(crew)

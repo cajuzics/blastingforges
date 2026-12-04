@@ -8,7 +8,8 @@ import { phaseAllows } from "../rules/gm.mjs";
 import { applyEffects } from "../chat/effects.mjs";
 import { openTraitPicker } from "./traits.mjs";
 import { labBeat } from "./lab.mjs";
-import { addDiscoveredPortal, borderPairOptions, worldName } from "./multiverse.mjs";
+import { addDiscoveredPortal, worldName } from "./multiverse.mjs";
+import { createPortalCard, createEpilogueCard } from "../chat/roll-cards.mjs";
 
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
 const L = key => game.i18n.localize(key);
@@ -55,10 +56,10 @@ function chipsText(effects) {
   return effectChips(effects).map(c => c.text).join(", ");
 }
 
-async function say(actor, title, body, icon = "fa-film") {
+async function say(actor, title, body, icon = "fa-film", variant = "cream") {
   return ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
-    content: `<div class="bf-beat-message"><h3><i class="fa-solid ${icon}"></i> ${esc(title)}</h3>${body}</div>`
+    content: `<div class="bf-beat-message bf-msg bf-msg-${variant}">${actor ? `<span class="bf-msg-who">${esc(actor.name)}</span>` : ""}<h3><i class="fa-solid ${icon}"></i> ${esc(title)}</h3>${body}</div>`
   });
 }
 
@@ -160,14 +161,15 @@ export async function buyBeat(actor, key) {
   let extra = "";
   if (effects.roll === "opportunity") extra = await rollEvent("opportunity", crew);
   else if (effects.roll === "challenge") extra = await rollEvent("challenge", crew);
-  else if (effects.roll === "portal") extra = await rollPortal();
+  const portalCard = effects.roll === "portal";
 
   const chips = chipsText(effects);
   await say(actor, name, `
     <p class="bf-beat-cost">${esc(cost)}${chips ? ` · ${esc(chips)}` : ""}</p>
     <p class="bf-hint">${esc(L(`BLASTING.Beat.${key}.summary`))}</p>
     ${lines.length ? `<ul>${lines.map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}
-    ${extra}`);
+    ${extra}`, undefined, effects.roll ? "black" : "cream");
+  if (portalCard) await createPortalCard(actor);
 
   for (let n = 0; n < (effects.trait ?? 0); n++) await openTraitPicker(actor);
 }
@@ -193,9 +195,9 @@ export async function forgetBeat(actor, key) {
   await actor.update({ "system.beats.bought": actor.system.beats.bought.filter(k => k !== key) });
 }
 
-/** Start of downtime: arcs can advance again and Diligent's bonus comes back. */
+/** Start of downtime: arcs can advance again, Diligent's bonus comes back, the lab closes until In the Lab. */
 export async function resetDowntime(actor) {
-  await actor.update({ "system.beats.arcsThisDowntime": [], "system.beats.diligentUsed": false });
+  await actor.update({ "system.beats.arcsThisDowntime": [], "system.beats.diligentUsed": false, "system.beats.labThisDowntime": false });
 }
 
 /* -------------------------------------------- */
@@ -225,16 +227,11 @@ export async function rollEvent(kind, crew) {
   </div>`;
 }
 
-export async function rollPortal() {
-  // Pick world A and a world B that borders it; the discovered portal goes straight onto the map.
-  const pair = await Dialog().prompt({
-    window: { title: L("BLASTING.BeatUI.roll.portal") },
-    content: `<p class="bf-hint">${esc(L("BLASTING.Portal.pick"))}</p>
-      <select name="pair"><option value="">${esc(L("BLASTING.Portal.later"))}</option>${borderPairOptions()}</select>`,
-    ok: { label: L("BLASTING.CrewUI.confirm"), callback: (event, button) => button.form.elements.pair.value },
-    rejectClose: false
-  });
-  const [worldA, worldB] = (pair || "").split("|");
+/**
+ * Roll a Portal Discovery for worlds A and B (either may be empty: decide later).
+ * The discovered portal goes straight onto the map. Returns plain data for the portal card.
+ */
+export async function rollPortal(worldA = "", worldB = "") {
   const a = await roll("1d6");
   const kind = B.PORTAL_KINDS[a.total];
   let catchKey = "";
@@ -247,17 +244,12 @@ export async function rollPortal() {
   const named = k => L(`BLASTING.Portal.kind.${k}`).replace(/\bA\b/, worldA ? worldName(worldA) : "A").replace(/\bB\b/, worldB ? worldName(worldB) : "B");
   let text = named(kind.key);
   if (catchKey) text += ` ${L("BLASTING.Portal.but")} ${L(`BLASTING.Portal.catch.${catchKey}`)}`;
-  let placed = "";
+  let placed = null;
   if (worldA && worldB) {
     const portal = await addDiscoveredPortal(worldA, worldB, kind.key, catchKey);
-    if (portal) placed = `<p><i class="fa-solid fa-map"></i> ${esc(F("BLASTING.Portal.added", { from: worldName(portal.from), to: worldName(portal.to) }))}</p>`;
+    if (portal) placed = F("BLASTING.Portal.added", { from: worldName(portal.from), to: worldName(portal.to) });
   }
-  return `<div class="bf-event">
-    <p class="bf-card-label">${esc(L("BLASTING.BeatUI.roll.portal"))}: ${detail}</p>
-    <p><strong>${esc(text)}</strong></p>
-    ${worldA ? "" : `<p class="bf-hint">${esc(L("BLASTING.Portal.hint"))}</p>`}
-    ${placed}
-  </div>`;
+  return { detail, text, placed, hasWorlds: !!(worldA && worldB) };
 }
 
 /** A GM roll for an opportunity or challenge outside a beat (e.g. fame tier benefits). */
@@ -265,7 +257,7 @@ export async function rollCrewEvent(kind, crew) {
   const html = await rollEvent(kind, crew);
   return ChatMessage.create({
     speaker: crew ? ChatMessage.getSpeaker({ actor: crew }) : undefined,
-    content: `<div class="bf-beat-message"><h3><i class="fa-solid fa-dice"></i> ${esc(L(`BLASTING.BeatUI.roll.${kind}`))}</h3>${html}</div>`
+    content: `<div class="bf-beat-message bf-msg bf-msg-black"><h3><i class="fa-solid fa-dice"></i> ${esc(L(`BLASTING.BeatUI.roll.${kind}`))}</h3>${html}</div>`
   });
 }
 
@@ -273,24 +265,10 @@ export async function rollCrewEvent(kind, crew) {
 /*  Epilogue                                    */
 /* -------------------------------------------- */
 
-/** Roll one character's epilogue: 1d6 per 2 doom (low point), 1d6 per 2 legacy (high point). */
+/** One character's epilogue: a card with the low-point roll, then the high-point roll. */
 export async function rollEpilogue(actor) {
-  if (!actor?.isOwner) return;
-  const { low, high } = B.epilogueDice({ doom: actor.system.doom, legacy: actor.system.legacy });
-  const lowRoll = low ? await roll(`${low}d6`) : null;
-  const highRoll = high ? await roll(`${high}d6`) : null;
-  const dice = r => r ? r.dice[0].results.map(x => x.result) : [];
-  const res = B.epilogueResult(dice(lowRoll), dice(highRoll));
-  const part = (which, band, top, rolled) => `
-    <div class="bf-epilogue-${which}">
-      <p class="bf-card-label">${esc(L(`BLASTING.Epilogue.${which}`))}${rolled.length ? `: ${rolled.join(", ")}` : ""}</p>
-      <p>${band ? esc(L(`BLASTING.Epilogue.band.${which}.${band}`)) : esc(L("BLASTING.Epilogue.noLow"))}</p>
-    </div>`;
-  await say(actor, F("BLASTING.Epilogue.title", { name: actor.name }), `
-    <p class="bf-hint">${esc(F("BLASTING.Epilogue.dice", { doom: actor.system.doom, legacy: actor.system.legacy, low, high }))}</p>
-    ${part("low", res.low, res.lowTop, dice(lowRoll))}
-    ${part("high", res.high, res.highTop, dice(highRoll))}
-    <p class="bf-hint">${esc(L("BLASTING.Epilogue.montage"))}</p>`, "fa-hourglass-end");
+  if (!actor) return;
+  return createEpilogueCard(actor);
 }
 
 /** The crew's epilogue questions, each with the member who has final say. */
@@ -303,7 +281,7 @@ export async function crewEpilogue(crew) {
   }).join("");
   return ChatMessage.create({
     speaker: crew ? ChatMessage.getSpeaker({ actor: crew }) : undefined,
-    content: `<div class="bf-beat-message"><h3><i class="fa-solid fa-users"></i> ${esc(L("BLASTING.Epilogue.crewTitle"))}</h3><ol>${items}</ol></div>`
+    content: `<div class="bf-beat-message bf-msg bf-msg-mustard"><h3><i class="fa-solid fa-users"></i> ${esc(L("BLASTING.Epilogue.crewTitle"))}</h3><ol>${items}</ol></div>`
   });
 }
 

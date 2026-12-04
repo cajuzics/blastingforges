@@ -1,8 +1,12 @@
 <aside class="bf-sidebar">
   <img class="bf-portrait" src="{{document.img}}" alt="{{document.name}}" data-action="editImage" data-edit="img">
+  <button type="button" class="bf-roll-blob" data-tooltip="BLASTING.Card.rollHoldHint" aria-label="{{localize 'BLASTING.Card.rollAction'}}">
+    <span class="bf-ico ico-blob"></span><span class="bf-ico ico-die"></span>
+  </button>
 
+  <div class="bf-sidebar-scroll">
   <div class="bf-personality">
-    <select name="system.personality" aria-label="{{localize 'BLASTING.Character.FIELDS.personality.label'}}">
+    <select name="system.personality" data-edit-lock aria-label="{{localize 'BLASTING.Character.FIELDS.personality.label'}}">
       {{selectOptions personalityChoices selected=system.personality blank="BLASTING.Personality.none" localize=true}}
     </select>
     {{#if personalityKey}}
@@ -10,18 +14,13 @@
     {{/if}}
   </div>
 
-  <div class="bf-roll-buttons">
-    <button type="button" data-action="rollAction"><i class="fa-solid fa-dice"></i> {{localize "BLASTING.Card.rollAction"}}</button>
-    <button type="button" data-action="rollAction" data-trick="true"><i class="fa-solid fa-star"></i> {{localize "BLASTING.Card.checkIt"}}</button>
-  </div>
 
   <div class="bf-track bf-style">
-    <h4>{{localize "BLASTING.Style"}}</h4>
+    <h4>{{localize "BLASTING.Style"}} {{#if style.overflow}}<span class="bf-overflow">+{{style.overflow}}</span>{{/if}}</h4>
     <div class="bf-boxes">
       {{#each style.boxes}}
       <a class="bf-box diamond {{#if filled}}filled{{/if}}" data-action="setCounter" data-path="system.style.value" data-value="{{n}}"></a>
       {{/each}}
-      {{#if style.overflow}}<span class="bf-overflow">+{{style.overflow}}</span>{{/if}}
     </div>
     <input type="number" name="system.style.value" value="{{system.style.value}}" min="0" class="bf-counter-input">
   </div>
@@ -33,5 +32,19 @@
       <a class="bf-box triangle {{#if filled}}filled{{/if}}" data-action="setCounter" data-path="system.trouble.value" data-value="{{n}}"></a>
       {{/each}}
     </div>
+  </div>
+  <section class="bf-slams">
+    <h4>{{localize "BLASTING.Slams"}} <small>{{system.slams.length}}/{{system.slamSlots}}</small></h4>
+    {{#each system.slams}}
+    <div class="bf-slam {{#if super}}is-super{{/if}}">
+      {{#if super}}<span class="bf-super" data-tooltip="BLASTING.SuperSlam">{{localize "BLASTING.Super"}}</span>{{/if}}
+      <input type="text" data-array="slams" data-index="{{@index}}" data-key="text" value="{{text}}" placeholder="{{localize 'BLASTING.SlamUI.placeholder'}}">
+      <a class="bf-slam-down" data-action="slamDown" data-index="{{@index}}" data-tooltip="{{#if super}}BLASTING.SlamUI.unsuper{{else}}BLASTING.SlamUI.remove{{/if}}"><i class="fa-solid fa-xmark"></i></a>
+    </div>
+    {{/each}}
+    {{#unless slamsFull}}
+    <a class="bf-add" data-action="arrayAdd" data-array="slams" data-template='{"text":"","super":false}'><i class="fa-solid fa-plus"></i> {{localize "BLASTING.AddSlam"}}</a>
+    {{/unless}}
+  </section>
   </div>
 </aside>

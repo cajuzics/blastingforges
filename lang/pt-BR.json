@@ -1111,10 +1111,10 @@
       "award": {
         "button": "Premiar componentes",
         "title": "Premiar componentes",
-        "tip": "Prêmio de rolé, oportunidades, saque: dê componentes específicos ou role um aleatório para cada um.",
-        "hint": "Marque quem recebe. Escolha quantidades de cada componente e/ou marque Rolar para um componente aleatório da tabela do laboratório.",
-        "roll": "Rolar",
-        "rollTip": "Rolar 1 componente aleatório (tabela do laboratório)",
+        "tip": "Prêmio de rolé, oportunidades, saque: dê componentes específicos ou sorteie um para cada um.",
+        "hint": "Marque quem recebe. Escolha quantidades de cada componente e/ou marque Sortear para ganhar 1 componente sorteado entre os quatro.",
+        "roll": "Sortear",
+        "rollTip": "Sortear 1 componente entre os quatro (chance igual)",
         "give": "Premiar",
         "noCharacters": "Nenhum personagem de jogador encontrado."
       }

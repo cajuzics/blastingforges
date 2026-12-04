@@ -344,7 +344,7 @@ export async function openGearPicker(actor) {
 
 /**
  * GM dialog to hand out components: for each player character, set specific amounts
- * and/or roll on the lab table (one random component; no Diligent reroll, that is only for In the Lab).
+ * and/or roll on the lab table (an even draw among the four components; the d6 lab table and Diligent are only for In the Lab).
  */
 export async function awardComponents() {
   if (!game.user.isGM) return;
@@ -381,6 +381,12 @@ export async function awardComponents() {
   });
   if (!plan?.length) return;
   for (const { actor, amounts, roll } of plan) {
+    // No reward table in the book: a random award is an even draw among the four components.
+    if (roll) {
+      const draw = await new Roll(`1d${COMPONENT_TYPES.length}`).evaluate();
+      if (game.dice3d) await game.dice3d.showForRoll(draw, game.user, true);
+      amounts[COMPONENT_TYPES[draw.total - 1]] += 1;
+    }
     const given = COMPONENT_TYPES.filter(k => amounts[k] > 0);
     if (given.length) {
       const comps = { ...actor.system.components };
@@ -389,6 +395,5 @@ export async function awardComponents() {
       await announce(actor, L("BLASTING.Lab.award.title"),
         `<p>+ ${given.map(k => `${amounts[k]} ${esc(L(`BLASTING.Component.${k}`))}`).join(", ")}</p>`);
     }
-    if (roll) await rollComponent(actor, { allowReroll: false }); // Diligent only rerolls In the Lab, not awards.
   }
 }

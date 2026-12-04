@@ -1111,10 +1111,10 @@
       "award": {
         "button": "Award components",
         "title": "Award components",
-        "tip": "Run prizes, opportunities, looting: give specific components or roll a random one for each character.",
-        "hint": "Tick who gets them. Set amounts of each component and/or tick Roll for one random component from the lab table.",
-        "roll": "Roll",
-        "rollTip": "Roll 1 random component (lab table)",
+        "tip": "Run prizes, opportunities, looting: give specific components or draw a random one for each character.",
+        "hint": "Tick who gets them. Set amounts of each component and/or tick Draw for 1 component drawn at random from the four.",
+        "roll": "Draw",
+        "rollTip": "Draw 1 component from the four (even odds)",
         "give": "Award",
         "noCharacters": "No player characters found."
       }

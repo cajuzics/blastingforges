@@ -1,0 +1,34 @@
+name: Release
+
+# Publishing a GitHub release tagged vX.Y.Z builds the Foundry package:
+# system.json (with that version and its download link) and blastingforges.zip.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set version and download link
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          VERSION="${TAG#v}"
+          jq --arg v "$VERSION" \
+             --arg m "https://github.com/$REPO/releases/latest/download/system.json" \
+             --arg d "https://github.com/$REPO/releases/download/$TAG/blastingforges.zip" \
+             '.version = $v | .manifest = $m | .download = $d' system.json > system.tmp
+          mv system.tmp system.json
+      - name: Build zip
+        run: zip -r blastingforges.zip system.json README.md assets fonts lang module styles templates
+      - name: Upload to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" system.json blastingforges.zip --clobber

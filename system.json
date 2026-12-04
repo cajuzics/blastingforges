@@ -179,6 +179,6 @@
   },
   "primaryTokenAttribute": "",
   "url": "https://github.com/cajuzics/blastingforges",
-  "manifest": "",
-  "download": ""
+  "manifest": "https://github.com/cajuzics/blastingforges/releases/latest/download/system.json",
+  "download": "https://github.com/cajuzics/blastingforges/releases/download/v0.1.0/blastingforges.zip"
 }

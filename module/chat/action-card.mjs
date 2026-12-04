@@ -96,6 +96,8 @@ async function renderCard(state) {
     problems,
     open: state.status === "open",
     rolled: state.status === "rolled",
+    // The GM picks a problem only when the roll calls for one (no 6, or a dare that costs a problem).
+    gmProblem: state.status === "rolled" && !!r?.problem,
     result: r && {
       ...r,
       dice: r.results.map(v => ({ v, top: v === r.highest })),

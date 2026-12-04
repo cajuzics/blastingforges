@@ -33,7 +33,7 @@ export function crews() {
 async function say(title, lines = [], icon = "fa-flag") {
   const body = lines.filter(Boolean).map(l => `<li>${l}</li>`).join("");
   return ChatMessage.create({
-    content: `<div class="bf-gm-message"><h3><i class="fa-solid ${icon}"></i> ${esc(title)}</h3>${body ? `<ul>${body}</ul>` : ""}</div>`
+    content: `<div class="bf-gm-message bf-msg bf-msg-pink"><h3><i class="fa-solid ${icon}"></i> ${esc(title)}</h3>${body ? `<ul>${body}</ul>` : ""}</div>`
   });
 }
 

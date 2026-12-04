@@ -101,36 +101,35 @@
   <ul class="bf-problems">
     {{#each problems}}
     <li class="bf-problem-entry type-{{type}} status-{{status}}">
-      <span class="bf-problem-type">{{localize typeLabel}}{{#if super}} · {{localize "BLASTING.Super"}}{{/if}}</span>
-      {{#if text}}<strong>{{text}}</strong>{{/if}}
+      <span class="bf-card-label">{{localize typeLabel}}{{#if super}} · <span class="bf-super-tag">{{localize "BLASTING.Super"}}</span>{{/if}}</span>
+      {{#if text}}<strong class="bf-problem-text">{{text}}</strong>{{/if}}
       <small class="bf-problem-target">{{who}}{{#if covered}} · {{localize "BLASTING.Problem.coveredFor" name=covered}}{{/if}}</small>
       {{#if pending}}
-      <div class="bf-slam-answer">
-        <button type="button" data-card-action="answer" data-id="{{id}}" data-choice="accept">{{localize "BLASTING.Problem.accept"}}</button>
-        <button type="button" data-card-action="answer" data-id="{{id}}" data-choice="nope">{{localize "BLASTING.Problem.nope"}} ({{nopeCost}} <i class="fa-solid fa-triangle-exclamation"></i>)</button>
-        {{#if super}}<button type="button" data-card-action="answer" data-id="{{id}}" data-choice="nopeIntensifier">{{localize "BLASTING.Problem.nopeIntensifier"}} (2 <i class="fa-solid fa-triangle-exclamation"></i>)</button>{{/if}}
+      <div class="bf-option-grid bf-slam-answer">
+        <button type="button" class="bf-opt" data-card-action="answer" data-id="{{id}}" data-choice="accept">{{localize "BLASTING.Problem.accept"}}</button>
+        <button type="button" class="bf-opt" data-card-action="answer" data-id="{{id}}" data-choice="nope">{{localize "BLASTING.Problem.nope"}} · {{nopeCost}} <span class="bf-ico ico-trouble"></span></button>
+        {{#if super}}<button type="button" class="bf-opt" data-card-action="answer" data-id="{{id}}" data-choice="nopeIntensifier">{{localize "BLASTING.Problem.nopeIntensifier"}} · 2 <span class="bf-ico ico-trouble"></span></button>{{/if}}
         {{#each defenses.cheapNope}}
-        <button type="button" data-card-action="answer" data-id="{{../id}}" data-choice="nope" data-discounted="1" data-source="{{source}}">{{label}} ({{#if ../super}}2{{else}}1{{/if}} <i class="fa-solid fa-triangle-exclamation"></i>)</button>
-        {{#if ../super}}<button type="button" data-card-action="answer" data-id="{{../id}}" data-choice="nopeIntensifier" data-discounted="1" data-source="{{source}}">{{localize "BLASTING.Problem.nopeIntensifier"}} · {{label}} (1 <i class="fa-solid fa-triangle-exclamation"></i>)</button>{{/if}}
+        <button type="button" class="bf-opt" data-card-action="answer" data-id="{{../id}}" data-choice="nope" data-discounted="1" data-source="{{source}}">{{label}} · {{#if ../super}}2{{else}}1{{/if}} <span class="bf-ico ico-trouble"></span></button>
+        {{#if ../super}}<button type="button" class="bf-opt" data-card-action="answer" data-id="{{../id}}" data-choice="nopeIntensifier" data-discounted="1" data-source="{{source}}">{{localize "BLASTING.Problem.nopeIntensifier"}} · {{label}} · 1 <span class="bf-ico ico-trouble"></span></button>{{/if}}
         {{/each}}
         {{#each defenses.avoid}}
-        <button type="button" class="bf-avoid" data-card-action="avoid" data-id="{{../id}}" data-actor="{{actorUuid}}" data-mod="{{modId}}"><i class="fa-solid fa-shield"></i> {{label}}</button>
+        <button type="button" class="bf-opt bf-avoid" data-card-action="avoid" data-id="{{../id}}" data-actor="{{actorUuid}}" data-mod="{{modId}}">{{label}}</button>
         {{/each}}
-        <button type="button" class="bf-take-slam" data-card-action="takeSlam" data-id="{{id}}" data-tooltip="BLASTING.Problem.takeForHint"><i class="fa-solid fa-shield-heart"></i> {{localize "BLASTING.Problem.takeFor"}}</button>
+        <button type="button" class="bf-opt bf-take-slam" data-card-action="takeSlam" data-id="{{id}}" data-tooltip="BLASTING.Problem.takeForHint">{{localize "BLASTING.Problem.takeFor"}}</button>
       </div>
       {{else}}
-      <small>{{localize statusLabel}}{{#if avoidedWith}} · {{avoidedWith}}{{/if}}</small>
+      <small class="bf-problem-status">{{localize statusLabel}}{{#if avoidedWith}} · {{avoidedWith}}{{/if}}</small>
       {{/if}}
     </li>
     {{/each}}
   </ul>
   {{/if}}
 
-  {{#if rolled}}
+  {{#if gmProblem}}
   <div class="bf-gm-problem" data-gm-only>
     <span class="bf-card-label">{{localize "BLASTING.Problem.gmTitle"}}</span>
     <input type="text" name="problemText" placeholder="{{localize 'BLASTING.Problem.placeholder'}}">
-    <label class="bf-super-toggle"><input type="checkbox" name="problemSuper"> {{localize "BLASTING.Super"}}</label>
     <div class="bf-gm-buttons">
       <button type="button" data-card-action="problem" data-type="snag">{{localize "BLASTING.Problem.snag"}}</button>
       <button type="button" data-card-action="problem" data-type="slam">{{localize "BLASTING.Problem.slam"}}</button>

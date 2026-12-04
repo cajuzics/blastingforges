@@ -125,7 +125,7 @@ async function applyResource(actor, e) {
       await applyEffects(s.members.map(m => ({ actorUuid: m.uuid, resource: "doom", text: doom, reason: "fracture" })));
       return ChatMessage.create({
         speaker: ChatMessage.getSpeaker({ actor }),
-        content: `<div class="bf-trait-message"><h3><i class="fa-solid fa-heart-crack"></i> ${foundry.utils.escapeHTML(game.i18n.localize("BLASTING.CrewUI.breakUpTitle"))}</h3><p>${foundry.utils.escapeHTML(game.i18n.localize("BLASTING.CrewUI.breakUpMessage"))}</p></div>`
+        content: `<div class="bf-crew-message bf-msg bf-msg-mustard"><h3><i class="fa-solid fa-heart-crack"></i> ${foundry.utils.escapeHTML(game.i18n.localize("BLASTING.CrewUI.breakUpTitle"))}</h3><p>${foundry.utils.escapeHTML(game.i18n.localize("BLASTING.CrewUI.breakUpMessage"))}</p></div>`
       });
     }
   }

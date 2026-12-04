@@ -55,10 +55,10 @@ function chipsText(effects) {
   return effectChips(effects).map(c => c.text).join(", ");
 }
 
-async function say(actor, title, body, icon = "fa-film") {
+async function say(actor, title, body, icon = "fa-film", variant = "cream") {
   return ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
-    content: `<div class="bf-beat-message"><h3><i class="fa-solid ${icon}"></i> ${esc(title)}</h3>${body}</div>`
+    content: `<div class="bf-beat-message bf-msg bf-msg-${variant}"><h3><i class="fa-solid ${icon}"></i> ${esc(title)}</h3>${body}</div>`
   });
 }
 
@@ -167,7 +167,7 @@ export async function buyBeat(actor, key) {
     <p class="bf-beat-cost">${esc(cost)}${chips ? ` · ${esc(chips)}` : ""}</p>
     <p class="bf-hint">${esc(L(`BLASTING.Beat.${key}.summary`))}</p>
     ${lines.length ? `<ul>${lines.map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}
-    ${extra}`);
+    ${extra}`, undefined, effects.roll ? "black" : "cream");
 
   for (let n = 0; n < (effects.trait ?? 0); n++) await openTraitPicker(actor);
 }
@@ -265,7 +265,7 @@ export async function rollCrewEvent(kind, crew) {
   const html = await rollEvent(kind, crew);
   return ChatMessage.create({
     speaker: crew ? ChatMessage.getSpeaker({ actor: crew }) : undefined,
-    content: `<div class="bf-beat-message"><h3><i class="fa-solid fa-dice"></i> ${esc(L(`BLASTING.BeatUI.roll.${kind}`))}</h3>${html}</div>`
+    content: `<div class="bf-beat-message bf-msg bf-msg-black"><h3><i class="fa-solid fa-dice"></i> ${esc(L(`BLASTING.BeatUI.roll.${kind}`))}</h3>${html}</div>`
   });
 }
 
@@ -290,7 +290,7 @@ export async function rollEpilogue(actor) {
     <p class="bf-hint">${esc(F("BLASTING.Epilogue.dice", { doom: actor.system.doom, legacy: actor.system.legacy, low, high }))}</p>
     ${part("low", res.low, res.lowTop, dice(lowRoll))}
     ${part("high", res.high, res.highTop, dice(highRoll))}
-    <p class="bf-hint">${esc(L("BLASTING.Epilogue.montage"))}</p>`, "fa-hourglass-end");
+    <p class="bf-hint">${esc(L("BLASTING.Epilogue.montage"))}</p>`, "fa-hourglass-end", "purple");
 }
 
 /** The crew's epilogue questions, each with the member who has final say. */
@@ -303,7 +303,7 @@ export async function crewEpilogue(crew) {
   }).join("");
   return ChatMessage.create({
     speaker: crew ? ChatMessage.getSpeaker({ actor: crew }) : undefined,
-    content: `<div class="bf-beat-message"><h3><i class="fa-solid fa-users"></i> ${esc(L("BLASTING.Epilogue.crewTitle"))}</h3><ol>${items}</ol></div>`
+    content: `<div class="bf-beat-message bf-msg bf-msg-mustard"><h3><i class="fa-solid fa-users"></i> ${esc(L("BLASTING.Epilogue.crewTitle"))}</h3><ol>${items}</ol></div>`
   });
 }
 

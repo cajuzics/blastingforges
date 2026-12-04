@@ -673,3 +673,28 @@
 .blastingforges .window-header .bf-edit-toggle.active { opacity: 1; color: var(--bf-lime); }
 .blastingforges.bf-edit-off [data-edit-lock]:disabled { opacity: 1; cursor: default; border-bottom-color: transparent; }
 .blastingforges.bf-edit-off select[data-edit-lock]:disabled { appearance: none; -webkit-appearance: none; background-image: none; }
+
+/* Sidebar: portrait and roll button stay fixed; everything from personality down scrolls */
+.blastingforges .bf-sidebar { overflow: hidden; min-height: 0; }
+.blastingforges .bf-sidebar > .bf-portrait, .blastingforges .window-content .bf-sidebar > button.bf-roll-blob { flex: 0 0 auto; }
+.blastingforges .bf-sidebar-scroll {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+  margin-right: -12px; padding-right: 12px;
+}
+.blastingforges .bf-sidebar-scroll > * { flex: 0 0 auto; }
+
+/* Ficha: mods as cards like the traits, outlined instead of filled */
+.blastingforges .bf-device .bf-card.bf-device-mod { background: transparent; border: 1px solid rgba(245, 242, 234, .45); padding: 10px 14px; margin-bottom: 10px; }
+.blastingforges .bf-device .bf-device-mod header { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 2px; }
+.blastingforges .bf-device .bf-device-mod .bf-mod-actions { margin-top: 6px; }
+
+/* Ficha details: text aligned with the label, tighter, up to two lines before cutting */
+.blastingforges .bf-details label span { margin-bottom: 0; line-height: 1.15; }
+.blastingforges .bf-details textarea.bf-detail-text {
+  display: block; width: 100%; padding: 0; margin: 1px 0 0; border: none; border-bottom: 1px dashed rgba(245, 242, 234, .35);
+  border-radius: 0; background: transparent; box-shadow: none; resize: none; overflow: hidden;
+  font-family: var(--bf-font-body); font-size: var(--bf-size-text); line-height: 1.35; color: var(--bf-cream);
+  field-sizing: content; min-height: calc(1.35em + 1px); max-height: calc(2.7em + 1px);
+}
+.blastingforges .bf-details textarea.bf-detail-text:focus { overflow-y: auto; outline: none; border-bottom-color: var(--bf-lime); }
+.blastingforges.bf-edit-off .bf-details textarea.bf-detail-text:disabled { border-bottom-color: transparent; }

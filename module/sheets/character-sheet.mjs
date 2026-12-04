@@ -172,7 +172,7 @@ export default class CharacterSheet extends BlastingActorSheet {
   }
 
   static PARTS = {
-    sidebar: { template: T("parts/sidebar.hbs") },
+    sidebar: { template: T("parts/sidebar.hbs"), scrollable: [".bf-sidebar-scroll"] },
     tabs: { template: "templates/generic/tab-navigation.hbs" },
     main: { template: T("character/main.hbs"), scrollable: [""] },
     crew: { template: T("character/crew.hbs"), scrollable: [""] },

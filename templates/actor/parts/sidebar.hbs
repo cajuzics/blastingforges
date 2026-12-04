@@ -4,6 +4,7 @@
     <span class="bf-ico ico-blob"></span><span class="bf-ico ico-die"></span>
   </button>
 
+  <div class="bf-sidebar-scroll">
   <div class="bf-personality">
     <select name="system.personality" data-edit-lock aria-label="{{localize 'BLASTING.Character.FIELDS.personality.label'}}">
       {{selectOptions personalityChoices selected=system.personality blank="BLASTING.Personality.none" localize=true}}
@@ -45,4 +46,5 @@
     <a class="bf-add" data-action="arrayAdd" data-array="slams" data-template='{"text":"","super":false}'><i class="fa-solid fa-plus"></i> {{localize "BLASTING.AddSlam"}}</a>
     {{/unless}}
   </section>
+  </div>
 </aside>

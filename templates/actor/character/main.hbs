@@ -14,7 +14,7 @@
     {{#each detailKeys as |key|}}
     <label>
       <span>{{localize (concat "BLASTING.Character.FIELDS.details." key ".label")}}</span>
-      <input type="text" name="system.details.{{key}}" value="{{lookup ../system.details key}}" data-edit-lock>
+      <textarea class="bf-detail-text" name="system.details.{{key}}" rows="2" data-edit-lock>{{lookup ../system.details key}}</textarea>
     </label>
     {{/each}}
   </div>
@@ -79,8 +79,8 @@
       {{#each lab.signatures}}
       <h3>{{name}}</h3>
       {{#each mods}}
-      <div class="bf-device-mod {{#if spent}}is-spent{{/if}}" data-item-id="{{id}}">
-        <strong>{{name}}</strong>{{#if universal}} <span class="bf-badge">{{localize "BLASTING.Universal"}}</span>{{/if}}
+      <div class="bf-card bf-device-mod {{#if spent}}is-spent{{/if}}" data-item-id="{{id}}">
+        <header><strong>{{name}}</strong>{{#if universal}} <span class="bf-badge">{{localize "BLASTING.Universal"}}</span>{{/if}}</header>
         <div class="bf-device-summary">{{{summary}}}</div>
         {{#if actions.length}}<div class="bf-mod-actions">{{#each actions}}<button type="button" data-action="activateMod" data-mod-action="{{id}}">{{label}}</button>{{/each}}</div>{{/if}}
       </div>

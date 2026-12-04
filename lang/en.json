@@ -426,7 +426,10 @@
       "takeFor": "I'll take it",
       "takeForHint": "Your character takes this slam instead.",
       "avoidWith": "{mod}: avoid ({cost})",
-      "nopeCheap": "Nope! with {name}"
+      "nopeCheap": "Nope! with {name}",
+      "giveSlam": "Give a slam",
+      "giveSlamHint": "Give a character a slam outside a roll. Write “super …” for a super slam. The player can accept or nope it.",
+      "gmSlamKind": "GM slam"
     },
     "Disaster": {
       "title": "Disaster",
@@ -1303,7 +1306,9 @@
       "changed": "Phase: {phase}",
       "justChange": "Just change the phase",
       "askRefresh": "Start the run with a Refresh? Attitude, turbo, hype and per-run trait uses come back, and you gain bite.",
-      "askDisaster": "Ask every player character for a disaster roll now?"
+      "askDisaster": "Ask every player character for a disaster roll now?",
+      "newDowntime": "Start a new downtime? Arcs can advance again, Diligent's bonus comes back and the lab closes until the next In the Lab.",
+      "newDowntimeDone": "New downtime: arcs can advance again."
     },
     "Hud": {
       "toggle": "Show or hide details"
@@ -1479,7 +1484,9 @@
         "contribution": "What did the crew give to slugblasting?",
         "together": "Does the crew last? What part of its legacy endures?",
         "hangOut": "Do you still hang out? When were you last all together?"
-      }
+      },
+      "rollLow": "Roll the low point",
+      "rollHigh": "Roll the high point"
     },
     "Beat": {
       "originStory": {

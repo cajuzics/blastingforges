@@ -44,7 +44,18 @@ async function say(title, lines = [], icon = "fa-flag") {
 export async function setPhase(phase) {
   if (!game.user.isGM) return;
   const from = currentPhase();
-  if (phase === from) return;
+  // Clicking Downtime again starts a new downtime (arcs, Diligent and the lab open up again).
+  if (phase === from) {
+    if (phase !== "downtime") return;
+    const again = await Dialog().confirm({
+      window: { title: L("BLASTING.Phase.downtime") },
+      content: `<p>${esc(L("BLASTING.Phase.newDowntime"))}</p>`,
+      rejectClose: false
+    });
+    if (!again) return;
+    await newDowntime();
+    return say(L("BLASTING.Phase.newDowntimeDone"), [], "fa-clock-rotate-left");
+  }
   const ask = async key => Dialog().confirm({
     window: { title: L(`BLASTING.Phase.${phase}`) },
     content: `<p>${esc(L(key))}</p>`,
@@ -57,7 +68,12 @@ export async function setPhase(phase) {
   else if (phase === "disaster" && await ask("BLASTING.Phase.askDisaster")) await requestDisasterRolls();
   else if (phase === "cleanup") await cleanup();
   // A new downtime: every arc can advance once more and Diligent's bonus comes back.
-  if (phase === "downtime") for (const actor of playerCharacters()) await resetDowntime(actor);
+  if (phase === "downtime") await newDowntime();
+}
+
+/** Every character (owned by a player or not) starts the downtime fresh. */
+async function newDowntime() {
+  for (const actor of game.actors.filter(a => a.type === "character")) await resetDowntime(actor);
 }
 
 export async function toggleLock() {

@@ -807,3 +807,26 @@ li.chat-message.bf-chat-card:has(.bf-msg-cream, .bf-msg-lime, .bf-msg-mustard, .
 .bf-action-card .bf-super-tag, .bf-action-card.outcome-failure .bf-super-tag { display: inline-block; background: var(--bf-red); color: var(--bf-cream); padding: 0 5px; letter-spacing: .15em; }
 .bf-action-card.outcome-failure .bf-super-tag { background: var(--bf-black); }
 .bf-action-card .bf-gm-problem input[type="text"] { box-sizing: border-box; width: 100%; }
+
+/* Disaster card: black with red text */
+.bf-disaster-card { background: #0b0b0b; color: var(--bf-red, #e5383b); padding: 12px 12px 14px; }
+.bf-disaster-card h3, .bf-disaster-card .bf-outcome, .bf-disaster-card .bf-card-kind, .bf-disaster-card .bf-card-label { color: var(--bf-red, #e5383b); }
+.bf-disaster-card .bf-card-header h3 { padding-right: 70px; }
+.bf-disaster-card button { background: rgba(229, 56, 59, .15); color: var(--bf-red, #e5383b); border: none; }
+.bf-disaster-card button.bf-roll-button {
+  display: block; width: 100%; margin-top: 14px; padding: 10px 0 8px; min-height: 56px; line-height: 1.25; font-size: 30px;
+  background: var(--bf-red, #e5383b); color: #0b0b0b;
+}
+.bf-disaster-card button.bf-roll-button:hover, .bf-disaster-card button:hover { background: #f5f2ea; color: #0b0b0b; box-shadow: none; }
+.bf-disaster-card .bf-die.top { background: var(--bf-red, #e5383b); color: #0b0b0b; }
+.bf-disaster-card input[type="text"] { box-sizing: border-box; width: 100%; background: rgba(229, 56, 59, .1); color: #f5f2ea; border: 1px solid rgba(229, 56, 59, .4); }
+
+/* Notices and roll cards: who triggered it, small, above the title */
+.bf-msg .bf-msg-who { display: block; font-family: var(--bf-font-label); font-size: 9px; letter-spacing: .25em; text-transform: uppercase; opacity: .85; margin-bottom: 2px; padding-right: 70px; }
+.bf-roll-msg select { width: 100%; box-sizing: border-box; margin: 6px 0 0; }
+.bf-roll-msg button.bf-roll-button {
+  display: block; width: 100%; margin-top: 14px; padding: 10px 0 8px; min-height: 56px; border: none; border-radius: 0;
+  font-family: var(--bf-font-title); font-weight: 400; font-size: 24px; line-height: 1.25; text-transform: uppercase;
+  background: var(--m-chip); color: var(--m-chip-text); cursor: pointer;
+}
+.bf-roll-msg button.bf-roll-button:hover { background: var(--m-title); color: var(--m-bg); }

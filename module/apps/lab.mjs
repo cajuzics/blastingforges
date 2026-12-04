@@ -52,7 +52,7 @@ export function costLabel(cost) {
 async function announce(actor, title, body) {
   return ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
-    content: `<div class="bf-lab-message bf-msg bf-msg-blue"><h3><i class="fa-solid fa-screwdriver-wrench"></i> ${esc(title)}</h3>${body}</div>`
+    content: `<div class="bf-lab-message bf-msg bf-msg-blue">${actor ? `<span class="bf-msg-who">${esc(actor.name)}</span>` : ""}<h3><i class="fa-solid fa-screwdriver-wrench"></i> ${esc(title)}</h3>${body}</div>`
   });
 }
 

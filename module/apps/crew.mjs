@@ -39,7 +39,7 @@ function ownedPerks(crew) {
 async function announce(crew, title, body) {
   return ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor: crew }),
-    content: `<div class="bf-crew-message bf-msg bf-msg-mustard"><h3><i class="fa-solid fa-people-group"></i> ${esc(title)}</h3>${body}</div>`
+    content: `<div class="bf-crew-message bf-msg bf-msg-mustard">${crew ? `<span class="bf-msg-who">${esc(crew.name)}</span>` : ""}<h3><i class="fa-solid fa-people-group"></i> ${esc(title)}</h3>${body}</div>`
   });
 }
 

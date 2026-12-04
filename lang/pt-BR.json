@@ -426,7 +426,10 @@
       "takeFor": "Eu assumo",
       "takeForHint": "Seu personagem leva este capote no lugar.",
       "avoidWith": "{mod}: evitar ({cost})",
-      "nopeCheap": "Nem! com {name}"
+      "nopeCheap": "Nem! com {name}",
+      "giveSlam": "Dar capote",
+      "giveSlamHint": "Dá um capote a um personagem fora de uma rolagem. Escreva “super …” para um super capote. O jogador pode aceitar ou dar nem!.",
+      "gmSlamKind": "Capote do MJ"
     },
     "Disaster": {
       "title": "Desastre",
@@ -1303,7 +1306,9 @@
       "changed": "Fase: {phase}",
       "justChange": "Só mudar a fase",
       "askRefresh": "Começar o rolé com Recarregar? Atitude, turbo, hype e usos por rolé dos traços voltam, e você ganha virada.",
-      "askDisaster": "Pedir agora a rolagem de desastre de todos os personagens?"
+      "askDisaster": "Pedir agora a rolagem de desastre de todos os personagens?",
+      "newDowntime": "Começar um novo intervalo? Os arcos voltam a avançar, o bônus do Diligente volta e o laboratório fecha até a próxima batida No Laboratório.",
+      "newDowntimeDone": "Novo intervalo: os arcos podem avançar de novo."
     },
     "Hud": {
       "toggle": "Mostrar ou esconder detalhes"
@@ -1479,7 +1484,9 @@
         "contribution": "O que a turma deu para o slugblasting?",
         "together": "A turma dura? Que parte do legado dela permanece?",
         "hangOut": "Vocês ainda se encontram? Quando foi a última vez que estavam todos juntos?"
-      }
+      },
+      "rollLow": "Rolar ponto baixo",
+      "rollHigh": "Rolar ponto alto"
     },
     "Beat": {
       "originStory": {

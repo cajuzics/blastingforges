@@ -11,6 +11,7 @@ import { requestDisasterRolls } from "../chat/disaster-card.mjs";
 import { rollCrewEvent, seasonEpilogue } from "./beats.mjs";
 import { openMap } from "./multiverse.mjs";
 import { awardComponents } from "./lab.mjs";
+import { openGmSlamDialog } from "../chat/action-card.mjs";
 
 const firstCrew = () => game.actors.find(a => a.type === "crew") ?? null;
 
@@ -43,6 +44,7 @@ export default class GmHud extends HandlebarsApplicationMixin(ApplicationV2) {
       challenge: () => rollCrewEvent("challenge", firstCrew()),
       epilogue: () => seasonEpilogue(),
       awardComponents: () => awardComponents(),
+      giveSlam: () => openGmSlamDialog(),
       addTrack: GmHud.#onAddTrack,
       trackBox: GmHud.#onTrackBox,
       trackMark: (event, target) => Tracks.markTrackById(GmHud.#trackId(target), Number(target.dataset.delta)),

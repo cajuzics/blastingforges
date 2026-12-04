@@ -66,6 +66,35 @@ export async function createActionCard(actor, { isTrick = false } = {}) {
   return createCard("action", state, { speaker: ChatMessage.getSpeaker({ actor }) });
 }
 
+/** GM: hand a slam to a character outside a roll. It goes to the player as Accept / Nope!, like any slam. */
+export async function createGmSlamCard(actor, text) {
+  const base = { ...Action.newActionState({ rollerUuid: actor.uuid, personality: actor.system.personality, traits: traitKeysOf(actor) }), status: "rolled", gmSlam: true };
+  const { state } = Consequences.addProblem(base, { id: foundry.utils.randomID(), type: "slam", text });
+  return createCard("action", state, { speaker: ChatMessage.getSpeaker({ actor }) });
+}
+
+/** GM HUD: pick a character and write the slam ("super ..." makes it a super slam). */
+export async function openGmSlamDialog() {
+  if (!game.user.isGM) return;
+  const chars = game.actors.filter(a => a.type === "character" && a.hasPlayerOwner);
+  const list = chars.length ? chars : game.actors.filter(a => a.type === "character");
+  if (!list.length) return ui.notifications.warn("BLASTING.Lab.award.noCharacters", { localize: true });
+  const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
+  const res = await foundry.applications.api.DialogV2.prompt({
+    window: { title: game.i18n.localize("BLASTING.Problem.giveSlam") },
+    classes: ["blastingforges"],
+    content: `<select name="who">${list.map(a => `<option value="${a.id}">${esc(a.name)}</option>`).join("")}</select>
+      <input type="text" name="text" placeholder="${esc(game.i18n.localize("BLASTING.Problem.placeholder"))}" autofocus>
+      <p class="bf-hint">${esc(game.i18n.localize("BLASTING.Problem.giveSlamHint"))}</p>`,
+    ok: { label: game.i18n.localize("BLASTING.Problem.giveSlam"), callback: (event, button) => ({ who: button.form.elements.who.value, text: button.form.elements.text.value.trim() }) },
+    rejectClose: false
+  });
+  if (!res) return;
+  if (!res.text) return ui.notifications.warn("BLASTING.Warn.DescribeProblem", { localize: true });
+  const actor = game.actors.get(res.who);
+  if (actor) await createGmSlamCard(actor, res.text);
+}
+
 async function renderCard(state) {
   const roller = fromUuidSync(state.rollerUuid);
   const t = Action.totals(state);
@@ -97,7 +126,8 @@ async function renderCard(state) {
     open: state.status === "open",
     rolled: state.status === "rolled",
     // The GM picks a problem only when the roll calls for one (no 6, or a dare that costs a problem).
-    gmProblem: state.status === "rolled" && !!r?.problem,
+    // ...and only until one is chosen.
+    gmProblem: state.status === "rolled" && !!r?.problem && !state.problems?.length && !state.gmSlam,
     result: r && {
       ...r,
       dice: r.results.map(v => ({ v, top: v === r.highest })),

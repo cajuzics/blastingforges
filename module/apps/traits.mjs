@@ -79,7 +79,7 @@ async function announce(actor, key, body) {
   const title = L(`BLASTING.Trait.${key}.name`);
   return ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
-    content: `<div class="bf-trait-message bf-msg bf-msg-lime"><h3><i class="fa-solid fa-star"></i> ${esc(title)}</h3>${body}</div>`
+    content: `<div class="bf-trait-message bf-msg bf-msg-lime">${actor ? `<span class="bf-msg-who">${esc(actor.name)}</span>` : ""}<h3><i class="fa-solid fa-star"></i> ${esc(title)}</h3>${body}</div>`
   });
 }
 

@@ -12,6 +12,7 @@ import { registerSettings } from "./settings.mjs";
 import { onRenderChatMessage, registerSocket } from "./chat/cards.mjs";
 import { createActionCard, registerActionCard } from "./chat/action-card.mjs";
 import { createDisasterCard, requestDisasterRolls, registerDisasterCard } from "./chat/disaster-card.mjs";
+import { registerRollCards } from "./chat/roll-cards.mjs";
 import { openTraitPicker, resetTraitUses, traitItemData } from "./apps/traits.mjs";
 import * as traits from "./rules/traits.mjs";
 import * as devices from "./rules/devices.mjs";
@@ -39,6 +40,7 @@ Hooks.once("init", () => {
   };
   registerActionCard();
   registerDisasterCard();
+  registerRollCards();
   registerMultiverse();
 
   CONFIG.Actor.documentClass = BlastingActor;

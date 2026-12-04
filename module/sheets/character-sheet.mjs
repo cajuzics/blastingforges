@@ -38,7 +38,7 @@ export default class CharacterSheet extends BlastingActorSheet {
       buyBeat: function (event, target) { return Beats.buyBeat(this.document, target.dataset.beat); },
       beatTab: CharacterSheet.#onBeatTab,
       forgetBeat: function (event, target) { return Beats.forgetBeat(this.document, target.dataset.beat); },
-      rollEpilogue: function () { return Beats.rollEpilogue(this.document); }
+      rollEpilogue: function () { return Beats.rollEpilogue(this.document); } // kept for macros; the button lives in the GM HUD
     }
   };
 

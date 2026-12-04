@@ -3,10 +3,11 @@
     {{#if roller.img}}<img src="{{roller.img}}" alt="{{roller.name}}">{{/if}}
     <div>
       <h3>{{roller.name}}</h3>
-      <span class="bf-card-kind">{{#if state.isTrick}}{{localize "BLASTING.Card.trick"}}{{else}}{{localize "BLASTING.Card.action"}}{{/if}}</span>
+      <span class="bf-card-kind">{{#if state.gmSlam}}{{localize "BLASTING.Problem.gmSlamKind"}}{{else if state.isTrick}}{{localize "BLASTING.Card.trick"}}{{else}}{{localize "BLASTING.Card.action"}}{{/if}}</span>
     </div>
   </header>
 
+  {{#unless state.gmSlam}}
   <div class="bf-card-totals">
     <span data-tooltip="BLASTING.Card.diceHint"><span class="bf-ico ico-boost"></span> {{totals.dice}}d6</span>
     <span data-tooltip="BLASTING.Kick"><span class="bf-ico ico-kick"></span> {{totals.kicks}}</span>
@@ -25,6 +26,7 @@
     {{/each}}
   </ul>
   {{/if}}
+  {{/unless}}
 
   {{#if open}}
   <div class="bf-card-controls bf-card-open">

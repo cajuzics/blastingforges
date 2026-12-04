@@ -1413,7 +1413,10 @@
         "sporadic": "only open now and then",
         "tooThick": "too thick for basic tech"
       },
-      "hint": "A is the world you picked, B a world that borders it."
+      "hint": "A is the world you picked, B a world that borders it.",
+      "pick": "Pick world A and a world B that borders it. The portal goes onto the map.",
+      "later": "Decide later (don't add to the map)",
+      "added": "Added to the map: {from} → {to}"
     },
     "Epilogue": {
       "heading": "Epilogue",
@@ -1779,6 +1782,88 @@
       "smearTactics": {
         "name": "Smear Tactics",
         "summary": "A smear campaign: −1 with three factions, two friendly ones turn unstable."
+      }
+    },
+    "Map": {
+      "title": "Multiverse",
+      "oneWay": "one-way",
+      "twoWay": "two-way",
+      "reachable": "reachable from home",
+      "route": "route",
+      "home": "Home",
+      "civ": "Civilization",
+      "faithy": "Faithy",
+      "faithyHint": "No known way home from here.",
+      "needs": "Needs",
+      "missing": "Your crew doesn't have it yet",
+      "borders": "Borders",
+      "here": "Who's here",
+      "nobody": "Nobody here.",
+      "moveHere": "Move here",
+      "clearLocation": "Remove from the map",
+      "portals": "Known portals",
+      "noPortals": "No known portals.",
+      "toggleWay": "Switch one-way / two-way",
+      "removePortal": "Remove portal",
+      "dirOut": "From here to…",
+      "dirIn": "Into here from…",
+      "noCatch": "No catch",
+      "addPortal": "Add portal",
+      "routeTitle": "Route",
+      "from": "From…",
+      "to": "To…",
+      "noRoute": "No known route.",
+      "notes": "GM notes",
+      "notesHint": "Secrets, rumours, thin zones…"
+    },
+    "World": {
+      "null": {
+        "name": "Null",
+        "summary": "Home: your town and its suburbs. Late to the multiverse, but its teens caught on fast."
+      },
+      "vastiche": {
+        "name": "Vastiche",
+        "summary": "Chemical-war badlands of pink dunes, ruined malls and bad air. The bunny hill."
+      },
+      "thennisSpar": {
+        "name": "Thennis Spar",
+        "summary": "An ancient, futuristic utopian city of forums, temples and ghosts."
+      },
+      "goldenJungle": {
+        "name": "The Golden Jungle",
+        "summary": "Ruins of a lost civilization under sparkling rainforest. A natural skatepark."
+      },
+      "desnine": {
+        "name": "Desnine",
+        "summary": "An endless ocean where space should be, around a coral moon."
+      },
+      "prismatia": {
+        "name": "Prismatia",
+        "summary": "The plane of light: no up or down, crystal asteroids. The multiverse's crossroads."
+      },
+      "operaeblum": {
+        "name": "Operaeblum",
+        "summary": "A neon megacity at eternal dusk that never sleeps."
+      },
+      "calorium": {
+        "name": "Calorium",
+        "summary": "The plane of fire under a dying sun: boiling lakes, glass beaches, airships."
+      },
+      "wakingPits": {
+        "name": "The Waking Pits",
+        "summary": "A frozen, dark hell of castles and graveyards lit by lightning."
+      },
+      "popularia": {
+        "name": "Popularia",
+        "summary": "The place to be: a beachside campus of artists and influencers, where slugblasting began."
+      },
+      "empyrean": {
+        "name": "Empyrean",
+        "summary": "A paradise whose strange laws shut out anyone without a logic binder."
+      },
+      "quahalia": {
+        "name": "Quahalia",
+        "summary": "Glitching pandemonium at the edge of the sea of noise. Hold on to your atoms."
       }
     }
   }

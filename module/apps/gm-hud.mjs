@@ -9,6 +9,7 @@ import * as Phases from "./phases.mjs";
 import { adjustBite } from "../chat/effects.mjs";
 import { requestDisasterRolls } from "../chat/disaster-card.mjs";
 import { rollCrewEvent, seasonEpilogue } from "./beats.mjs";
+import { openMap } from "./multiverse.mjs";
 
 const firstCrew = () => game.actors.find(a => a.type === "crew") ?? null;
 
@@ -32,6 +33,7 @@ export default class GmHud extends HandlebarsApplicationMixin(ApplicationV2) {
       nextPhase: () => Phases.setPhase(GM.nextPhase(Phases.currentPhase())),
       toggleLock: () => Phases.toggleLock(),
       toggleCollapse: GmHud.#onToggleCollapse,
+      openMap: () => openMap(),
       bite: (event, target) => adjustBite(Number(target.dataset.delta)),
       refresh: () => Phases.refresh(),
       cleanup: () => Phases.cleanup(),

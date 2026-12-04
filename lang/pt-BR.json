@@ -1413,7 +1413,10 @@
         "sporadic": "aberta só de vez em quando",
         "tooThick": "densa demais para tecnologia básica"
       },
-      "hint": "A é o mundo escolhido, B um mundo que faz fronteira com ele."
+      "hint": "A é o mundo escolhido, B um mundo que faz fronteira com ele.",
+      "pick": "Escolha o mundo A e um mundo B que faça fronteira com ele. O portal vai para o mapa.",
+      "later": "Decidir depois (não adicionar ao mapa)",
+      "added": "Adicionado ao mapa: {from} → {to}"
     },
     "Epilogue": {
       "heading": "Epílogo",
@@ -1779,6 +1782,88 @@
       "smearTactics": {
         "name": "Sujando seu Nome",
         "summary": "Uma campanha difamatória: −1 com três facções, duas amigas ficam instáveis."
+      }
+    },
+    "Map": {
+      "title": "Multiverso",
+      "oneWay": "mão única",
+      "twoWay": "duas vias",
+      "reachable": "alcançável de casa",
+      "route": "rota",
+      "home": "Lar",
+      "civ": "Civilização",
+      "faithy": "Só na fé",
+      "faithyHint": "Nenhum caminho conhecido de volta para casa daqui.",
+      "needs": "Precisa de",
+      "missing": "Sua turma ainda não tem",
+      "borders": "Faz fronteira com",
+      "here": "Quem está aqui",
+      "nobody": "Ninguém aqui.",
+      "moveHere": "Mover para cá",
+      "clearLocation": "Tirar do mapa",
+      "portals": "Portais conhecidos",
+      "noPortals": "Nenhum portal conhecido.",
+      "toggleWay": "Alternar mão única / duas vias",
+      "removePortal": "Apagar portal",
+      "dirOut": "Daqui para…",
+      "dirIn": "Para cá, vindo de…",
+      "noCatch": "Sem pegadinha",
+      "addPortal": "Adicionar portal",
+      "routeTitle": "Rota",
+      "from": "De…",
+      "to": "Para…",
+      "noRoute": "Nenhuma rota conhecida.",
+      "notes": "Notas do MJ",
+      "notesHint": "Segredos, boatos, zonas tênues…"
+    },
+    "World": {
+      "null": {
+        "name": "Nulo",
+        "summary": "Lar: sua cidade e o subúrbio. Chegou atrasado ao multiverso, mas os adolescentes aprenderam rápido."
+      },
+      "vastiche": {
+        "name": "Vastiche",
+        "summary": "Ermo de guerra química: dunas cor-de-rosa, shoppings em ruínas e ar ruim. A pista de iniciante."
+      },
+      "thennisSpar": {
+        "name": "Thennis Spar",
+        "summary": "Uma cidade utópica, antiga e futurista, de fóruns, templos e fantasmas."
+      },
+      "goldenJungle": {
+        "name": "A Selva Dourada",
+        "summary": "Ruínas de uma civilização perdida sob uma floresta cintilante. Uma pista natural."
+      },
+      "desnine": {
+        "name": "Desnine",
+        "summary": "Um oceano sem fim onde deveria haver espaço, em volta de uma lua de coral."
+      },
+      "prismatia": {
+        "name": "Prismatia",
+        "summary": "O plano da luz: sem cima nem baixo, asteroides de cristal. A encruzilhada do multiverso."
+      },
+      "operaeblum": {
+        "name": "Operaeblum",
+        "summary": "Uma megacidade neon num crepúsculo eterno que nunca dorme."
+      },
+      "calorium": {
+        "name": "Calorium",
+        "summary": "O plano do fogo sob um sol moribundo: lagos fervendo, praias de vidro, dirigíveis."
+      },
+      "wakingPits": {
+        "name": "Os Poços Despertos",
+        "summary": "Um inferno gelado e escuro de castelos e cemitérios iluminados por raios."
+      },
+      "popularia": {
+        "name": "Popularia",
+        "summary": "O lugar para estar: um campus à beira-mar de artistas e influenciadores, onde o slugblasting começou."
+      },
+      "empyrean": {
+        "name": "Empírea",
+        "summary": "Um paraíso cujas leis estranhas expulsam quem não tem conector lógico."
+      },
+      "quahalia": {
+        "name": "Quahalia",
+        "summary": "Pandemônio bugado na beira do mar de ruído. Segure seus átomos."
       }
     }
   }

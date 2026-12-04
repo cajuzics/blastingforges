@@ -1104,7 +1104,9 @@
       "singleUse": "single use",
       "specialGear": "Special gear",
       "nopeTag": "nope {kind}: 1 trouble",
-      "used": "Used"
+      "used": "Used",
+      "chooseRolled": "You rolled {n}: choose a component.",
+      "rollComponentHint": "Extra random component, outside the In the Lab beat (GM only: rewards, fixes)."
     },
     "SlamKind": {
       "physical": "physical",

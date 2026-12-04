@@ -252,7 +252,8 @@ export async function rollComponent(actor, { allowReroll = traitKeys(actor).incl
         continue;
       }
     }
-    const component = r.component ?? await chooseComponent(L("BLASTING.Lab.chooseComponent"));
+    // 5 = choose, 6 = choose and roll again.
+    const component = r.component ?? await chooseComponent(F("BLASTING.Lab.chooseRolled", { n: roll.total }));
     if (component) gained.push(component);
     again = r.rollAgain;
   }

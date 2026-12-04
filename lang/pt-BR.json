@@ -1104,7 +1104,9 @@
       "singleUse": "uso único",
       "specialGear": "Equipamento especial",
       "nopeTag": "nem! {kind}: 1 encrenca",
-      "used": "Usado"
+      "used": "Usado",
+      "chooseRolled": "Você tirou {n}: escolha um componente.",
+      "rollComponentHint": "Componente aleatório extra, fora da batida No Laboratório (só MJ: recompensas, correções)."
     },
     "SlamKind": {
       "physical": "físico",

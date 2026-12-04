@@ -10,7 +10,7 @@
     </div>
     <div class="bf-lab-buttons">
       <button type="button" data-action="labBeat" data-tooltip="BLASTING.Lab.beatHint"><i class="fa-solid fa-flask"></i> {{localize "BLASTING.Lab.beat"}}</button>
-      <button type="button" data-action="rollComponent"><i class="fa-solid fa-dice"></i> {{localize "BLASTING.Lab.rollComponent"}}</button>
+      {{#if @root.beats.isGM}}<button type="button" data-action="rollComponent" data-tooltip="BLASTING.Lab.rollComponentHint"><i class="fa-solid fa-dice"></i> {{localize "BLASTING.Lab.rollComponent"}}</button>{{/if}}
       <button type="button" data-action="exchangeComponents"><i class="fa-solid fa-right-left"></i> {{localize "BLASTING.Lab.exchange"}}</button>
     </div>
   </div>

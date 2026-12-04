@@ -43,6 +43,7 @@
   <div class="bf-columns">
     <section class="bf-traits">
       <h3>{{localize "BLASTING.Traits"}}
+        <a class="bf-add-inline bf-edit-only" data-action="addTrait" data-tooltip="BLASTING.Trait.picker.title"><i class="fa-solid fa-plus"></i></a>
       </h3>
       {{#each items.traits}}
       <div class="bf-card bf-trait trait-{{key}} {{#if offPersonality}}off-personality{{/if}}" data-item-id="{{id}}">

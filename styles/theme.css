@@ -748,3 +748,12 @@ li.chat-message.bf-chat-card .message-content { margin: 0; padding: 0; }
 }
 .bf-action-card button.bf-roll-button:hover { background: var(--bf-lime); color: var(--bf-black); box-shadow: none; }
 .bf-action-card .bf-card-totals .bf-ico { font-size: 18px; vertical-align: -3px; }
+
+/* Roll card, round 2: more air between blocks, no trick border, taller roll button */
+.bf-action-card.is-trick { box-shadow: none; }
+.bf-action-card .bf-card-totals { margin: 14px 0 0; }
+.bf-action-card .bf-contributions { margin: 12px 0 0; }
+.bf-action-card .bf-card-controls { margin-top: 16px; }
+.bf-action-card .bf-card-controls > [data-roller-only] > .bf-card-label:first-child { margin-top: 16px; }
+.bf-action-card .bf-option-grid .bf-opt { font-size: 9.5px; }
+.bf-action-card button.bf-roll-button { margin-top: 18px; padding: 10px 0 8px; line-height: 1.25; height: auto; min-height: 56px; }

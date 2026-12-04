@@ -388,7 +388,10 @@
       "worseProblem": "Problem (worse, it was a trick): the GM chooses.",
       "useTalent": "Use your talent: mark 1 trouble to turn this into a 4/5",
       "talentUsed": "Talent used: upgraded to 4/5",
-      "rollHoldHint": "Click to roll. Hold for 2 seconds to roll a Check it!"
+      "rollHoldHint": "Click to roll. Hold to roll a Check it!",
+      "traitsAndOptions": "Traits and options",
+      "dareShort": "Dare",
+      "dareIncomplete": "Pick the dare's gain and cost."
     },
     "Alert": {
       "TroubleFull": "{name} marked the last trouble box: disaster roll!"

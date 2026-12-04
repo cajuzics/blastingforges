@@ -698,3 +698,53 @@
 }
 .blastingforges .bf-details textarea.bf-detail-text:focus { overflow-y: auto; outline: none; border-bottom-color: var(--bf-lime); }
 .blastingforges.bf-edit-off .bf-details textarea.bf-detail-text:disabled { border-bottom-color: transparent; }
+
+/* Chat: the card is the whole message (no Foundry frame or sender line) */
+#chat-log .chat-message.bf-chat-card, .chat-log .chat-message.bf-chat-card, li.chat-message.bf-chat-card {
+  position: relative; padding: 0; background: none; border: none; box-shadow: none; overflow: visible;
+}
+li.chat-message.bf-chat-card .message-header {
+  position: absolute; top: 6px; right: 8px; z-index: 2; margin: 0; padding: 0; border: none;
+  color: var(--bf-cream, #f5f2ea); font-size: 10px; opacity: .55; transition: opacity .15s;
+}
+li.chat-message.bf-chat-card:hover .message-header { opacity: 1; }
+li.chat-message.bf-chat-card .message-header .message-sender { display: none; }
+li.chat-message.bf-chat-card .message-header a { color: inherit; }
+li.chat-message.bf-chat-card .message-content { margin: 0; padding: 0; }
+
+/* Roll card, round 1 */
+.bf-action-card { padding: 12px 12px 14px; }
+.bf-action-card.outcome-failure { background: var(--bf-red); }
+.bf-action-card.outcome-failure .bf-outcome { color: var(--bf-black); }
+.bf-action-card .bf-card-header h3 { padding-right: 70px; }
+.bf-action-card .bf-card-label { margin: 10px 0 4px; font-size: 9px; }
+.bf-action-card .bf-spend-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.bf-action-card .bf-spend-box { background: rgba(0, 0, 0, .22); padding: 6px 4px 4px; text-align: center; }
+.bf-action-card .bf-spend-label { display: block; font-family: var(--bf-font-label); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 3px; }
+.bf-action-card .bf-spend-icons { display: flex; justify-content: center; gap: 2px; }
+.bf-action-card .bf-spend-icons button {
+  flex: 0 0 auto; width: 30px; height: 30px; padding: 0; line-height: 1; display: grid; place-items: center;
+  background: transparent; border: none; color: var(--bf-cream);
+}
+.bf-action-card .bf-spend-icons button .bf-ico { font-size: 22px; }
+.bf-action-card .bf-spend-icons button:hover { background: none; color: var(--bf-lime); box-shadow: none; }
+.bf-action-card .bf-option-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.bf-action-card .bf-option-grid .bf-opt {
+  min-height: 30px; padding: 2px 4px; line-height: 1.15; font-size: 11px; text-transform: uppercase; letter-spacing: .02em;
+  background: rgba(0, 0, 0, .25); color: var(--bf-cream); border: none; white-space: normal;
+}
+.bf-action-card .bf-option-grid .bf-opt:hover:not(:disabled) { background: rgba(0, 0, 0, .45); box-shadow: none; }
+.bf-action-card .bf-option-grid .bf-opt.on { background: var(--bf-lime); color: var(--bf-black); }
+.bf-action-card .bf-option-grid .bf-opt:disabled { opacity: .4; text-decoration: line-through; }
+.bf-action-card .bf-opt-panel { display: none; gap: 4px; margin-top: 4px; padding: 6px; background: rgba(0, 0, 0, .22); flex-wrap: wrap; align-items: center; }
+.bf-action-card .bf-opt-panel.open { display: flex; }
+.bf-action-card .bf-opt-panel > span { font-size: 11px; font-weight: 600; }
+.bf-action-card .bf-opt-panel select, .bf-action-card .bf-opt-panel input { flex: 1 1 100%; margin: 0; }
+.bf-action-card .bf-opt-panel > span + select { flex: 1 1 auto; }
+.bf-action-card .bf-opt-panel .bf-opt-confirm { flex: 1 1 100%; background: var(--bf-black); color: var(--bf-lime); border: none; }
+.bf-action-card button.bf-roll-button {
+  display: block; width: 100%; margin-top: 10px; padding: 4px 0 2px; line-height: 1.1; font-size: 30px;
+  background: var(--bf-black); color: var(--bf-lime); border: none;
+}
+.bf-action-card button.bf-roll-button:hover { background: var(--bf-lime); color: var(--bf-black); box-shadow: none; }
+.bf-action-card .bf-card-totals .bf-ico { font-size: 18px; vertical-align: -3px; }

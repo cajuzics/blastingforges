@@ -388,7 +388,10 @@
       "worseProblem": "Problema (pior, foi manobra): o MJ escolhe.",
       "useTalent": "Usar talento: marque 1 encrenca para virar 4/5",
       "talentUsed": "Talento usado: virou 4/5",
-      "rollHoldHint": "Clique para rolar. Segure 2 segundos para rolar um Saca só!"
+      "rollHoldHint": "Clique para rolar. Segure para rolar um Saca só!",
+      "traitsAndOptions": "Traços e opções",
+      "dareShort": "Ousadia",
+      "dareIncomplete": "Escolha o ganho e o custo da ousadia."
     },
     "Alert": {
       "TroubleFull": "{name} marcou a última caixa de encrenca: rolagem de desastre!"

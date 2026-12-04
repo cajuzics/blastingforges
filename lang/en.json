@@ -1260,7 +1260,15 @@
         "thirdBrand": "Gain a third brand",
         "hype": "+1 hype"
       },
-      "lockedByPhase": "Fame and perks are bought at clean-up or downtime (phase lock is on)."
+      "lockedByPhase": "Fame and perks are bought at clean-up or downtime (phase lock is on).",
+      "removeMember": "Remove from crew",
+      "removeMemberConfirm": "Remove {name} from {crew}? Their Crew tab goes back to empty.",
+      "removeMemberNoPermission": "Only that sheet's owner or the GM can remove this character from the crew.",
+      "noMembers": "No one in the crew yet.",
+      "removeBrand": "Remove brand",
+      "raiseFameShort": "Raise fame",
+      "factionName": "Faction",
+      "fameShort": "Fame"
     },
     "Phase": {
       "run": "Run",

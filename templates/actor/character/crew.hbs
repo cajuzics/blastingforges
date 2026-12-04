@@ -1,13 +1,13 @@
 <section class="tab bf-tab {{tab.cssClass}}" data-group="primary" data-tab="crew">
+  {{#if crew}}
+  {{> "systems/blastingforges/templates/actor/parts/crew-body.hbs" crew=crew}}
+  {{else}}
   <label class="bf-crew-link">
     <span>{{localize "BLASTING.Crew.link"}}</span>
     <select name="system.crew">
       {{selectOptions crewChoices selected=system.crew blank="BLASTING.Crew.none" localize=false}}
     </select>
   </label>
-  {{#if crew}}
-  {{> "systems/blastingforges/templates/actor/parts/crew-body.hbs" crew=crew}}
-  {{else}}
   <p class="bf-empty">{{localize "BLASTING.Empty.crew"}}</p>
   {{/if}}
 </section>

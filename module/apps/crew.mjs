@@ -169,6 +169,20 @@ export async function addBrand(crew) {
   await crew.update({ "system.brands": [...crew.system.brands, brand] });
 }
 
+/** Take a character out of the crew: their sheet goes back to having no crew. */
+export async function removeMember(crew, memberUuid) {
+  if (!guard(crew)) return;
+  const member = memberUuid ? await fromUuid(memberUuid) : null;
+  if (!member) return;
+  if (!member.isOwner) return ui.notifications.warn("BLASTING.CrewUI.removeMemberNoPermission", { localize: true });
+  const ok = await Dialog().confirm({
+    window: { title: L("BLASTING.CrewUI.removeMember") },
+    content: `<p>${esc(F("BLASTING.CrewUI.removeMemberConfirm", { name: member.name, crew: crew.name }))}</p>`,
+    rejectClose: false
+  });
+  if (ok) await member.update({ "system.crew": null });
+}
+
 export async function removeBrand(crew, brand) {
   if (!guard(crew)) return;
   await crew.update({ "system.brands": crew.system.brands.filter(b => b !== brand) });

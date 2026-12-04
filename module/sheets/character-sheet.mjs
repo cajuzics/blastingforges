@@ -362,7 +362,6 @@ export default class CharacterSheet extends BlastingActorSheet {
       brandChoices: Object.fromEntries(BRANDS.map(b => [b, `BLASTING.Brand.${b}.name`])),
       brands: s.brands.map(b => ({ key: b })),
       factionKinds: Object.fromEntries(FACTION_KINDS.map(k => [k, `BLASTING.FactionKind.${k}`])),
-      factions: s.factions.map((f, i) => ({ ...f, index: i })),
       fractures: s.fractures.map((f, i) => ({ ...f, index: i })),
       members: s.members.map(m => ({ name: m.name, img: m.img, uuid: m.uuid })),
       ...BlastingActorSheet.crewContext(crew)

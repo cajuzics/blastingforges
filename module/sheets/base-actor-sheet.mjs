@@ -10,6 +10,7 @@
  */
 import * as CrewUI from "../apps/crew.mjs";
 import { FAME_TIERS, PERKS } from "../rules/crew.mjs";
+import { FACTION_MIN, FACTION_MAX } from "../rules/constants.mjs";
 import { normalizeSlam } from "../rules/rolls.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -31,7 +32,8 @@ export default class BlastingActorSheet extends HandlebarsApplicationMixin(Actor
       crewRemoveBrand: function (event, target) { return CrewUI.removeBrand(this._crewActor, target.dataset.brand); },
       crewFracture: function () { return CrewUI.takeFracture(this._crewActor); },
       crewEndOfRun: function () { return CrewUI.endOfRun(this._crewActor); },
-      crewDeletePerk: BlastingActorSheet.#onDeletePerk
+      crewDeletePerk: BlastingActorSheet.#onDeletePerk,
+      crewRemoveMember: function (event, target) { return CrewUI.removeMember(this._crewActor, target.closest("[data-member-uuid]")?.dataset.memberUuid); }
     }
   };
 
@@ -58,6 +60,9 @@ export default class BlastingActorSheet extends HandlebarsApplicationMixin(Actor
         nextCost: s.nextFameCost,
         canRaise: s.nextFameCost !== null && s.style.value >= s.nextFameCost,
         benefits: FAME_TIERS.slice(1, tier + 1).flatMap(t => t.benefits.map(b => `BLASTING.CrewUI.benefit.${b}`)),
+        // Benefits are applied when the tier is reached; the star's tooltip keeps them for reference.
+        tooltip: [game.i18n.localize(`BLASTING.FameTier.${tier}`),
+          ...FAME_TIERS.slice(1, tier + 1).flatMap(t => t.benefits.map(b => "• " + game.i18n.localize(`BLASTING.CrewUI.benefit.${b}`)))].join("<br>"),
         track: FAME_TIERS.map(t => ({ tier: t.tier, reached: t.tier <= tier, label: `BLASTING.FameTier.${t.tier}` }))
       },
       brandList: s.brands.map(b => ({ key: b, name: `BLASTING.Brand.${b}.name`, bonus: `BLASTING.Brand.${b}.bonus` })),
@@ -66,7 +71,12 @@ export default class BlastingActorSheet extends HandlebarsApplicationMixin(Actor
         id: i.id, name: i.name, summary: i.system.summary, tier: i.system.tier,
         reroll: !!PERKS[i.system.key]?.reroll
       })),
-      fracturesFull: s.fractures.length >= s.fractureSlots
+      fracturesFull: s.fractures.length >= s.fractureSlots,
+      factionValues: Object.fromEntries(Array.from({ length: FACTION_MAX - FACTION_MIN + 1 }, (_, i) => {
+        const v = FACTION_MIN + i;
+        return [String(v), v > 0 ? `+${v}` : String(v)];
+      })),
+      factions: s.factions.map((f, i) => ({ ...f, index: i, valueKey: String(f.value ?? 0) }))
     };
   }
 

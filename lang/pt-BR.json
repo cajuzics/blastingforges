@@ -1260,7 +1260,15 @@
         "thirdBrand": "Ganhe uma terceira marca",
         "hype": "+1 de hype"
       },
-      "lockedByPhase": "Fama e vantagens se compram na limpeza ou no intervalo (trava de fase ligada)."
+      "lockedByPhase": "Fama e vantagens se compram na limpeza ou no intervalo (trava de fase ligada).",
+      "removeMember": "Tirar da turma",
+      "removeMemberConfirm": "Tirar {name} de {crew}? A aba Turma da ficha dele fica vazia de novo.",
+      "removeMemberNoPermission": "Só o dono dessa ficha ou o MJ pode tirar esse personagem da turma.",
+      "noMembers": "Ninguém na turma ainda.",
+      "removeBrand": "Remover marca",
+      "raiseFameShort": "Subir fama",
+      "factionName": "Facção",
+      "fameShort": "Fama"
     },
     "Phase": {
       "run": "Rolé",

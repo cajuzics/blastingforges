@@ -349,7 +349,8 @@
       "mod": "mod",
       "perk": "perk",
       "fracture": "fracture",
-      "contribution": "contribution"
+      "contribution": "contribution",
+      "beat": "beat"
     },
     "Dare": {
       "noGain": "— Dare: gain —",
@@ -1103,7 +1104,9 @@
       "singleUse": "single use",
       "specialGear": "Special gear",
       "nopeTag": "nope {kind}: 1 trouble",
-      "used": "Used"
+      "used": "Used",
+      "chooseRolled": "You rolled {n}: choose a component.",
+      "rollComponentHint": "Extra random component, outside the In the Lab beat (GM only: rewards, fixes)."
     },
     "SlamKind": {
       "physical": "physical",
@@ -1341,6 +1344,442 @@
       "end": "End chase",
       "escaped": "Escaped!",
       "caught": "Caught!"
+    },
+    "BeatUI": {
+      "title": "Beats",
+      "hint": "Spend style or trouble on moments that move the story. Trouble beats can always be bought; your trouble just clears to zero.",
+      "buy": "Buy",
+      "bought": "Bought",
+      "forget": "Undo (GM): allow buying again",
+      "choose": "Pick one",
+      "or": "or",
+      "pickOne": "Pick one of the two (the table decides).",
+      "lockedByPhase": "Beats are bought during downtime (phase lock is on).",
+      "needStyle": "You need {n} style.",
+      "shortTrouble": "You only have {n} trouble; it clears to zero.",
+      "arcNote": "one per downtime, in order",
+      "arcDone": "already advanced this downtime",
+      "clearedTrouble": "{n} trouble cleared",
+      "teammatePicked": "Teammate: {name}",
+      "noCrewFracture": "No crew linked: fracture not recorded.",
+      "noCrewStyle": "No crew linked: crew style not recorded.",
+      "slamTitle": "New slam",
+      "slamHint": "Write the slam from {beat}.",
+      "group": {
+        "trait": "Trait beats",
+        "family": "Family arc",
+        "angst": "Angst arc",
+        "personality": "Personality arc",
+        "personalityOf": "{name} arc",
+        "crew": "Crew beats",
+        "other": "Other beats"
+      },
+      "reason": {
+        "unknown": "Unknown beat",
+        "personality": "Another personality's beat",
+        "bought": "Already bought",
+        "order": "Buy the earlier beats of this arc first",
+        "arcThisDowntime": "This arc already advanced this downtime",
+        "style": "Not enough style"
+      },
+      "effect": {
+        "trait": "trait",
+        "legacy": "legacy",
+        "doom": "doom",
+        "slam": "slam",
+        "fracture": "fracture",
+        "crewStyle": "crew style",
+        "clearTrouble": "trouble",
+        "teammate": "Pick a teammate"
+      },
+      "roll": {
+        "opportunity": "Roll an opportunity",
+        "challenge": "Roll a challenge",
+        "portal": "Portal Discovery roll"
+      }
+    },
+    "Portal": {
+      "kind": {
+        "oneWayA": "One-way to A",
+        "oneWayB": "One-way to B",
+        "twoWay": "Two-way"
+      },
+      "but": "but it's",
+      "catch": {
+        "hardToFind": "hard to find",
+        "factionSecret": "a faction secret",
+        "guarded": "blocked or guarded",
+        "dangerous": "very dangerous",
+        "sporadic": "only open now and then",
+        "tooThick": "too thick for basic tech"
+      },
+      "hint": "A is the world you picked, B a world that borders it."
+    },
+    "Epilogue": {
+      "heading": "Epilogue",
+      "hint": "At the end of the season: 1d6 per 2 doom for the low point, 1d6 per 2 legacy for the high point. End on a high point.",
+      "roll": "Roll my epilogue",
+      "title": "Epilogue: {name}",
+      "dice": "{doom} doom → {low}d6 · {legacy} legacy → {high}d6",
+      "low": "Low point",
+      "high": "High point",
+      "noLow": "No low point worth telling.",
+      "montage": "Describe what happens in a montage, ending on the high point.",
+      "season": "Season epilogue",
+      "seasonConfirm": "Roll the epilogue for every player character and post the crew questions?",
+      "crewTitle": "Crew epilogue",
+      "finalSay": "Final say: {who}",
+      "band": {
+        "low": {
+          "six": "Something heavy that stays with you: a lasting injury, a lost friendship, a road you can't leave.",
+          "mid": "A rough stretch: a setback, a rut, something ending.",
+          "low": "A small mess: an embarrassment, a loose end, a cloud on the horizon."
+        },
+        "high": {
+          "six": "You get what you wanted most: the dream, the friends, the joy.",
+          "mid": "Progress: new friends, old friends, rebuilding, keeping at it.",
+          "low": "A spark: an open door, a cherished memory, something no one can take."
+        }
+      },
+      "crew": {
+        "epicStory": "What epic story does everyone tell about you?",
+        "perfectMemory": "What perfect memory will none of you forget?",
+        "contribution": "What did the crew give to slugblasting?",
+        "together": "Does the crew last? What part of its legacy endures?",
+        "hangOut": "Do you still hang out? When were you last all together?"
+      }
+    },
+    "Beat": {
+      "originStory": {
+        "name": "Origin Story",
+        "summary": "Flashback to a moment that defined you."
+      },
+      "sharpened": {
+        "name": "Sharpened",
+        "summary": "A teammate inspires you or shows you something about yourself."
+      },
+      "troubleAtHome": {
+        "name": "Trouble at Home",
+        "summary": "Your family disapproves. A teammate notices.",
+        "slamIdea": "distracted, worried"
+      },
+      "finalWarning": {
+        "name": "Final Warning",
+        "summary": "An argument, a punishment or an ultimatum at home."
+      },
+      "lastStraw": {
+        "name": "Last Straw",
+        "summary": "Total war at home, with words you both regret.",
+        "slamIdea": "grounded, lost device"
+      },
+      "redemption": {
+        "name": "Redemption",
+        "summary": "Someone moves toward forgiveness. What changed?"
+      },
+      "angst": {
+        "name": "Angst",
+        "summary": "You've got issues. How do they show? A teammate notices.",
+        "slamIdea": "angry, jealous, down"
+      },
+      "struggling": {
+        "name": "Struggling",
+        "summary": "Your issues get worse and you handle them badly."
+      },
+      "darkness": {
+        "name": "Darkness",
+        "summary": "You are not okay, and it hurts your crew."
+      },
+      "catharsis": {
+        "name": "Catharsis",
+        "summary": "Someone helps you through it. What will you change?"
+      },
+      "grinding": {
+        "name": "Grinding",
+        "summary": "A scene of hard work, careful prep, falling and getting up."
+      },
+      "aGoal": {
+        "name": "A Goal",
+        "summary": "A montage of working toward something no one believes in.",
+        "slamIdea": "tired, blistered"
+      },
+      "setbacks": {
+        "name": "Setbacks",
+        "summary": "It gets harder and the goal feels farther, but you keep at it.",
+        "slamIdea": "frustrated, sore"
+      },
+      "quitting": {
+        "name": "Quitting",
+        "summary": "The moment you give up. Who did you let down?"
+      },
+      "perseverance": {
+        "name": "Perseverance",
+        "summary": "You get back up, like always. Who believed in you?"
+      },
+      "swagger": {
+        "name": "Swagger",
+        "summary": "Trash talk, broken records, living fast and loud."
+      },
+      "spotlight": {
+        "name": "Spotlight",
+        "summary": "You get scouted or singled out, and you aren't humble about it."
+      },
+      "starPower": {
+        "name": "Star Power",
+        "summary": "More attention, more offers. It's going to your head."
+      },
+      "goingSolo": {
+        "name": "Going Solo",
+        "summary": "You choose yourself over the crew, and it eats at you.",
+        "slamIdea": "guilt, anger"
+      },
+      "theIInTeam": {
+        "name": "The I in Team",
+        "summary": "You give up your own shine to save the crew."
+      },
+      "research": {
+        "name": "Research",
+        "summary": "Exploring, analysing, planning routes, trying something new."
+      },
+      "inspiration": {
+        "name": "Inspiration",
+        "summary": "A big idea grabs you. A teammate was there."
+      },
+      "results": {
+        "name": "Results",
+        "summary": "The idea shows promise. A teammate sees the test."
+      },
+      "unintendedConsequences": {
+        "name": "Unintended Consequences",
+        "summary": "The idea goes haywire or falls into the wrong hands."
+      },
+      "fullRealization": {
+        "name": "Full Realization",
+        "summary": "It all snaps together. Who helped you see it?"
+      },
+      "devotion": {
+        "name": "Devotion",
+        "summary": "Show us what you care about, and how much."
+      },
+      "dalliance": {
+        "name": "Dalliance",
+        "summary": "A special relationship begins."
+      },
+      "catchingFeelings": {
+        "name": "Catching Feelings",
+        "summary": "It blooms, and gets complicated. Which teammate disapproves?"
+      },
+      "usOrThem": {
+        "name": "Us or Them",
+        "summary": "A conflict or messy break-up hurts you and your crew."
+      },
+      "loveConquersAll": {
+        "name": "Love Conquers All",
+        "summary": "You make it right and your bonds get stronger."
+      },
+      "justVibin": {
+        "name": "Just Vibin'",
+        "summary": "You being you, carefree."
+      },
+      "caughtInAPlot": {
+        "name": "Caught in a Plot",
+        "summary": "You overhear something or get mistaken for someone."
+      },
+      "serendipity": {
+        "name": "Serendipity",
+        "summary": "Your dumb luck keeps paying out, and gets complicated."
+      },
+      "inTooDeep": {
+        "name": "In Too Deep",
+        "summary": "You're found out and way over your head. A teammate notices."
+      },
+      "somehowWorksOut": {
+        "name": "Somehow Works Out",
+        "summary": "You land on your feet, as usual."
+      },
+      "opportunity": {
+        "name": "Opportunity",
+        "summary": "Something great happens to the crew."
+      },
+      "challenge": {
+        "name": "Challenge",
+        "summary": "Something not-so-great happens to the crew."
+      },
+      "fight": {
+        "name": "Fight",
+        "summary": "An argument or betrayal inside the crew."
+      },
+      "makeUp": {
+        "name": "Make Up",
+        "summary": "A real apology and a conversation where you listen."
+      },
+      "beingGood": {
+        "name": "Being Good",
+        "summary": "Chores, homework, showing up on time. Actually trying."
+      },
+      "youEarnedIt": {
+        "name": "You Earned It",
+        "summary": "A trophy, a trick named after you, a moment to cherish."
+      },
+      "takeAnL": {
+        "name": "Take an L",
+        "summary": "A loss, a burnt bridge, a debt or a looming threat."
+      },
+      "inTheLab": {
+        "name": "In the Lab",
+        "summary": "Tinker: install and salvage mods, swap components, roll one."
+      },
+      "portalDiscovery": {
+        "name": "Portal Discovery",
+        "summary": "Dig up rumours of a portal zone between two worlds."
+      }
+    },
+    "Opportunity": {
+      "hotSpot": {
+        "name": "Hot Spot",
+        "summary": "A random world pays +5 crew style this run, if you can get there."
+      },
+      "irony": {
+        "name": "Irony, Maybe?",
+        "summary": "Your hometown briefly becomes a hot spot."
+      },
+      "soloOffer": {
+        "name": "Solo Offer",
+        "summary": "A faction wants one of you. Refuse and displease them, or accept for legacy or 3 components plus a fracture."
+      },
+      "trend": {
+        "name": "Online Trend",
+        "summary": "Post before the trend sours for a mega run bonus, or lose style. Start a danger track."
+      },
+      "contest": {
+        "name": "Contest",
+        "summary": "An exclusive contest: +1 bite, but a shot at a mega prize."
+      },
+      "nameDropped": {
+        "name": "Name-Dropped",
+        "summary": "Someone important mentions you: +5 crew style."
+      },
+      "collab": {
+        "name": "Collab",
+        "summary": "Another crew invites you on a run with a mega prize."
+      },
+      "teamUp": {
+        "name": "Team-Up",
+        "summary": "A deal that helps you and a rival alike."
+      },
+      "rager": {
+        "name": "Rager",
+        "summary": "An invitation to an exclusive party with extras and prizes."
+      },
+      "whoYouKnow": {
+        "name": "Who You Know",
+        "summary": "An introduction that can win a faction's mega favour, if you don't blow it."
+      },
+      "liveAndDirect": {
+        "name": "Live and Direct",
+        "summary": "A run with a big audience: +3 bite, but tricks earn +1 style."
+      },
+      "viral": {
+        "name": "Viral",
+        "summary": "Gain 1d6 crew style and keep rolling if you dare; a 6 busts (three factions displeased, only 5 style)."
+      },
+      "dreamRun": {
+        "name": "Dream Run",
+        "summary": "First at a new spot or a legendary one, with a mega prize."
+      },
+      "swag": {
+        "name": "Swag",
+        "summary": "A sponsor sends freebies: +3 components each."
+      },
+      "oneShot": {
+        "name": "One Shot",
+        "summary": "A pivotal run with a huge prize, but +5 bite."
+      },
+      "vipAccess": {
+        "name": "VIP Access",
+        "summary": "A faction reveals a secret two-way gate. What's the catch?"
+      },
+      "bigInJapan": {
+        "name": "Big in Japan",
+        "summary": "An unexpected crowd loves you (+3). Why?"
+      },
+      "planarEclipse": {
+        "name": "Planar Eclipse",
+        "summary": "A rare phenomenon opens somewhere normally out of reach."
+      }
+    },
+    "Challenge": {
+      "factionChurn": {
+        "name": "Faction Churn",
+        "summary": "A faction changes a lot. How does it affect you?"
+      },
+      "planarTectonics": {
+        "name": "Planar Tectonics",
+        "summary": "Two worlds swap places on the map."
+      },
+      "biasOfTheWeek": {
+        "name": "Bias of the Week",
+        "summary": "One of you is the fan favourite: stay humble for 1 style, or bask for 5 style and a fracture."
+      },
+      "hushHush": {
+        "name": "Hush-Hush",
+        "summary": "A faction's enemy makes a tempting, traitorous offer."
+      },
+      "misunderstood": {
+        "name": "Misunderstood",
+        "summary": "Your crew's brand or reputation is questioned."
+      },
+      "cooperation": {
+        "name": "Cooperation",
+        "summary": "A faction asks a risky favour. Accept or displease them."
+      },
+      "threats": {
+        "name": "Threats",
+        "summary": "A faction comes for you: everyone takes a slam (nope individually)."
+      },
+      "inTheMiddle": {
+        "name": "In the Middle",
+        "summary": "Fans, allies or a sponsor cause trouble. Do you get involved?"
+      },
+      "calledOut": {
+        "name": "Called Out",
+        "summary": "A public challenge to a +3 bite run. Accept or displease two crowds."
+      },
+      "rumours": {
+        "name": "Rumours",
+        "summary": "Everyone invents a rumour about a teammate. Take a fracture until it's sorted."
+      },
+      "impostors": {
+        "name": "Impostors",
+        "summary": "Alternate versions of you show up, sure you're the fakes."
+      },
+      "climateChange": {
+        "name": "Climate Change",
+        "summary": "One brand goes out of fashion for a few runs (GM decides secretly)."
+      },
+      "snitches": {
+        "name": "Snitches",
+        "summary": "An authority talks to your families: everyone's next family beat triggers."
+      },
+      "invasion": {
+        "name": "Invasion",
+        "summary": "Something followed you home. Ignore it or risk getting caught fixing it."
+      },
+      "ghosted": {
+        "name": "Ghosted",
+        "summary": "A faction suddenly turns on you."
+      },
+      "skateStoppers": {
+        "name": "Skate Stoppers",
+        "summary": "An authority starts shutting down thin zones."
+      },
+      "hunted": {
+        "name": "Hunted",
+        "summary": "Something is after you: +3 bite, no prize, just survive."
+      },
+      "smearTactics": {
+        "name": "Smear Tactics",
+        "summary": "A smear campaign: −1 with three factions, two friendly ones turn unstable."
+      }
     }
   }
 }

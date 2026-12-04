@@ -21,6 +21,8 @@ import * as gm from "./rules/gm.mjs";
 import * as phases from "./apps/phases.mjs";
 import * as tracks from "./apps/tracks.mjs";
 import GmHud from "./apps/gm-hud.mjs";
+import * as beats from "./apps/beats.mjs";
+import * as beatRules from "./rules/beats.mjs";
 import * as constants from "./rules/constants.mjs";
 
 const { SYSTEM_ID } = constants;
@@ -29,7 +31,7 @@ Hooks.once("init", () => {
   console.log(`${SYSTEM_ID} | Initializing`);
 
   game.blastingforges = {
-    rules, constants, traits, devices, lab, gm, phases, tracks, hud: null,
+    rules, constants, traits, devices, lab, gm, phases, tracks, beats, beatRules, hud: null,
     createActionCard, createDisasterCard, requestDisasterRolls,
     openTraitPicker, resetTraitUses, traitItemData
   };

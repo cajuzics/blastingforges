@@ -5,6 +5,8 @@ import * as Lab from "../apps/lab.mjs";
 import * as CrewUI from "../apps/crew.mjs";
 import { SYSTEM_ID, PERSONALITIES, BRANDS, FACTION_KINDS, COMPONENT_TYPES } from "../rules/constants.mjs";
 import { PHASE_TABS } from "../rules/gm.mjs";
+import * as Beats from "../apps/beats.mjs";
+import { BEATS, BEAT_GROUPS, ARC_GROUPS, beatsFor, canBuyBeat, isOneTime } from "../rules/beats.mjs";
 
 const T = path => `systems/${SYSTEM_ID}/templates/actor/${path}`;
 
@@ -34,13 +36,17 @@ export default class CharacterSheet extends BlastingActorSheet {
       rollComponent: CharacterSheet.#onRollComponent,
       exchangeComponents: CharacterSheet.#onExchange,
       addGear: CharacterSheet.#onAddGear,
-      contributeStyle: CharacterSheet.#onContributeStyle
+      contributeStyle: CharacterSheet.#onContributeStyle,
+      buyBeat: function (event, target) { return Beats.buyBeat(this.document, target.dataset.beat); },
+      forgetBeat: function (event, target) { return Beats.forgetBeat(this.document, target.dataset.beat); },
+      rollEpilogue: function () { return Beats.rollEpilogue(this.document); }
     }
   };
 
   static #onAddSignature() { return Lab.openSignaturePicker(this.document); }
   static #onLabBeat() { return Lab.labBeat(this.document); }
-  static #onRollComponent() { return Lab.rollComponent(this.document); }
+  /** Extra component roll outside the beat: GM only (rewards like Swag, fixes). */
+  static #onRollComponent() { if (game.user.isGM) return Lab.rollComponent(this.document); }
   static #onExchange() { return Lab.exchange(this.document); }
   static #onAddGear() { return Lab.openGearPicker(this.document); }
   static #onContributeStyle() { return CrewUI.contributeStyle(this.document); }
@@ -170,6 +176,7 @@ export default class CharacterSheet extends BlastingActorSheet {
       ),
       crew: crew ? this.#prepareCrew(crew) : null,
       lab: this.#prepareLab(actor),
+      beats: this.#prepareBeats(actor),
       items: {
         traits: actor.items.filter(i => i.type === "trait").map(i => this.#prepareTrait(i, system.personality)),
         signatures: actor.items.filter(i => i.type === "signature"),
@@ -206,6 +213,42 @@ export default class CharacterSheet extends BlastingActorSheet {
       uses: s.usesMax ? Array.fromRange(s.usesMax, 1).map(n => ({ n, available: n <= s.usesLeft })) : null,
       allSpent: s.usesMax > 0 && s.usesLeft <= 0,
       canUse: s.mode === "sheet" && s.usesLeft > 0
+    };
+  }
+
+  /** The beat shop on the Growth tab: grouped beats with price, effects and why one can't be bought. */
+  #prepareBeats(actor) {
+    const state = Beats.beatState(actor);
+    const unlocked = Beats.canBuyBeatsNow();
+    const groups = beatsFor(state.personality);
+    return {
+      unlocked,
+      isGM: game.user.isGM,
+      groups: BEAT_GROUPS.filter(g => groups[g].length).map(g => ({
+        id: g,
+        label: g === "personality" && state.personality
+          ? game.i18n.format("BLASTING.BeatUI.group.personalityOf", { name: game.i18n.localize(`BLASTING.Personality.${state.personality}.name`) })
+          : `BLASTING.BeatUI.group.${g}`,
+        isArc: ARC_GROUPS.includes(g),
+        arcDone: state.arcsThisDowntime.includes(g),
+        beats: groups[g].map(key => {
+          const b = BEATS[key];
+          const check = canBuyBeat(key, state);
+          const bought = isOneTime(key) && state.bought.includes(key);
+          return {
+            key,
+            name: `BLASTING.Beat.${key}.name`,
+            summary: `BLASTING.Beat.${key}.summary`,
+            cost: b.cost,
+            isStyle: b.currency === "style",
+            chips: Beats.effectChips(b.effects),
+            alts: (b.or ?? []).map(alt => Beats.effectChips(alt).map(c => c.text).join(", ")),
+            bought,
+            canBuy: unlocked && check.ok,
+            reason: check.ok ? (unlocked ? "" : "BLASTING.BeatUI.lockedByPhase") : `BLASTING.BeatUI.reason.${check.reason}`
+          };
+        })
+      }))
     };
   }
 

@@ -8,6 +8,7 @@ import {
   canInstall, turboSplits, canTinker, isKitbashed
 } from "../rules/devices.mjs";
 import { applyEffects } from "../chat/effects.mjs";
+import { phaseAllows } from "../rules/gm.mjs";
 
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
 const L = key => game.i18n.localize(key);
@@ -251,7 +252,8 @@ export async function rollComponent(actor, { allowReroll = traitKeys(actor).incl
         continue;
       }
     }
-    const component = r.component ?? await chooseComponent(L("BLASTING.Lab.chooseComponent"));
+    // 5 = choose, 6 = choose and roll again.
+    const component = r.component ?? await chooseComponent(F("BLASTING.Lab.chooseRolled", { n: roll.total }));
     if (component) gained.push(component);
     again = r.rollAgain;
   }
@@ -280,6 +282,11 @@ export async function exchange(actor) {
  * Installing, uninstalling and exchanging stay available on the Lab tab.
  */
 export async function labBeat(actor) {
+  // In the Lab is a downtime beat: under the phase lock it waits for downtime (the GM is never locked).
+  if (!game.user.isGM && !phaseAllows("beats", {
+    lockByPhase: game.settings.get(SYSTEM_ID, "lockByPhase"),
+    phase: game.settings.get(SYSTEM_ID, "phase")
+  })) return ui.notifications.warn("BLASTING.BeatUI.lockedByPhase", { localize: true });
   if (actor.system.style.value < 1) return ui.notifications.warn("BLASTING.Lab.noStyle", { localize: true });
   const ok = await Dialog().confirm({
     window: { title: L("BLASTING.Lab.beat") },

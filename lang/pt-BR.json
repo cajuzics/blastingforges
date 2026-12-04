@@ -349,7 +349,8 @@
       "mod": "mod",
       "perk": "vantagem",
       "fracture": "rachadura",
-      "contribution": "contribuição"
+      "contribution": "contribuição",
+      "beat": "batida"
     },
     "Dare": {
       "noGain": "— Ousadia: ganho —",
@@ -1103,7 +1104,9 @@
       "singleUse": "uso único",
       "specialGear": "Equipamento especial",
       "nopeTag": "nem! {kind}: 1 encrenca",
-      "used": "Usado"
+      "used": "Usado",
+      "chooseRolled": "Você tirou {n}: escolha um componente.",
+      "rollComponentHint": "Componente aleatório extra, fora da batida No Laboratório (só MJ: recompensas, correções)."
     },
     "SlamKind": {
       "physical": "físico",
@@ -1341,6 +1344,442 @@
       "end": "Encerrar perseguição",
       "escaped": "Escaparam!",
       "caught": "Pegos!"
+    },
+    "BeatUI": {
+      "title": "Batidas",
+      "hint": "Gaste estilo ou encrenca em momentos que movem a história. Batidas de encrenca podem sempre ser compradas; sua encrenca só zera.",
+      "buy": "Comprar",
+      "bought": "Comprada",
+      "forget": "Desfazer (MJ): permite comprar de novo",
+      "choose": "Escolha um",
+      "or": "ou",
+      "pickOne": "Escolham uma das duas (a mesa decide).",
+      "lockedByPhase": "Batidas são compradas no intervalo (trava de fase ligada).",
+      "needStyle": "Você precisa de {n} de estilo.",
+      "shortTrouble": "Você só tem {n} de encrenca; ela zera.",
+      "arcNote": "uma por intervalo, em ordem",
+      "arcDone": "já avançou neste intervalo",
+      "clearedTrouble": "{n} de encrenca limpa",
+      "teammatePicked": "Da turma: {name}",
+      "noCrewFracture": "Sem turma vinculada: a fratura não foi registrada.",
+      "noCrewStyle": "Sem turma vinculada: o estilo de turma não foi registrado.",
+      "slamTitle": "Novo capote",
+      "slamHint": "Escreva o capote de {beat}.",
+      "group": {
+        "trait": "Batidas de traço",
+        "family": "Arco da família",
+        "angst": "Arco da angústia",
+        "personality": "Arco da personalidade",
+        "personalityOf": "Arco de {name}",
+        "crew": "Batidas da turma",
+        "other": "Outras batidas"
+      },
+      "reason": {
+        "unknown": "Batida desconhecida",
+        "personality": "Batida de outra personalidade",
+        "bought": "Já comprada",
+        "order": "Compre antes as batidas anteriores deste arco",
+        "arcThisDowntime": "Este arco já avançou neste intervalo",
+        "style": "Estilo insuficiente"
+      },
+      "effect": {
+        "trait": "traço",
+        "legacy": "legado",
+        "doom": "desgraça",
+        "slam": "capote",
+        "fracture": "fratura",
+        "crewStyle": "estilo de turma",
+        "clearTrouble": "encrenca",
+        "teammate": "Escolha alguém da turma"
+      },
+      "roll": {
+        "opportunity": "Rolar oportunidade",
+        "challenge": "Rolar desafio",
+        "portal": "Rolagem de Descoberta de Portal"
+      }
+    },
+    "Portal": {
+      "kind": {
+        "oneWayA": "Sentido único para A",
+        "oneWayB": "Sentido único para B",
+        "twoWay": "Duas vias"
+      },
+      "but": "mas é",
+      "catch": {
+        "hardToFind": "difícil de localizar",
+        "factionSecret": "um segredo de facção",
+        "guarded": "bloqueada ou vigiada",
+        "dangerous": "muito perigosa",
+        "sporadic": "aberta só de vez em quando",
+        "tooThick": "densa demais para tecnologia básica"
+      },
+      "hint": "A é o mundo escolhido, B um mundo que faz fronteira com ele."
+    },
+    "Epilogue": {
+      "heading": "Epílogo",
+      "hint": "No fim da temporada: 1d6 a cada 2 de desgraça para o ponto baixo, 1d6 a cada 2 de legado para o ponto alto. Termine num ponto alto.",
+      "roll": "Rolar meu epílogo",
+      "title": "Epílogo: {name}",
+      "dice": "{doom} de desgraça → {low}d6 · {legacy} de legado → {high}d6",
+      "low": "Ponto baixo",
+      "high": "Ponto alto",
+      "noLow": "Nenhum ponto baixo que valha contar.",
+      "montage": "Descreva o que acontece numa montagem, terminando no ponto alto.",
+      "season": "Epílogo da temporada",
+      "seasonConfirm": "Rolar o epílogo de todos os personagens de jogador e postar as perguntas da turma?",
+      "crewTitle": "Epílogo da turma",
+      "finalSay": "Palavra final: {who}",
+      "band": {
+        "low": {
+          "six": "Algo pesado que fica com você: uma lesão duradoura, uma amizade perdida, um caminho sem saída.",
+          "mid": "Uma fase difícil: um revés, uma rotina chata, algo terminando.",
+          "low": "Uma pequena bagunça: um mico, uma ponta solta, uma nuvem no horizonte."
+        },
+        "high": {
+          "six": "Você consegue o que mais queria: o sonho, os amigos, a alegria.",
+          "mid": "Progresso: amigos novos, amigos antigos, reconstruir, continuar.",
+          "low": "Uma faísca: uma porta aberta, uma memória querida, algo que ninguém tira de você."
+        }
+      },
+      "crew": {
+        "epicStory": "Qual história épica todo mundo conta sobre vocês?",
+        "perfectMemory": "Qual memória perfeita nenhum de vocês vai esquecer?",
+        "contribution": "O que a turma deu para o slugblasting?",
+        "together": "A turma dura? Que parte do legado dela permanece?",
+        "hangOut": "Vocês ainda se encontram? Quando foi a última vez que estavam todos juntos?"
+      }
+    },
+    "Beat": {
+      "originStory": {
+        "name": "Origem Dramática",
+        "summary": "Um flashback de um momento que te definiu."
+      },
+      "sharpened": {
+        "name": "No Pique",
+        "summary": "Alguém da turma te inspira ou mostra algo sobre você."
+      },
+      "troubleAtHome": {
+        "name": "Problemas em Casa",
+        "summary": "Sua família desaprova. Alguém da turma percebe.",
+        "slamIdea": "distraído, preocupado"
+      },
+      "finalWarning": {
+        "name": "Aviso Final",
+        "summary": "Uma discussão, castigo ou ultimato em casa."
+      },
+      "lastStraw": {
+        "name": "A Gota d’Água",
+        "summary": "Guerra total em casa, com palavras que ninguém queria ter dito.",
+        "slamIdea": "de castigo, perdeu um dispositivo"
+      },
+      "redemption": {
+        "name": "Redenção",
+        "summary": "Alguém dá o primeiro passo para o perdão. O que mudou?"
+      },
+      "angst": {
+        "name": "Angústia",
+        "summary": "Você tem problemas. Como eles aparecem? Alguém da turma percebe.",
+        "slamIdea": "bravo, com ciúme, pra baixo"
+      },
+      "struggling": {
+        "name": "Em Crise",
+        "summary": "Seus problemas pioram e você lida mal com eles."
+      },
+      "darkness": {
+        "name": "Buraco",
+        "summary": "Você não está bem, e isso machuca a turma."
+      },
+      "catharsis": {
+        "name": "Catarse",
+        "summary": "Alguém te ajuda a atravessar. O que você vai mudar?"
+      },
+      "grinding": {
+        "name": "Dando o Sangue",
+        "summary": "Uma cena de esforço, preparo e de cair e levantar."
+      },
+      "aGoal": {
+        "name": "Um Objetivo",
+        "summary": "Uma montagem trabalhando por algo em que ninguém acredita.",
+        "slamIdea": "cansado, cheio de bolhas"
+      },
+      "setbacks": {
+        "name": "Contratempos",
+        "summary": "Fica mais difícil e o objetivo parece longe, mas você insiste.",
+        "slamIdea": "frustrado, dolorido"
+      },
+      "quitting": {
+        "name": "Desistir",
+        "summary": "O momento em que você desiste. Quem você decepcionou?"
+      },
+      "perseverance": {
+        "name": "Perseverança",
+        "summary": "Você se levanta, como sempre. Quem acreditou em você?"
+      },
+      "swagger": {
+        "name": "Marra",
+        "summary": "Provocação, recordes quebrados, vida rápida e barulhenta."
+      },
+      "spotlight": {
+        "name": "Holofote",
+        "summary": "Você é descoberto ou premiado, e não tem nada de humilde nisso."
+      },
+      "starPower": {
+        "name": "Poder de Estrela",
+        "summary": "Mais atenção, mais ofertas. Está subindo à cabeça."
+      },
+      "goingSolo": {
+        "name": "Carreira Solo",
+        "summary": "Você escolhe a si mesmo em vez da turma, e isso te corrói.",
+        "slamIdea": "culpa, raiva"
+      },
+      "theIInTeam": {
+        "name": "O Eu em Turma",
+        "summary": "Você abre mão do seu brilho para salvar a turma."
+      },
+      "research": {
+        "name": "Pesquisa",
+        "summary": "Explorar, analisar, planejar rotas, testar algo novo."
+      },
+      "inspiration": {
+        "name": "Inspiração",
+        "summary": "Uma grande ideia te pega. Alguém da turma estava lá."
+      },
+      "results": {
+        "name": "Resultados",
+        "summary": "A ideia promete. Alguém da turma vê o teste."
+      },
+      "unintendedConsequences": {
+        "name": "Consequências Não Intencionais",
+        "summary": "A ideia dá errado ou cai nas mãos erradas."
+      },
+      "fullRealization": {
+        "name": "Realização Completa",
+        "summary": "Tudo se encaixa. Quem te ajudou a enxergar?"
+      },
+      "devotion": {
+        "name": "Devoção",
+        "summary": "Mostre o que importa para você, e o quanto."
+      },
+      "dalliance": {
+        "name": "Aventura",
+        "summary": "Começa um relacionamento especial."
+      },
+      "catchingFeelings": {
+        "name": "Desenvolvendo Sentimentos",
+        "summary": "Floresce e complica. Quem da turma desaprova?"
+      },
+      "usOrThem": {
+        "name": "Nós ou Eles",
+        "summary": "Um conflito ou término confuso machuca você e a turma."
+      },
+      "loveConquersAll": {
+        "name": "O Amor Conquista Tudo",
+        "summary": "Você conserta as coisas e os laços ficam mais fortes."
+      },
+      "justVibin": {
+        "name": "Curtindo a Vibe",
+        "summary": "Você sendo você, sem preocupação."
+      },
+      "caughtInAPlot": {
+        "name": "Envolvido numa Trama",
+        "summary": "Você ouve algo que não devia ou é confundido com alguém."
+      },
+      "serendipity": {
+        "name": "Serendipidade",
+        "summary": "Sua sorte boba continua rendendo, e complicando."
+      },
+      "inTooDeep": {
+        "name": "Foi Fundo Demais",
+        "summary": "Você é descoberto e está muito enrolado. Alguém da turma percebe."
+      },
+      "somehowWorksOut": {
+        "name": "Não É Que Deu Certo?",
+        "summary": "Você cai de pé, como de costume."
+      },
+      "opportunity": {
+        "name": "Oportunidade",
+        "summary": "Algo grandioso acontece com a turma."
+      },
+      "challenge": {
+        "name": "Desafio",
+        "summary": "Algo nada grandioso acontece com a turma."
+      },
+      "fight": {
+        "name": "Briga",
+        "summary": "Uma discussão ou traição dentro da turma."
+      },
+      "makeUp": {
+        "name": "Faça as Pazes",
+        "summary": "Um pedido de desculpas de verdade e uma conversa em que vocês se escutam."
+      },
+      "beingGood": {
+        "name": "Se Comportar",
+        "summary": "Tarefas, dever de casa, chegar na hora. Se esforçar de verdade."
+      },
+      "youEarnedIt": {
+        "name": "Você Mereceu",
+        "summary": "Um troféu, uma manobra com seu nome, um momento para guardar."
+      },
+      "takeAnL": {
+        "name": "Ir de Base",
+        "summary": "Uma perda, uma ponte queimada, uma dívida ou uma ameaça no horizonte."
+      },
+      "inTheLab": {
+        "name": "No Laboratório",
+        "summary": "Fuçar: instalar e desmontar mods, trocar componentes, rolar um."
+      },
+      "portalDiscovery": {
+        "name": "Descoberta de Portal",
+        "summary": "Descobrir pistas de uma zona de portal entre dois mundos."
+      }
+    },
+    "Opportunity": {
+      "hotSpot": {
+        "name": "Pico Fervendo",
+        "summary": "Um mundo aleatório paga +5 de estilo de turma neste rolé, se vocês chegarem lá."
+      },
+      "irony": {
+        "name": "Ironia, Talvez?",
+        "summary": "Sua cidade vira, por pouco tempo, um pico badalado."
+      },
+      "soloOffer": {
+        "name": "Oferta Única",
+        "summary": "Uma facção quer um de vocês. Recusem e desagradem, ou aceitem por legado ou 3 componentes, mais uma fratura."
+      },
+      "trend": {
+        "name": "Trend Online",
+        "summary": "Postem antes da trend azedar para um mega bônus, ou percam estilo. Comece uma trilha de perigo."
+      },
+      "contest": {
+        "name": "Eventão",
+        "summary": "Um evento exclusivo: +1 de virada, mas chance de mega prêmio."
+      },
+      "nameDropped": {
+        "name": "Lançou o Nome",
+        "summary": "Alguém importante cita vocês: +5 de estilo de turma."
+      },
+      "collab": {
+        "name": "Collab",
+        "summary": "Outra turma chama vocês para um rolé com mega prêmio."
+      },
+      "teamUp": {
+        "name": "Aliança",
+        "summary": "Um acordo que ajuda vocês e um rival."
+      },
+      "rager": {
+        "name": "Festeiro",
+        "summary": "Um convite para uma festa exclusiva com extras e prêmios."
+      },
+      "whoYouKnow": {
+        "name": "Quem Você Conhece",
+        "summary": "Uma apresentação que pode render um mega favor de facção, se não estragarem."
+      },
+      "liveAndDirect": {
+        "name": "Ao Vivo",
+        "summary": "Um rolé com muita audiência: +3 de virada, mas manobras ganham +1 de estilo."
+      },
+      "viral": {
+        "name": "Viral",
+        "summary": "Ganhem 1d6 de estilo de turma e sigam rolando se tiverem coragem; um 6 estoura (três facções desagradadas, só 5 de estilo)."
+      },
+      "dreamRun": {
+        "name": "Rolé dos Sonhos",
+        "summary": "Ser o primeiro num pico novo ou lendário, com mega prêmio."
+      },
+      "swag": {
+        "name": "Mimos",
+        "summary": "Um patrocinador manda brindes: +3 componentes para cada um."
+      },
+      "oneShot": {
+        "name": "Chance Única",
+        "summary": "Um rolé decisivo com prêmio enorme, mas +5 de virada."
+      },
+      "vipAccess": {
+        "name": "Acesso VIP",
+        "summary": "Uma facção revela um portal secreto de ida e volta. Qual é a pegadinha?"
+      },
+      "bigInJapan": {
+        "name": "Famoso no Japão",
+        "summary": "Um público inesperado ama vocês (+3). Por quê?"
+      },
+      "planarEclipse": {
+        "name": "Eclipse Planar",
+        "summary": "Um fenômeno raro abre caminho para um lugar normalmente inacessível."
+      }
+    },
+    "Challenge": {
+      "factionChurn": {
+        "name": "Esquenta na Facção",
+        "summary": "Uma facção muda muito. Como isso afeta vocês?"
+      },
+      "planarTectonics": {
+        "name": "Tectonismo Planar",
+        "summary": "Dois mundos trocam de lugar no mapa."
+      },
+      "biasOfTheWeek": {
+        "name": "Favorito da Semana",
+        "summary": "Um de vocês é o favorito: seja humilde por 1 de estilo, ou brilhe por 5 de estilo e uma fratura."
+      },
+      "hushHush": {
+        "name": "Bico Calado",
+        "summary": "O inimigo de uma facção faz uma oferta tentadora e traiçoeira."
+      },
+      "misunderstood": {
+        "name": "Mal-entendido",
+        "summary": "A marca ou reputação da turma é questionada."
+      },
+      "cooperation": {
+        "name": "Cooperação",
+        "summary": "Uma facção pede um favor arriscado. Aceitem ou desagradem."
+      },
+      "threats": {
+        "name": "Ameaças",
+        "summary": "Uma facção vem atrás de vocês: todos levam um capote (cada um pode dar “nem!”)."
+      },
+      "inTheMiddle": {
+        "name": "No Meio",
+        "summary": "Fãs, aliados ou um patrocinador arrumam confusão. Vocês se metem?"
+      },
+      "calledOut": {
+        "name": "Cobrado",
+        "summary": "Um desafio público para um rolé de +3 de virada. Aceitem ou desagradem duas galeras."
+      },
+      "rumours": {
+        "name": "Rumores",
+        "summary": "Cada um inventa um boato sobre alguém da turma. Uma fratura até resolverem."
+      },
+      "impostors": {
+        "name": "Impostores",
+        "summary": "Versões alternativas de vocês aparecem, certas de que vocês são os falsos."
+      },
+      "climateChange": {
+        "name": "Virada de Tempo",
+        "summary": "Uma marca sai de moda por alguns rolés (o MJ decide em segredo)."
+      },
+      "snitches": {
+        "name": "Dedos-Duros",
+        "summary": "Uma autoridade fala com suas famílias: a próxima batida de família de todos dispara."
+      },
+      "invasion": {
+        "name": "Invasão",
+        "summary": "Algo seguiu vocês até em casa. Ignorem ou arrisquem se complicar consertando."
+      },
+      "ghosted": {
+        "name": "Virou as Costas",
+        "summary": "Uma facção de repente se volta contra vocês."
+      },
+      "skateStoppers": {
+        "name": "Arquitetura Hostil",
+        "summary": "Uma autoridade começa a fechar zonas tênues."
+      },
+      "hunted": {
+        "name": "Caçado",
+        "summary": "Algo está atrás de vocês: +3 de virada, sem prêmio, só sobreviver."
+      },
+      "smearTactics": {
+        "name": "Sujando seu Nome",
+        "summary": "Uma campanha difamatória: −1 com três facções, duas amigas ficam instáveis."
+      }
     }
   }
 }

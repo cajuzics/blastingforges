@@ -16,7 +16,7 @@ export const TRAITS = Object.freeze({
   // The Grit
   patient: { personality: "grit", mode: "card" },
   sacrificeBody: { personality: "grit", mode: "card" },
-  diligent: { personality: "grit", mode: "auto", later: "downtime" }, // lab reroll now; Being Good bonus in stage 8
+  diligent: { personality: "grit", mode: "auto" }, // lab reroll + Being Good bonus (rules/beats.mjs)
   walkItOff: { personality: "grit", mode: "auto" },
   skill: { personality: "grit", mode: "talent", specialty: true },
   // The Guts

@@ -7,14 +7,14 @@
       </li>
       {{/each}}
     </ol>
-    <input class="bf-name" type="text" name="name" value="{{document.name}}" placeholder="{{localize 'Name'}}">
+    <input class="bf-name" type="text" name="name" value="{{document.name}}" placeholder="{{localize 'Name'}}" data-edit-lock>
   </header>
 
   <div class="bf-details">
     {{#each detailKeys as |key|}}
     <label>
       <span>{{localize (concat "BLASTING.Character.FIELDS.details." key ".label")}}</span>
-      <input type="text" name="system.details.{{key}}" value="{{lookup ../system.details key}}">
+      <input type="text" name="system.details.{{key}}" value="{{lookup ../system.details key}}" data-edit-lock>
     </label>
     {{/each}}
   </div>
@@ -50,8 +50,8 @@
           <img src="{{img}}" alt="">
           <strong>{{name}}</strong>
           <span class="bf-trait-mode" data-tooltip="{{#if personalityLabel}}{{localize personalityLabel}}{{/if}}">{{localize modeLabel}}</span>
-          <a data-action="editItem" data-tooltip="BLASTING.Trait.edit"><i class="fa-solid fa-pen"></i></a>
-          <a data-action="deleteItem" data-tooltip="BLASTING.Trait.delete"><i class="fa-solid fa-trash"></i></a>
+          <a class="bf-edit-only" data-action="editItem" data-tooltip="BLASTING.Trait.edit"><i class="fa-solid fa-pen"></i></a>
+          <a class="bf-edit-only" data-action="deleteItem" data-tooltip="BLASTING.Trait.delete"><i class="fa-solid fa-trash"></i></a>
         </header>
         <div class="bf-trait-summary">{{{summary}}}</div>
         {{#if hasSpecialty}}

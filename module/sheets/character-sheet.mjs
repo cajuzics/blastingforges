@@ -282,6 +282,9 @@ export default class CharacterSheet extends BlastingActorSheet {
   /** Beats that come from elsewhere in the book (signature, map): listed apart as quick buys. */
   static EXTRA_BEATS = ["inTheLab", "portalDiscovery"];
 
+  /** A character without a personality is still being made: start unlocked. */
+  _defaultEditMode() { return !this.document.system.personality; }
+
   /** Selected beat category on the Growth tab (kept across renders). */
   _beatTab = null;
 
@@ -358,7 +361,10 @@ export default class CharacterSheet extends BlastingActorSheet {
           secondary: sig.system.secondary,
           nopeLabel: sig.system.nope ? `BLASTING.Lab.nope.${sig.system.nope}` : null,
           freeMod: !sig.system.startingModTaken && !sig.system.secondary,
-          canAddMod: !sig.system.secondary || own.length < 1,
+          canAddMod: (!sig.system.secondary || own.length < 1)
+            && ((!sig.system.startingModTaken && !sig.system.secondary) || Lab.labOpen(actor)),
+          labClosed: (!sig.system.secondary || own.length < 1)
+            && !((!sig.system.startingModTaken && !sig.system.secondary) || Lab.labOpen(actor)),
           mods: own.map(m => ({
             id: m.id, name: m.name, summary: m.system.summary,
             universal: m.system.universal, kitbashed: m.system.kitbashed, spent: m.system.spent,

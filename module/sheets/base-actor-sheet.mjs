@@ -33,6 +33,7 @@ export default class BlastingActorSheet extends HandlebarsApplicationMixin(Actor
       crewFracture: function () { return CrewUI.takeFracture(this._crewActor); },
       crewEndOfRun: function () { return CrewUI.endOfRun(this._crewActor); },
       crewDeletePerk: BlastingActorSheet.#onDeletePerk,
+      toggleEditMode: BlastingActorSheet.#onToggleEditMode,
       crewRemoveMember: function (event, target) { return CrewUI.removeMember(this._crewActor, target.closest("[data-member-uuid]")?.dataset.memberUuid); }
     }
   };
@@ -83,6 +84,55 @@ export default class BlastingActorSheet extends HandlebarsApplicationMixin(Actor
     };
   }
 
+  /* -------------------------------------------- */
+  /*  Edit mode                                   */
+  /* -------------------------------------------- */
+
+  /**
+   * Edit mode (toggle in the window header). Off: fields marked `data-edit-lock` are disabled
+   * and `.bf-edit-only` controls are hidden, so play doesn't change the sheet by accident.
+   */
+  _editMode = null;
+
+  get editMode() {
+    if (this._editMode === null) this._editMode = this._defaultEditMode();
+    return this._editMode;
+  }
+
+  /** Overridden by subclasses (a brand-new character starts unlocked). */
+  _defaultEditMode() { return false; }
+
+  static #onToggleEditMode() {
+    this._editMode = !this.editMode;
+    this.render();
+  }
+
+  async _renderFrame(options) {
+    const frame = await super._renderFrame(options);
+    if (this.isEditable && this.window?.close) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "header-control icon fa-solid fa-pen-to-square bf-edit-toggle";
+      btn.dataset.action = "toggleEditMode";
+      this.window.close.before(btn);
+    }
+    return frame;
+  }
+
+  #applyEditMode() {
+    const on = this.editMode || !this.isEditable;
+    this.element.classList.toggle("bf-edit-off", !on);
+    const btn = this.window?.header?.querySelector(".bf-edit-toggle");
+    if (btn) {
+      btn.classList.toggle("active", this.editMode);
+      btn.setAttribute("aria-pressed", String(this.editMode));
+      const label = game.i18n.localize(this.editMode ? "BLASTING.SheetUI.lock" : "BLASTING.SheetUI.unlock");
+      btn.dataset.tooltip = label;
+      btn.setAttribute("aria-label", label);
+    }
+    if (!on) this.element.querySelectorAll("[data-edit-lock]").forEach(el => { el.disabled = true; });
+  }
+
   /** The document whose arrays/counters a control edits. */
   _targetFor(element) {
     return element.closest("[data-crew-scope]") ? this._crewActor : this.document;
@@ -93,6 +143,7 @@ export default class BlastingActorSheet extends HandlebarsApplicationMixin(Actor
 
   async _onRender(context, options) {
     await super._onRender(context, options);
+    this.#applyEditMode();
     this.element.querySelectorAll("[data-array]").forEach(input => {
       input.addEventListener("change", this.#onArrayChange.bind(this));
     });

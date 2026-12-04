@@ -1117,7 +1117,8 @@
         "rollTip": "Draw 1 component from the four (even odds)",
         "give": "Award",
         "noCharacters": "No player characters found."
-      }
+      },
+      "needLabBeat": "Do the In the Lab beat this downtime to install mods."
     },
     "SlamKind": {
       "physical": "physical",
@@ -1895,6 +1896,11 @@
       "unsuper": "Remove super",
       "remove": "Remove slam",
       "placeholder": "e.g. dizzy, or super dizzy"
+    },
+    "SheetUI": {
+      "editMode": "Edit mode",
+      "unlock": "Unlock sheet editing",
+      "lock": "Lock sheet editing"
     }
   }
 }

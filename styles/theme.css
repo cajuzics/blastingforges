@@ -666,3 +666,10 @@
 .blastingforges .bf-beat-title { text-transform: uppercase; }
 .blastingforges .bf-beat-panel .bf-beat-head { justify-content: flex-start; }
 .blastingforges .bf-beat-panel .bf-beat-name { flex: 0 1 auto; }
+
+/* Edit mode toggle (window header) */
+.blastingforges.bf-edit-off .bf-edit-only { display: none !important; }
+.blastingforges .window-header .bf-edit-toggle { opacity: .55; }
+.blastingforges .window-header .bf-edit-toggle.active { opacity: 1; color: var(--bf-lime); }
+.blastingforges.bf-edit-off [data-edit-lock]:disabled { opacity: 1; cursor: default; border-bottom-color: transparent; }
+.blastingforges.bf-edit-off select[data-edit-lock]:disabled { appearance: none; -webkit-appearance: none; background-image: none; }

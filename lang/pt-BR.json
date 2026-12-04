@@ -1117,7 +1117,8 @@
         "rollTip": "Sortear 1 componente entre os quatro (chance igual)",
         "give": "Premiar",
         "noCharacters": "Nenhum personagem de jogador encontrado."
-      }
+      },
+      "needLabBeat": "Faça a batida No Laboratório neste intervalo para instalar mods."
     },
     "SlamKind": {
       "physical": "físico",
@@ -1895,6 +1896,11 @@
       "unsuper": "Tirar o super",
       "remove": "Remover capote",
       "placeholder": "ex.: zonzo, ou super zonzo"
+    },
+    "SheetUI": {
+      "editMode": "Modo de edição",
+      "unlock": "Ativar edição da ficha",
+      "lock": "Travar edição da ficha"
     }
   }
 }

@@ -139,11 +139,17 @@ function modsOn(actor, signature) {
   return actor.items.filter(i => i.type === "mod" && i.system.installed && i.system.signatureId === signature.id);
 }
 
+/** Installing paid mods needs In the Lab this downtime (the GM is never locked). */
+export function labOpen(actor) {
+  return game.user.isGM || !!actor.system.beats?.labThisDowntime;
+}
+
 export async function openModInstaller(actor, signature) {
   if (!guardTinker(actor)) return;
   const sigKey = signature.system.key;
   const installed = modsOn(actor, signature).map(m => m.system.key);
   const free = !signature.system.startingModTaken && !signature.system.secondary;
+  if (!free && !labOpen(actor)) return ui.notifications.warn("BLASTING.Lab.needLabBeat", { localize: true });
   const comps = actor.system.components;
   const row = k => {
     const m = MODS[k];
@@ -294,7 +300,9 @@ export async function labBeat(actor) {
     rejectClose: false
   });
   if (!ok) return;
-  await actor.update({ "system.style.value": actor.system.style.value - 1 });
+  await actor.update({ "system.style.value": actor.system.style.value - 1, "system.beats.labThisDowntime": true });
+  // Take the player straight to the Lab tab.
+  if (actor.sheet?.rendered) actor.sheet.changeTab("lab", "primary");
   // Once-per-lab defences come back (Ablatine Plates, 3D-Printed Ablatine); single-use ones don't.
   const spent = actor.items.filter(i => i.system.spent && i.system.avoid?.oncePerLab).map(i => ({ _id: i.id, "system.spent": false }));
   if (spent.length) await actor.updateEmbeddedDocuments("Item", spent);

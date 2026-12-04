@@ -49,7 +49,7 @@
       {{#each crew.hype.kick}}<a class="bf-box kick {{#if filled}}filled{{/if}}" data-action="setCounter" data-path="system.hype.kick.value" data-value="{{n}}" data-tooltip="BLASTING.Kick"></a>{{/each}}
     </div>
     <div class="bf-crew-style-value">
-      <input type="number" min="0" {{#if isCrewSheet}}name="system.style.value"{{else}}data-crew-path="system.style.value"{{/if}} value="{{crew.system.style.value}}" {{disabled (not crew.canEdit)}}>
+      <input type="number" min="0" {{#if isCrewSheet}}name="system.style.value"{{else}}data-crew-path="system.style.value"{{/if}} value="{{crew.system.style.value}}" {{disabled (not crew.canEdit)}} data-edit-lock>
       <span class="bf-ico ico-crew-style"></span>
     </div>
     <div class="bf-crew-fame">
@@ -82,7 +82,7 @@
       {{#each crew.perks}}
       <div class="bf-card bf-perk" data-perk-id="{{id}}">
         <header><strong>{{name}}</strong> <span class="bf-perk-tier" data-tooltip="{{tierLabel}}">{{#each tierStars}}<span class="bf-ico ico-fame"></span>{{/each}}</span>
-          {{#if ../crew.canEdit}}<a data-action="crewDeletePerk"><i class="fa-solid fa-trash"></i></a>{{/if}}
+          {{#if ../crew.canEdit}}<a class="bf-edit-only" data-action="crewDeletePerk"><i class="fa-solid fa-trash"></i></a>{{/if}}
         </header>
         <div class="bf-perk-summary">{{{summary}}}</div>
       </div>

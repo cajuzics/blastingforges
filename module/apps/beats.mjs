@@ -193,9 +193,9 @@ export async function forgetBeat(actor, key) {
   await actor.update({ "system.beats.bought": actor.system.beats.bought.filter(k => k !== key) });
 }
 
-/** Start of downtime: arcs can advance again and Diligent's bonus comes back. */
+/** Start of downtime: arcs can advance again, Diligent's bonus comes back, the lab closes until In the Lab. */
 export async function resetDowntime(actor) {
-  await actor.update({ "system.beats.arcsThisDowntime": [], "system.beats.diligentUsed": false });
+  await actor.update({ "system.beats.arcsThisDowntime": [], "system.beats.diligentUsed": false, "system.beats.labThisDowntime": false });
 }
 
 /* -------------------------------------------- */

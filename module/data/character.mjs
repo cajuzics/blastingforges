@@ -54,7 +54,9 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
       beats: new SchemaField({
         bought: new ArrayField(new StringField()),
         arcsThisDowntime: new ArrayField(new StringField()),
-        diligentUsed: new BooleanField({ initial: false })
+        diligentUsed: new BooleanField({ initial: false }),
+        /** Did In the Lab happen this downtime? Installing mods (beyond the free starting one) needs it. */
+        labThisDowntime: new BooleanField({ initial: false })
       }),
       /** Once-per-run uses spent, keyed by trait or ability id. Reset on refresh. */
       perRunUses: new ObjectField(),

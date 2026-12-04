@@ -64,12 +64,12 @@
   </h3>
   {{#each chronicle}}
   <div class="bf-chronicle-row">
-    <select data-array="chronicle" data-index="{{index}}" data-key="kind">
+    <select data-array="chronicle" data-index="{{index}}" data-key="kind" {{#if text}}data-edit-lock{{/if}}>
       <option value="legacy" {{#if isLegacy}}selected{{/if}}>{{localize "BLASTING.Legacy"}}</option>
       <option value="doom" {{#unless isLegacy}}selected{{/unless}}>{{localize "BLASTING.Doom"}}</option>
     </select>
-    <input type="text" data-array="chronicle" data-index="{{index}}" data-key="text" value="{{text}}">
-    <a data-action="arrayRemove" data-array="chronicle" data-index="{{index}}"><i class="fa-solid fa-xmark"></i></a>
+    <input type="text" data-array="chronicle" data-index="{{index}}" data-key="text" value="{{text}}" {{#if text}}data-edit-lock{{/if}}>
+    <a {{#if text}}class="bf-edit-only"{{/if}} data-action="arrayRemove" data-array="chronicle" data-index="{{index}}"><i class="fa-solid fa-xmark"></i></a>
   </div>
   {{else}}
   <p class="bf-empty">{{localize "BLASTING.Empty.chronicle"}}</p>

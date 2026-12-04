@@ -5,7 +5,7 @@
       <label class="bf-component {{key}}" data-tooltip="{{localize (concat "BLASTING.Component." key)}}">
         <span>{{localize (concat "BLASTING.Component." key)}}</span>
         <span class="bf-ico ico-{{key}}"></span>
-        <input type="number" name="system.components.{{key}}" value="{{value}}" min="0">
+        <input type="number" name="system.components.{{key}}" value="{{value}}" min="0" data-edit-lock>
       </label>
       {{/each}}
       <a class="bf-exchange" data-action="exchangeComponents" data-tooltip="BLASTING.Lab.exchange" aria-label="{{localize 'BLASTING.Lab.exchange'}}"><span class="bf-ico ico-exchange"></span></a>
@@ -49,6 +49,7 @@
     <p class="bf-empty">{{localize "BLASTING.Empty.mods"}}</p>
     {{/each}}
     </div>
+    {{#if labClosed}}<p class="bf-hint">{{localize "BLASTING.Lab.needLabBeat"}}</p>{{/if}}
     {{#if canAddMod}}
     <a class="bf-add" data-action="installMod"><i class="fa-solid fa-plus"></i> {{#if freeMod}}{{localize "BLASTING.Lab.pickStartingMod"}}{{else}}{{localize "BLASTING.Lab.install"}}{{/if}}</a>
     {{/if}}

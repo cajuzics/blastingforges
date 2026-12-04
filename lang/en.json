@@ -1268,7 +1268,9 @@
       "removeBrand": "Remove brand",
       "raiseFameShort": "Raise fame",
       "factionName": "Faction",
-      "fameShort": "Fame"
+      "fameShort": "Fame",
+      "perkTier": "Needs fame {tier} ({name})",
+      "raiseFameTip": "Raise fame to {name}: costs {cost} crew style"
     },
     "Phase": {
       "run": "Run",

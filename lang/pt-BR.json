@@ -1268,7 +1268,9 @@
       "removeBrand": "Remover marca",
       "raiseFameShort": "Subir fama",
       "factionName": "Facção",
-      "fameShort": "Fama"
+      "fameShort": "Fama",
+      "perkTier": "Exige fama {tier} ({name})",
+      "raiseFameTip": "Subir fama para {name}: custa {cost} de estilo de turma"
     },
     "Phase": {
       "run": "Rolé",

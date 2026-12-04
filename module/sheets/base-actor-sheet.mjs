@@ -58,6 +58,7 @@ export default class BlastingActorSheet extends HandlebarsApplicationMixin(Actor
         tier,
         label: `BLASTING.FameTier.${tier}`,
         nextCost: s.nextFameCost,
+        raiseTooltip: s.nextFameCost === null ? "" : game.i18n.format("BLASTING.CrewUI.raiseFameTip", { cost: s.nextFameCost, name: game.i18n.localize(`BLASTING.FameTier.${Math.min(tier + 1, FAME_TIERS.length - 1)}`) }),
         canRaise: s.nextFameCost !== null && s.style.value >= s.nextFameCost,
         benefits: FAME_TIERS.slice(1, tier + 1).flatMap(t => t.benefits.map(b => `BLASTING.CrewUI.benefit.${b}`)),
         // Benefits are applied when the tier is reached; the star's tooltip keeps them for reference.
@@ -69,6 +70,8 @@ export default class BlastingActorSheet extends HandlebarsApplicationMixin(Actor
       canAddBrand: s.brands.length < s.brandSlots,
       perks: crew.items.filter(i => i.type === "perk").map(i => ({
         id: i.id, name: i.name, summary: i.system.summary, tier: i.system.tier,
+        tierStars: Array.from({ length: i.system.tier ?? 0 }),
+        tierLabel: game.i18n.format("BLASTING.CrewUI.perkTier", { tier: i.system.tier, name: game.i18n.localize(`BLASTING.FameTier.${i.system.tier}`) }),
         reroll: !!PERKS[i.system.key]?.reroll
       })),
       fracturesFull: s.fractures.length >= s.fractureSlots,

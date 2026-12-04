@@ -6,8 +6,7 @@
  * --bf-font-title, --bf-font-body and --bf-font-label on :root.
  */
 
-@font-face { font-family: "BF Title"; src: url("../fonts/LondrinaSolid-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "BF Title"; src: url("../fonts/LondrinaSolid-Black.ttf") format("truetype"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "BF Title"; src: url("../fonts/ChelseaMarket-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "BF Body"; src: url("../fonts/Montserrat-Variable.ttf") format("truetype"); font-weight: 100 900; font-style: normal; font-display: swap; }
 @font-face { font-family: "BF Body"; src: url("../fonts/Montserrat-Italic-Variable.ttf") format("truetype"); font-weight: 100 900; font-style: italic; font-display: swap; }
 @font-face { font-family: "BF Label"; src: url("../fonts/SpaceMono-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
@@ -236,7 +235,7 @@
 .blastingforges .bf-chronicle a:hover { opacity: 1; text-shadow: none; }
 
 .blastingforges input.bf-name, .blastingforges .bf-name {
-  font-family: var(--bf-font-title); font-weight: 400; font-size: 76px; line-height: .95;
+  font-family: var(--bf-font-title); font-weight: 400; font-size: 64px; line-height: 1;
   letter-spacing: .02em; color: var(--bf-lime); border-bottom: none !important; padding: 0;
 }
 .blastingforges .bf-crew-tag {

@@ -63,6 +63,15 @@ export function registerSettings() {
     onChange: refreshHud("chase")
   });
 
+  /** The multiverse map: known portals, where each character is, GM notes per world (stage 9). */
+  game.settings.register(SYSTEM_ID, "multiverse", {
+    scope: "world",
+    config: false,
+    type: new foundry.data.fields.ObjectField(),
+    default: { portals: [], locations: {}, notes: {} },
+    onChange: () => foundry.applications.instances.get("bf-multiverse")?.render()
+  });
+
   /** Show the GM HUD (phases, tracks, chase) on this client. */
   game.settings.register(SYSTEM_ID, "showHud", {
     name: "BLASTING.Settings.ShowHud.Name",

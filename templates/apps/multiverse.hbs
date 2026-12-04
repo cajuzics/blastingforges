@@ -1,0 +1,100 @@
+<div class="bf-mv">
+  <div class="bf-mv-map">
+    <svg viewBox="40 40 720 610" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <marker id="bf-mv-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" class="bf-mv-arrowhead"/>
+        </marker>
+      </defs>
+      {{#each worlds}}
+      <g class="bf-mv-world haz-{{haz}} {{#if civ}}civ{{/if}} {{#if home}}home{{/if}} {{#if selected}}selected{{/if}} {{#if reachable}}reachable{{/if}} {{#if onRoute}}on-route{{/if}}" data-action="selectWorld" data-world="{{key}}">
+        <polygon points="{{points}}"><title>{{name}}</title></polygon>
+        <text x="{{x}}" y="{{y}}" class="bf-mv-name">{{name}}</text>
+        {{#if haz}}<text x="{{x}}" y="{{y}}" dy="-16" class="bf-mv-haz">HAZ {{haz}}</text>{{/if}}
+        {{#if home}}<text x="{{x}}" y="{{y}}" dy="-16" class="bf-mv-haz home">★</text>{{/if}}
+        {{#each tokens}}
+        <image href="{{img}}" x="{{x}}" y="{{y}}" width="18" height="18" class="bf-mv-token"><title>{{name}}</title></image>
+        {{/each}}
+      </g>
+      {{/each}}
+      {{#each portals}}
+      <g class="bf-mv-portal {{#if twoWay}}two-way{{/if}} {{#if onRoute}}on-route{{/if}} {{#if unusable}}unusable{{/if}}">
+        <line x1="{{x1}}" y1="{{y1}}" x2="{{x2}}" y2="{{y2}}" marker-end="url(#bf-mv-arrow)" {{#if twoWay}}marker-start="url(#bf-mv-arrow)"{{/if}}/>
+        {{#if number}}<circle cx="{{bx}}" cy="{{by}}" r="8"/><text x="{{bx}}" y="{{by}}" dy="4" class="bf-mv-badge">{{number}}</text>{{/if}}
+      </g>
+      {{/each}}
+    </svg>
+    <p class="bf-mv-legend">
+      <span><i class="fa-solid fa-arrow-right"></i> {{localize "BLASTING.Map.oneWay"}}</span>
+      <span><i class="fa-solid fa-arrows-left-right"></i> {{localize "BLASTING.Map.twoWay"}}</span>
+      <span class="bf-mv-key reachable"></span> {{localize "BLASTING.Map.reachable"}}
+      <span class="bf-mv-key route"></span> {{localize "BLASTING.Map.route"}}
+    </p>
+  </div>
+
+  <aside class="bf-mv-panel">
+    <h2>{{selected.name}}</h2>
+    <p class="bf-mv-tags">
+      {{#if selected.home}}<span class="bf-chip">{{localize "BLASTING.Map.home"}}</span>{{/if}}
+      {{#if selected.civ}}<span class="bf-chip">{{localize "BLASTING.Map.civ"}}</span>{{/if}}
+      <span class="bf-chip haz-{{selected.haz}}">HAZ {{selected.haz}}</span>
+      {{#if selected.faithy}}<span class="bf-chip warn" data-tooltip="{{localize 'BLASTING.Map.faithyHint'}}">{{localize "BLASTING.Map.faithy"}}</span>{{/if}}
+    </p>
+    <p class="bf-hint">{{selected.summary}}</p>
+    {{#if selected.needed.length}}
+    <p>{{localize "BLASTING.Map.needs"}}: <strong>{{#each selected.needed}}{{this}}{{/each}}</strong>
+      {{#if selected.missing.length}}<br><span class="bf-warning"><i class="fa-solid fa-triangle-exclamation"></i> {{localize "BLASTING.Map.missing"}}{{#if selected.crewName}} ({{selected.crewName}}){{/if}}</span>{{/if}}
+    </p>
+    {{/if}}
+    <p><small>{{localize "BLASTING.Map.borders"}}: {{#each selected.neighbours}}<a data-action="selectWorld" data-world="{{key}}">{{name}}</a>{{#unless @last}}, {{/unless}}{{/each}}</small></p>
+
+    <h3>{{localize "BLASTING.Map.here"}}</h3>
+    {{#each selected.people}}
+    <div class="bf-mv-person"><img src="{{img}}" alt=""> {{name}} {{#if canMove}}<a data-action="clearLocation" data-id="{{id}}" data-tooltip="{{localize 'BLASTING.Map.clearLocation'}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}</div>
+    {{else}}<p class="bf-empty">{{localize "BLASTING.Map.nobody"}}</p>{{/each}}
+    {{#if movers.length}}
+    <div class="bf-mv-move">
+      <select name="mover">{{#each movers}}<option value="{{id}}" {{#if isMine}}selected{{/if}}>{{name}}</option>{{/each}}</select>
+      <button type="button" data-action="moveHere"><i class="fa-solid fa-location-dot"></i> {{localize "BLASTING.Map.moveHere"}}</button>
+    </div>
+    {{/if}}
+
+    <h3>{{localize "BLASTING.Map.portals"}}</h3>
+    {{#each selected.portals}}
+    <div class="bf-mv-portal-row {{#if unusable}}unusable{{/if}}">
+      <span>{{label}}{{#if catchLabel}} <small>· {{catchLabel}}</small>{{/if}}</span>
+      {{#if @root.isGM}}
+      <a data-action="togglePortal" data-id="{{id}}" data-tooltip="{{localize 'BLASTING.Map.toggleWay'}}"><i class="fa-solid fa-arrows-left-right"></i></a>
+      <a data-action="removePortal" data-id="{{id}}" data-tooltip="{{localize 'BLASTING.Map.removePortal'}}"><i class="fa-solid fa-trash"></i></a>
+      {{/if}}
+    </div>
+    {{else}}<p class="bf-empty">{{localize "BLASTING.Map.noPortals"}}</p>{{/each}}
+    <div class="bf-mv-addportal">
+      <select name="portalDir">
+        <option value="out">{{localize "BLASTING.Map.dirOut"}}</option>
+        <option value="in">{{localize "BLASTING.Map.dirIn"}}</option>
+        <option value="two">{{localize "BLASTING.Map.twoWay"}}</option>
+      </select>
+      <select name="portalTo">{{#each selected.neighbours}}<option value="{{key}}">{{name}}</option>{{/each}}</select>
+      <select name="portalCatch">
+        <option value="">{{localize "BLASTING.Map.noCatch"}}</option>
+        {{#each catches}}<option value="{{key}}">{{label}}</option>{{/each}}
+      </select>
+      <button type="button" data-action="addPortal"><i class="fa-solid fa-plus"></i> {{localize "BLASTING.Map.addPortal"}}</button>
+    </div>
+
+    <h3>{{localize "BLASTING.Map.routeTitle"}}</h3>
+    <div class="bf-mv-route">
+      <select name="routeFrom"><option value="">{{localize "BLASTING.Map.from"}}</option>{{#each worldOptions}}<option value="{{key}}" {{#if (eq key @root.route.from)}}selected{{/if}}>{{name}}</option>{{/each}}</select>
+      <select name="routeTo"><option value="">{{localize "BLASTING.Map.to"}}</option>{{#each worldOptions}}<option value="{{key}}" {{#if (eq key @root.route.to)}}selected{{/if}}>{{name}}</option>{{/each}}</select>
+      {{#if route.from}}<a data-action="clearRoute"><i class="fa-solid fa-xmark"></i></a>{{/if}}
+    </div>
+    {{#if route.found}}<p class="bf-mv-steps">{{route.steps}}</p>{{/if}}
+    {{#if noRoute}}<p class="bf-warning">{{localize "BLASTING.Map.noRoute"}}</p>{{/if}}
+
+    {{#if isGM}}
+    <h3>{{localize "BLASTING.Map.notes"}}</h3>
+    <textarea name="note" rows="4" placeholder="{{localize 'BLASTING.Map.notesHint'}}">{{selected.note}}</textarea>
+    {{/if}}
+  </aside>
+</div>

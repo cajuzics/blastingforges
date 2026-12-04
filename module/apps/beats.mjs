@@ -8,6 +8,7 @@ import { phaseAllows } from "../rules/gm.mjs";
 import { applyEffects } from "../chat/effects.mjs";
 import { openTraitPicker } from "./traits.mjs";
 import { labBeat } from "./lab.mjs";
+import { addDiscoveredPortal, borderPairOptions, worldName } from "./multiverse.mjs";
 
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
 const L = key => game.i18n.localize(key);
@@ -225,19 +226,37 @@ export async function rollEvent(kind, crew) {
 }
 
 export async function rollPortal() {
+  // Pick world A and a world B that borders it; the discovered portal goes straight onto the map.
+  const pair = await Dialog().prompt({
+    window: { title: L("BLASTING.BeatUI.roll.portal") },
+    content: `<p class="bf-hint">${esc(L("BLASTING.Portal.pick"))}</p>
+      <select name="pair"><option value="">${esc(L("BLASTING.Portal.later"))}</option>${borderPairOptions()}</select>`,
+    ok: { label: L("BLASTING.CrewUI.confirm"), callback: (event, button) => button.form.elements.pair.value },
+    rejectClose: false
+  });
+  const [worldA, worldB] = (pair || "").split("|");
   const a = await roll("1d6");
   const kind = B.PORTAL_KINDS[a.total];
-  let text = L(`BLASTING.Portal.kind.${kind.key}`);
+  let catchKey = "";
   let detail = `${a.total}`;
   if (kind.but) {
     const b = await roll("1d6");
-    text += ` ${L("BLASTING.Portal.but")} ${L(`BLASTING.Portal.catch.${B.PORTAL_CATCHES[b.total]}`)}`;
+    catchKey = B.PORTAL_CATCHES[b.total];
     detail += ` · ${b.total}`;
+  }
+  const named = k => L(`BLASTING.Portal.kind.${k}`).replace(/\bA\b/, worldA ? worldName(worldA) : "A").replace(/\bB\b/, worldB ? worldName(worldB) : "B");
+  let text = named(kind.key);
+  if (catchKey) text += ` ${L("BLASTING.Portal.but")} ${L(`BLASTING.Portal.catch.${catchKey}`)}`;
+  let placed = "";
+  if (worldA && worldB) {
+    const portal = await addDiscoveredPortal(worldA, worldB, kind.key, catchKey);
+    if (portal) placed = `<p><i class="fa-solid fa-map"></i> ${esc(F("BLASTING.Portal.added", { from: worldName(portal.from), to: worldName(portal.to) }))}</p>`;
   }
   return `<div class="bf-event">
     <p class="bf-card-label">${esc(L("BLASTING.BeatUI.roll.portal"))}: ${detail}</p>
     <p><strong>${esc(text)}</strong></p>
-    <p class="bf-hint">${esc(L("BLASTING.Portal.hint"))}</p>
+    ${worldA ? "" : `<p class="bf-hint">${esc(L("BLASTING.Portal.hint"))}</p>`}
+    ${placed}
   </div>`;
 }
 

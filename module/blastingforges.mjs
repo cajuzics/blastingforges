@@ -23,6 +23,8 @@ import * as tracks from "./apps/tracks.mjs";
 import GmHud from "./apps/gm-hud.mjs";
 import * as beats from "./apps/beats.mjs";
 import * as beatRules from "./rules/beats.mjs";
+import * as multiverse from "./rules/multiverse.mjs";
+import { openMap, registerMultiverse } from "./apps/multiverse.mjs";
 import * as constants from "./rules/constants.mjs";
 
 const { SYSTEM_ID } = constants;
@@ -31,12 +33,13 @@ Hooks.once("init", () => {
   console.log(`${SYSTEM_ID} | Initializing`);
 
   game.blastingforges = {
-    rules, constants, traits, devices, lab, gm, phases, tracks, beats, beatRules, hud: null,
+    rules, constants, traits, devices, lab, gm, phases, tracks, beats, beatRules, multiverse, openMap, hud: null,
     createActionCard, createDisasterCard, requestDisasterRolls,
     openTraitPicker, resetTraitUses, traitItemData
   };
   registerActionCard();
   registerDisasterCard();
+  registerMultiverse();
 
   CONFIG.Actor.documentClass = BlastingActor;
   CONFIG.Actor.dataModels = { character: CharacterData, crew: CrewData };
@@ -70,7 +73,8 @@ Hooks.once("init", () => {
 
   foundry.applications.handlebars.loadTemplates([
     `systems/${SYSTEM_ID}/templates/actor/parts/crew-body.hbs`,
-    `systems/${SYSTEM_ID}/templates/hud/gm-hud.hbs`
+    `systems/${SYSTEM_ID}/templates/hud/gm-hud.hbs`,
+    `systems/${SYSTEM_ID}/templates/apps/multiverse.hbs`
   ]);
 });
 

@@ -607,7 +607,10 @@
   background: var(--bf-purple); color: var(--bf-cream); font-size: 18px;
 }
 .blastingforges .bf-exchange:hover { background: var(--bf-black); color: var(--bf-lime); text-shadow: none; }
-.blastingforges .bf-lab-mods { margin: 6px 0 8px; max-width: 560px; }
+.blastingforges .bf-lab-mods { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; margin: 6px 0 10px; }
+.blastingforges .bf-lab-mods > .bf-empty { grid-column: 1 / -1; }
+.blastingforges .bf-lab-mods .bf-device-mod { margin: 0; padding: 10px 14px; border: 1px solid #dcd8cc; background: transparent; }
+.blastingforges .window-content .bf-lab-mods .bf-mod-actions button, .blastingforges .bf-lab-mods .bf-mod-actions button { background: var(--bf-black); color: var(--bf-cream); }
 .blastingforges .bf-lab-mods .bf-device-mod-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .blastingforges .bf-lab-mods .bf-device-mod strong { font-size: 11px; color: var(--bf-purple); }
 .blastingforges .bf-lab-mods .bf-device-summary { color: var(--bf-black); }

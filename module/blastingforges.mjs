@@ -13,6 +13,7 @@ import { onRenderChatMessage, registerSocket } from "./chat/cards.mjs";
 import { createActionCard, registerActionCard } from "./chat/action-card.mjs";
 import { createDisasterCard, requestDisasterRolls, registerDisasterCard } from "./chat/disaster-card.mjs";
 import { registerRollCards } from "./chat/roll-cards.mjs";
+import { buildCompendiums, registerCompendiumSettings } from "./compendium.mjs";
 import { openTraitPicker, resetTraitUses, traitItemData } from "./apps/traits.mjs";
 import * as traits from "./rules/traits.mjs";
 import * as devices from "./rules/devices.mjs";
@@ -36,7 +37,7 @@ Hooks.once("init", () => {
   game.blastingforges = {
     rules, constants, traits, devices, lab, gm, phases, tracks, beats, beatRules, multiverse, openMap, hud: null,
     createActionCard, createDisasterCard, requestDisasterRolls,
-    openTraitPicker, resetTraitUses, traitItemData
+    openTraitPicker, resetTraitUses, traitItemData, buildCompendiums
   };
   registerActionCard();
   registerDisasterCard();
@@ -59,6 +60,7 @@ Hooks.once("init", () => {
   };
 
   registerSettings();
+  registerCompendiumSettings();
 
   const { Actors, Items } = foundry.documents.collections;
   Actors.unregisterSheet("core", foundry.appv1.sheets.ActorSheet);
@@ -89,6 +91,8 @@ Hooks.once("ready", () => {
   // The phase/tracks HUD at the top of the screen (GM controls, players watch).
   game.blastingforges.hud = new GmHud();
   if (game.settings.get(SYSTEM_ID, "showHud")) game.blastingforges.hud.render({ force: true });
+  // Fill the system compendiums in the world's language (active GM only, when the stamp changes).
+  buildCompendiums().catch(err => console.error(`${SYSTEM_ID} | compendium build failed`, err));
 });
 
 /** When the phase changes, open character sheets jump to the tab that fits it and refresh their locks. */

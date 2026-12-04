@@ -1911,6 +1911,31 @@
       "editMode": "Edit mode",
       "unlock": "Unlock sheet editing",
       "lock": "Lock sheet editing"
+    },
+    "Pack": {
+      "label": {
+        "traits": "Traits",
+        "signatures": "Signatures",
+        "mods": "Mods",
+        "gear": "Gear",
+        "perks": "Crew Perks",
+        "tables": "Tables",
+        "macros": "Macros"
+      },
+      "cost": "Cost",
+      "crewStyleCost": "Crew style cost",
+      "eventHint": "Roll 1d6 + fame bonus (9+ counts as the last row); the crew picks one of the two options.",
+      "portalHint": "First d6: the kind of portal zone. If it says \"but it's…\", roll the catch table.",
+      "portalCatch": "Portal Discovery: catch",
+      "labTable": "In the Lab: components",
+      "labHint": "Roll 1d6 for the In the Lab beat.",
+      "built": "System compendiums updated.",
+      "macro": {
+        "action": "Action roll",
+        "trick": "Trick",
+        "map": "Multiverse map",
+        "hud": "Toggle HUD"
+      }
     }
   }
 }

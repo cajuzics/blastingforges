@@ -79,6 +79,100 @@
       }
     }
   },
+  "packs": [
+    {
+      "name": "traits",
+      "label": "BLASTING.Pack.label.traits",
+      "path": "packs/traits",
+      "type": "Item",
+      "system": "blastingforges",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "signatures",
+      "label": "BLASTING.Pack.label.signatures",
+      "path": "packs/signatures",
+      "type": "Item",
+      "system": "blastingforges",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "mods",
+      "label": "BLASTING.Pack.label.mods",
+      "path": "packs/mods",
+      "type": "Item",
+      "system": "blastingforges",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "gear",
+      "label": "BLASTING.Pack.label.gear",
+      "path": "packs/gear",
+      "type": "Item",
+      "system": "blastingforges",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "perks",
+      "label": "BLASTING.Pack.label.perks",
+      "path": "packs/perks",
+      "type": "Item",
+      "system": "blastingforges",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "tables",
+      "label": "BLASTING.Pack.label.tables",
+      "path": "packs/tables",
+      "type": "RollTable",
+      "system": "blastingforges",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "macros",
+      "label": "BLASTING.Pack.label.macros",
+      "path": "packs/macros",
+      "type": "Macro",
+      "system": "blastingforges",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Blasting Forges",
+      "sorting": "m",
+      "packs": [
+        "traits",
+        "signatures",
+        "mods",
+        "gear",
+        "perks",
+        "tables",
+        "macros"
+      ]
+    }
+  ],
   "grid": {
     "distance": 1,
     "units": ""

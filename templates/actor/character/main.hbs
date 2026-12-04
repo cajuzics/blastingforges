@@ -3,11 +3,11 @@
     <ol class="bf-chronicle">
       {{#each chronicle}}
       <li class="bf-chronicle-entry {{kind}}" data-tooltip="{{text}}">
-        <i class="fa-solid {{#if isLegacy}}fa-star{{else}}fa-skull{{/if}}"></i>
+        <span class="bf-ico {{#if isLegacy}}ico-legacy{{else}}ico-doom{{/if}}"></span>
       </li>
       {{/each}}
-      <li><a data-action="arrayAdd" data-array="chronicle" data-template='{"kind":"legacy","text":""}' data-tooltip="BLASTING.Chronicle.addLegacy"><i class="fa-regular fa-star"></i>+</a></li>
-      <li><a data-action="arrayAdd" data-array="chronicle" data-template='{"kind":"doom","text":""}' data-tooltip="BLASTING.Chronicle.addDoom"><i class="fa-solid fa-skull"></i>+</a></li>
+      <li><a data-action="arrayAdd" data-array="chronicle" data-template='{"kind":"legacy","text":""}' data-tooltip="BLASTING.Chronicle.addLegacy"><span class="bf-ico ico-legacy"></span>+</a></li>
+      <li><a data-action="arrayAdd" data-array="chronicle" data-template='{"kind":"doom","text":""}' data-tooltip="BLASTING.Chronicle.addDoom"><span class="bf-ico ico-doom"></span>+</a></li>
     </ol>
     <input class="bf-name" type="text" name="name" value="{{document.name}}" placeholder="{{localize 'Name'}}">
     {{#if crew}}<div class="bf-crew-tag">{{crew.actor.name}}</div>{{/if}}
@@ -23,7 +23,7 @@
   </div>
 
   <div class="bf-pools">
-    <div class="bf-pool">
+    <div class="bf-pool attitude">
       <h4>{{localize "BLASTING.Attitude"}}</h4>
       {{#if isChill}}
       <span class="bf-infinite" data-tooltip="BLASTING.Personality.chill.attitude">∞ +1d6</span>
@@ -32,7 +32,7 @@
       {{#each attitude.kick}}<a class="bf-box kick {{#if filled}}filled{{/if}}" data-action="setCounter" data-path="system.attitude.kick.value" data-value="{{n}}" data-tooltip="BLASTING.Kick"></a>{{/each}}
       {{/if}}
     </div>
-    <div class="bf-pool">
+    <div class="bf-pool turbo">
       <h4>{{localize "BLASTING.Turbo"}}</h4>
       {{#each turbo.boost}}<a class="bf-box die {{#if filled}}filled{{/if}}" data-action="setCounter" data-path="system.turbo.boost.value" data-value="{{n}}" data-tooltip="BLASTING.Boost"></a>{{/each}}
       {{#each turbo.kick}}<a class="bf-box kick {{#if filled}}filled{{/if}}" data-action="setCounter" data-path="system.turbo.kick.value" data-value="{{n}}" data-tooltip="BLASTING.Kick"></a>{{/each}}
@@ -42,7 +42,7 @@
   <div class="bf-columns">
     <section class="bf-traits">
       <h3>{{localize "BLASTING.Traits"}}
-        <a class="bf-add-inline" data-action="addTrait" data-tooltip="BLASTING.Trait.picker.title"><i class="fa-solid fa-plus"></i></a>
+        <a class="bf-add-inline bf-wrench" data-action="addTrait" data-tooltip="BLASTING.Trait.picker.title"><i class="fa-solid fa-plus"></i></a>
       </h3>
       {{#each items.traits}}
       <div class="bf-card bf-trait trait-{{key}} {{#if offPersonality}}off-personality{{/if}}" data-item-id="{{id}}">

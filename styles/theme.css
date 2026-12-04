@@ -1,0 +1,431 @@
+/*
+ * Blasting Forges — visual theme (stage 10).
+ * Loaded after blastingforges.css and overrides its provisional look.
+ *
+ * Fonts are free (OFL) stand-ins. To use other faces, a module can redefine
+ * --bf-font-title, --bf-font-body and --bf-font-label on :root.
+ */
+
+@font-face { font-family: "BF Title"; src: url("../fonts/LondrinaSolid-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "BF Title"; src: url("../fonts/LondrinaSolid-Black.ttf") format("truetype"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "BF Body"; src: url("../fonts/Montserrat-Variable.ttf") format("truetype"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "BF Body"; src: url("../fonts/Montserrat-Italic-Variable.ttf") format("truetype"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "BF Label"; src: url("../fonts/SpaceMono-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+
+:root {
+  --bf-font-title: "BF Title", "Signika", sans-serif;
+  --bf-font-body: "BF Body", "Signika", sans-serif;
+  --bf-font-label: "BF Label", monospace;
+}
+
+.blastingforges, .bf-action-card, .bf-disaster-card, #bf-gm-hud, .bf-multiverse {
+  --bf-black: #0b0b0b;
+  --bf-ink: #161616;
+  --bf-purple: #7646a3;
+  --bf-purple-light: #9a63c9;
+  --bf-purple-pale: #b48ad8;
+  --bf-lime: #cdf22c;
+  --bf-cream: #f5f2ea;
+  --bf-red: #f2303a;
+  --bf-empty-dark: #2a2a2a;
+  --bf-empty-purple: rgba(255, 255, 255, .18);
+  font-family: var(--bf-font-body);
+}
+
+/* -------------------------------------------- */
+/*  Icons (Caju's SVGs used as masks)           */
+/* -------------------------------------------- */
+
+.bf-ico {
+  display: inline-block; width: 1em; height: 1em; flex: 0 0 auto;
+  vertical-align: -0.15em;
+  background-color: currentColor;
+  -webkit-mask: var(--ico) center / contain no-repeat;
+  mask: var(--ico) center / contain no-repeat;
+}
+.ico-boost { --ico: url("../assets/icons/boost-1.svg"); }
+.ico-kick { --ico: url("../assets/icons/kick-1.svg"); }
+.ico-style { --ico: url("../assets/icons/style-1.svg"); }
+.ico-trouble { --ico: url("../assets/icons/trouble.svg"); }
+.ico-doom { --ico: url("../assets/icons/doom.svg"); }
+/* The screens show legacy as a star (fame.svg); legacy.svg (the deck) is kept for later use. */
+.ico-legacy { --ico: url("../assets/icons/fame.svg"); }
+.ico-deck { --ico: url("../assets/icons/legacy.svg"); }
+.ico-fame { --ico: url("../assets/icons/fame.svg"); }
+.ico-crew-style { --ico: url("../assets/icons/crewStyle.svg"); }
+.ico-lens { --ico: url("../assets/icons/lens.svg"); }
+.ico-coil { --ico: url("../assets/icons/coil.svg"); }
+.ico-disc { --ico: url("../assets/icons/disk.svg"); }
+.ico-gem { --ico: url("../assets/icons/gem.svg"); }
+.ico-exchange { --ico: url("../assets/icons/exchange.svg"); }
+.ico-wrench { --ico: url("../assets/icons/wrench.svg"); }
+.ico-check { --ico: url("../assets/icons/checkmark.svg"); }
+.ico-unstable { --ico: url("../assets/icons/unstable.svg"); }
+.ico-die { --ico: url("../assets/icons/dieActionRoll.svg"); }
+.ico-blob { --ico: url("../assets/icons/circularButton.svg"); }
+.ico-x { --ico: url("../assets/icons/xClose.svg"); }
+
+/* -------------------------------------------- */
+/*  Type                                        */
+/* -------------------------------------------- */
+
+.blastingforges h1, .blastingforges h2, .blastingforges h3, .blastingforges h4,
+.bf-action-card h3, .bf-disaster-card h3, .bf-mv-panel h2 {
+  font-family: var(--bf-font-title); font-weight: 400; letter-spacing: .02em;
+}
+.blastingforges h3 { font-size: 26px; text-transform: uppercase; line-height: 1; margin: 14px 0 8px; }
+.blastingforges h4 { font-size: 17px; text-transform: uppercase; }
+
+/* A strip of label-maker tape: section stamps like EQUIPE, LABORATÓRIO. */
+.bf-tape {
+  display: inline-block; font-family: var(--bf-font-label); font-weight: 700;
+  text-transform: uppercase; letter-spacing: .35em; line-height: 1;
+  padding: 6px 4px 6px 10px; background: var(--bf-purple); color: var(--bf-cream);
+  transform: rotate(-0.6deg);
+}
+.bf-tape.dark { background: var(--bf-black); color: var(--bf-purple-pale); }
+
+/* -------------------------------------------- */
+/*  Character sheet: frame and sidebar          */
+/* -------------------------------------------- */
+
+.blastingforges.sheet.actor .window-content {
+  grid-template-columns: 270px 1fr;
+  background: var(--bf-purple);
+  font-family: var(--bf-font-body);
+  font-size: 13px;
+}
+.blastingforges .bf-sidebar {
+  position: relative; padding: 16px 18px 18px; gap: 10px;
+  background: var(--bf-black);
+}
+.blastingforges .bf-portrait {
+  transform: rotate(-1.5deg); box-shadow: 0 6px 0 rgba(0, 0, 0, .35);
+  background: var(--bf-cream);
+}
+
+/* Roll action: the purple blob with the die, tucked under the portrait. */
+.blastingforges .bf-roll-blob {
+  position: relative; align-self: flex-start; width: 92px; height: 92px;
+  margin: -58px 0 0 46px; padding: 0; border: none; background: none; cursor: pointer;
+  color: var(--bf-purple); filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .4));
+  transition: transform .12s;
+}
+.blastingforges .bf-roll-blob:hover { transform: rotate(-6deg) scale(1.05); }
+.blastingforges .bf-roll-blob .ico-blob { position: absolute; inset: 0; width: 100%; height: 100%; }
+.blastingforges .bf-roll-blob .ico-die { position: absolute; inset: 22%; width: 56%; height: 56%; color: var(--bf-cream); }
+.blastingforges .bf-roll-buttons { grid-template-columns: 1fr; }
+.blastingforges .bf-roll-buttons button.bf-check-it {
+  background: transparent; color: var(--bf-lime); border: 2px solid var(--bf-lime);
+  font-family: var(--bf-font-title); font-size: 16px; text-transform: uppercase; letter-spacing: .04em;
+}
+.blastingforges .bf-roll-buttons button.bf-check-it:hover { background: var(--bf-lime); color: var(--bf-black); }
+
+.blastingforges .bf-personality select {
+  font-family: var(--bf-font-title); font-size: 24px; text-transform: uppercase; height: auto;
+  color: var(--bf-lime); border: none; padding: 0;
+}
+.blastingforges .bf-attitude-rule { color: var(--bf-cream); font-size: 12px; line-height: 1.45; }
+.blastingforges .bf-sidebar h4 {
+  font-family: var(--bf-font-body); font-weight: 600; font-size: 13px; text-transform: uppercase;
+  color: var(--bf-lime); margin: 6px 0 4px; display: flex; justify-content: space-between; align-items: baseline;
+}
+
+/* -------------------------------------------- */
+/*  Tracks: style diamonds, trouble triangles   */
+/* -------------------------------------------- */
+
+.blastingforges .bf-box {
+  background-color: var(--bf-empty-dark); border-radius: 0; clip-path: none; transform: none;
+  -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat;
+  transition: transform .1s, background-color .1s;
+}
+.blastingforges .bf-box:hover { transform: scale(1.15); }
+.blastingforges .bf-box.diamond { width: 22px; height: 22px; --ico: url("../assets/icons/style-1.svg"); transform: none; }
+.blastingforges .bf-box.diamond:nth-child(8n+2) { --ico: url("../assets/icons/style-2.svg"); }
+.blastingforges .bf-box.diamond:nth-child(8n+3) { --ico: url("../assets/icons/style-3.svg"); }
+.blastingforges .bf-box.diamond:nth-child(8n+4) { --ico: url("../assets/icons/style-4.svg"); }
+.blastingforges .bf-box.diamond:nth-child(8n+5) { --ico: url("../assets/icons/style-5.svg"); }
+.blastingforges .bf-box.diamond:nth-child(8n+6) { --ico: url("../assets/icons/style-6.svg"); }
+.blastingforges .bf-box.diamond:nth-child(8n+7) { --ico: url("../assets/icons/style-7.svg"); }
+.blastingforges .bf-box.diamond:nth-child(8n) { --ico: url("../assets/icons/style-8.svg"); }
+.blastingforges .bf-box.diamond.filled { background-color: var(--bf-cream); }
+.blastingforges .bf-box.triangle { width: 24px; height: 22px; --ico: url("../assets/icons/trouble.svg"); }
+.blastingforges .bf-box.triangle.filled { background-color: var(--bf-red); }
+.blastingforges .bf-boxes { gap: 5px; }
+.blastingforges .bf-overflow { font-family: var(--bf-font-title); font-size: 22px; color: var(--bf-cream); margin-left: auto; }
+.blastingforges .bf-sidebar .bf-counter-input { display: none; }
+
+/* Pools: boost dice and kick bolts */
+.blastingforges .bf-box.die, .blastingforges .bf-box.kick {
+  width: 52px; height: 52px; border-radius: 0; background-color: var(--bf-empty-purple);
+}
+.blastingforges .bf-box.die { --ico: url("../assets/icons/boost-1.svg"); }
+.blastingforges .bf-box.kick { --ico: url("../assets/icons/kick-1.svg"); }
+.blastingforges .bf-box.die.filled, .blastingforges .bf-box.kick.filled { background-color: var(--bf-cream); }
+
+.blastingforges .bf-pools { gap: 28px; align-items: center; margin: 18px 0 8px; }
+.blastingforges .bf-pool { gap: 10px; flex-wrap: nowrap; }
+.blastingforges .bf-pool h4 {
+  width: auto; writing-mode: vertical-rl; transform: rotate(180deg); margin: 0;
+  font-family: var(--bf-font-body); font-size: 12px; font-weight: 600; letter-spacing: .12em;
+  color: var(--bf-purple-pale);
+}
+.blastingforges .bf-pool.turbo { background: var(--bf-black); padding: 10px 16px 10px 10px; margin-right: -20px; flex: 1; }
+.blastingforges .bf-pool.turbo .bf-box.die, .blastingforges .bf-pool.turbo .bf-box.kick { background-color: var(--bf-empty-dark); }
+.blastingforges .bf-pool.turbo .bf-box.filled { background-color: var(--bf-cream); }
+.blastingforges .bf-infinite { font-family: var(--bf-font-title); font-size: 30px; }
+
+/* -------------------------------------------- */
+/*  Tabs                                        */
+/* -------------------------------------------- */
+
+.blastingforges nav.tabs { background: var(--bf-black); padding: 6px 18px 0; gap: 4px; border: none; }
+.blastingforges nav.tabs a {
+  font-family: var(--bf-font-title); font-size: 17px; letter-spacing: .04em;
+  padding: 4px 12px 6px; color: var(--bf-purple-pale);
+}
+.blastingforges nav.tabs a:hover { color: var(--bf-cream); text-shadow: none; }
+.blastingforges nav.tabs a.active { background: var(--bf-purple); color: var(--bf-lime); }
+.blastingforges .bf-tab { padding: 20px 24px; }
+.blastingforges .bf-tab[data-tab="lab"],
+.blastingforges .bf-tab[data-tab="growth"] { background: var(--bf-cream); color: var(--bf-black); }
+.blastingforges nav.tabs a.active[data-tab="lab"],
+.blastingforges nav.tabs a.active[data-tab="growth"] { background: var(--bf-cream); color: var(--bf-purple); }
+
+/* Inputs: quiet underlines instead of boxes */
+.blastingforges input[type="text"], .blastingforges input[type="number"], .blastingforges select, .blastingforges textarea {
+  font-family: var(--bf-font-body); background: transparent; border: none;
+  border-bottom: 1px dashed rgba(255, 255, 255, .25); border-radius: 0; box-shadow: none;
+}
+.blastingforges input:focus, .blastingforges select:focus, .blastingforges textarea:focus {
+  outline: none; box-shadow: none; border-bottom: 1px solid var(--bf-lime);
+}
+.blastingforges .bf-tab[data-tab="lab"] input, .blastingforges .bf-tab[data-tab="lab"] select,
+.blastingforges .bf-tab[data-tab="growth"] input, .blastingforges .bf-tab[data-tab="growth"] select {
+  color: var(--bf-black); border-bottom-color: rgba(0, 0, 0, .25);
+}
+.blastingforges .bf-tab[data-tab="lab"] input:focus, .blastingforges .bf-tab[data-tab="growth"] input:focus { border-bottom-color: var(--bf-purple); }
+
+/* Buttons */
+.blastingforges button {
+  font-family: var(--bf-font-body); font-weight: 600; border-radius: 0;
+  background: var(--bf-black); color: var(--bf-cream); border: none;
+}
+.blastingforges button:hover:not(:disabled) { background: var(--bf-lime); color: var(--bf-black); box-shadow: none; }
+.blastingforges button:disabled { opacity: .4; }
+.blastingforges a.bf-add, .blastingforges .bf-add-inline { color: var(--bf-lime); font-weight: 600; }
+.blastingforges .bf-tab[data-tab="lab"] a.bf-add, .blastingforges .bf-tab[data-tab="growth"] a.bf-add { color: var(--bf-purple); }
+
+/* Square purple edit button with the wrench, as in the screens */
+.blastingforges .bf-wrench {
+  display: inline-grid; place-items: center; width: 30px; height: 30px; flex: 0 0 auto;
+  background: var(--bf-purple); color: var(--bf-cream); font-size: 20px;
+  -webkit-mask: url("../assets/icons/square.svg") center / contain no-repeat; mask: url("../assets/icons/square.svg") center / contain no-repeat;
+}
+.blastingforges .bf-wrench:hover { background: var(--bf-black); color: var(--bf-lime); text-shadow: none; }
+
+/* -------------------------------------------- */
+/*  Main tab                                    */
+/* -------------------------------------------- */
+
+.blastingforges .bf-chronicle { gap: 8px; font-size: 26px; align-items: center; }
+.blastingforges .bf-chronicle .legacy { color: var(--bf-cream); }
+.blastingforges .bf-chronicle .doom { color: var(--bf-black); }
+.blastingforges .bf-chronicle a { font-size: 14px; opacity: .5; color: var(--bf-cream); }
+.blastingforges .bf-chronicle a:hover { opacity: 1; text-shadow: none; }
+
+.blastingforges input.bf-name, .blastingforges .bf-name {
+  font-family: var(--bf-font-title); font-weight: 400; font-size: 76px; line-height: .95;
+  letter-spacing: .02em; color: var(--bf-lime); border-bottom: none !important; padding: 0;
+}
+.blastingforges .bf-crew-tag {
+  font-family: var(--bf-font-label); font-weight: 700; font-size: 20px; letter-spacing: .4em;
+  background: var(--bf-black); color: var(--bf-purple-pale); padding: 6px 4px 6px 10px; transform: rotate(-0.8deg);
+}
+
+.blastingforges .bf-details { grid-template-columns: repeat(3, 1fr); gap: 14px 22px; margin: 22px 0 6px; }
+.blastingforges .bf-details label span, .blastingforges .bf-crew-stats span {
+  font-family: var(--bf-font-title); font-weight: 400; font-size: 17px; letter-spacing: .03em; color: var(--bf-lime);
+}
+.blastingforges .bf-details input[type="text"] { font-size: 13px; color: var(--bf-cream); }
+
+/* Traits: purple cards */
+.blastingforges .bf-traits h3 { color: var(--bf-lime); }
+.blastingforges .bf-card { background: var(--bf-purple-light); padding: 10px 14px; margin-bottom: 10px; border: none; }
+.blastingforges .bf-trait header strong { font-weight: 700; font-size: 14px; color: var(--bf-cream); }
+.blastingforges .bf-trait header img { display: none; }
+.blastingforges .bf-trait header a { color: var(--bf-cream); opacity: .55; }
+.blastingforges .bf-trait header a:hover { opacity: 1; text-shadow: none; }
+.blastingforges .bf-trait-summary { font-size: 12.5px; line-height: 1.4; }
+.blastingforges .bf-trait.off-personality { outline: 2px dashed rgba(255, 255, 255, .35); outline-offset: -2px; }
+.blastingforges .bf-box.use { width: 16px; height: 16px; --ico: url("../assets/icons/circle.svg"); background-color: rgba(0, 0, 0, .3); }
+.blastingforges .bf-box.use.filled { background-color: var(--bf-lime); }
+
+/* Slams: cream label strips in a black corner */
+.blastingforges .bf-slams h3 { color: var(--bf-purple-pale); }
+.blastingforges .bf-slam {
+  background: var(--bf-cream); color: var(--bf-black); padding: 8px 14px; margin: 0 0 10px;
+  -webkit-mask: url("../assets/icons/stripM.svg") center / 100% 100% no-repeat; mask: url("../assets/icons/stripM.svg") center / 100% 100% no-repeat;
+  transform: rotate(-1.2deg);
+}
+.blastingforges .bf-slam:nth-child(odd) { transform: rotate(.8deg); }
+.blastingforges .bf-slam input[type="text"] {
+  font-family: var(--bf-font-title); font-size: 22px; text-transform: uppercase; color: var(--bf-black); border: none;
+}
+.blastingforges .bf-slam .bf-super {
+  font-family: var(--bf-font-body); font-weight: 700; font-size: 11px; text-transform: uppercase;
+  border-radius: 12px; padding: 1px 8px; background: rgba(0, 0, 0, .1); white-space: nowrap; cursor: pointer;
+}
+.blastingforges .bf-slam .bf-super input { display: none; }
+.blastingforges .bf-slam.is-super .bf-super { background: var(--bf-red); color: var(--bf-cream); }
+.blastingforges .bf-slam a { color: var(--bf-black); opacity: .5; }
+
+.blastingforges .bf-chip, .blastingforges .bf-badge {
+  font-family: var(--bf-font-body); font-weight: 700; font-size: 10px; text-transform: uppercase; letter-spacing: .04em;
+  background: var(--bf-black); color: var(--bf-cream); border-radius: 0; padding: 2px 6px;
+}
+.blastingforges .bf-empty, .blastingforges .bf-note, .blastingforges .bf-hint { font-style: normal; opacity: .65; }
+
+/* -------------------------------------------- */
+/*  Lab tab (cream page)                        */
+/* -------------------------------------------- */
+
+.blastingforges .bf-tab-head { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 18px; }
+.blastingforges .bf-tab-head .bf-tape { font-size: 20px; }
+.blastingforges .bf-components { gap: 0; margin: 0; flex-wrap: wrap; }
+.blastingforges .bf-component {
+  display: flex; align-items: center; gap: 6px; padding: 0 14px; color: var(--bf-purple);
+  font-weight: 700; border-left: 1px solid rgba(0, 0, 0, .25);
+}
+.blastingforges .bf-component:first-child { border-left: none; padding-left: 0; }
+.blastingforges .bf-component .bf-ico { font-size: 26px; }
+.blastingforges .bf-component input { width: 38px; font-weight: 700; font-size: 15px; text-align: center; color: var(--bf-purple) !important; }
+.blastingforges .bf-lab-buttons button { background: var(--bf-purple); color: var(--bf-cream); }
+.blastingforges .bf-locked { color: var(--bf-red); font-weight: 600; }
+
+.blastingforges .bf-signature { border: none; padding: 0; margin-top: 18px; }
+.blastingforges .bf-signature > header h3 { font-size: 40px; color: var(--bf-purple); line-height: 1; }
+.blastingforges .bf-signature > header img { width: 72px; height: 72px; border: 5px solid var(--bf-black); background: white; transform: rotate(-3deg); }
+.blastingforges .bf-signature > header a { color: var(--bf-purple); }
+.blastingforges .bf-signature h4 { color: var(--bf-purple); font-family: var(--bf-font-body); font-weight: 700; font-size: 13px; }
+.blastingforges .bf-function {
+  background: var(--bf-purple); color: var(--bf-cream); padding: 12px 18px; margin: 10px 0; font-size: 13px; line-height: 1.45;
+}
+.blastingforges .bf-function p { margin: 0; }
+.blastingforges .bf-tab[data-tab="lab"] .bf-specialty span { font-weight: 700; color: var(--bf-purple); }
+.blastingforges .bf-tab[data-tab="lab"] .bf-mod { background: transparent; padding: 6px 0; margin: 0 0 8px; }
+.blastingforges .bf-tab[data-tab="lab"] .bf-mod header strong { color: var(--bf-purple); font-size: 15px; font-weight: 700; }
+.blastingforges .bf-tab[data-tab="lab"] .bf-mod header a { color: var(--bf-purple); }
+.blastingforges .bf-tab[data-tab="lab"] .bf-mod-actions button { background: var(--bf-purple); color: var(--bf-cream); }
+
+/* -------------------------------------------- */
+/*  Growth tab (cream page)                     */
+/* -------------------------------------------- */
+
+.blastingforges .bf-balances { gap: 0; margin: 0; flex-wrap: wrap; }
+.blastingforges .bf-balances > span {
+  display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; color: var(--bf-purple); font-weight: 600;
+  border-left: 1px solid rgba(0, 0, 0, .25);
+}
+.blastingforges .bf-balances > span:first-child { border-left: none; padding-left: 0; }
+.blastingforges .bf-balances .bf-ico { font-size: 20px; }
+.blastingforges .bf-balances strong { color: var(--bf-purple); }
+.blastingforges .bf-tab[data-tab="growth"] h3 { color: var(--bf-purple); font-size: 34px; }
+.blastingforges .bf-tab[data-tab="growth"] .bf-warning { color: var(--bf-red); }
+
+.blastingforges .bf-beat-groups { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.blastingforges .bf-beat-group { background: transparent; border-radius: 0; padding: 0; }
+.blastingforges .bf-beat-group h4 {
+  background: var(--bf-black); color: var(--bf-cream); padding: 6px 10px; margin: 0 0 8px; font-size: 16px;
+}
+.blastingforges .bf-beat-group.group-crew h4 { color: var(--bf-lime); }
+.blastingforges .bf-arc-note { color: var(--bf-purple-pale); opacity: 1; font-family: var(--bf-font-body); text-transform: none; }
+.blastingforges .bf-beat { border-left: none; padding: 2px 0; }
+.blastingforges .bf-beat-name { font-weight: 700; font-size: 14px; }
+.blastingforges .bf-beat.available .bf-beat-name { color: var(--bf-purple); }
+.blastingforges .bf-beat.bought { opacity: 1; }
+.blastingforges .bf-beat.bought .bf-beat-name { color: var(--bf-black); }
+.blastingforges .bf-beat-cost {
+  display: inline-flex; align-items: center; gap: 3px; font-size: 11px; padding: 1px 5px;
+  background: var(--bf-black); color: var(--bf-cream) !important;
+}
+.blastingforges .bf-beat.available .bf-beat-cost { background: var(--bf-purple); }
+.blastingforges .bf-beat-cost .bf-ico { font-size: 11px; }
+.blastingforges .bf-beat-buy { background: var(--bf-purple); color: var(--bf-cream); }
+.blastingforges .bf-tab[data-tab="growth"] .bf-beat.bought .bf-chip { background: transparent; color: var(--bf-purple); padding: 0; font-size: 14px; }
+.blastingforges .bf-beat-summary { font-size: 12.5px; line-height: 1.4; opacity: 1; }
+.blastingforges .bf-tab[data-tab="growth"] .bf-chip { background: rgba(118, 70, 163, .12); color: var(--bf-purple); }
+.blastingforges .bf-tab[data-tab="growth"] .bf-chip.chip-doom,
+.blastingforges .bf-tab[data-tab="growth"] .bf-chip.chip-fracture,
+.blastingforges .bf-tab[data-tab="growth"] .bf-chip.chip-slam { background: rgba(242, 48, 58, .12); color: var(--bf-red); }
+.blastingforges .bf-tab[data-tab="growth"] button { background: var(--bf-purple); color: var(--bf-cream); }
+
+/* -------------------------------------------- */
+/*  Crew                                        */
+/* -------------------------------------------- */
+
+.blastingforges.sheet.actor.crew .window-content { background: var(--bf-black); }
+.blastingforges .bf-tab[data-tab="crew"] { background: var(--bf-black); }
+.blastingforges .bf-crew .bf-name { font-size: 64px; }
+.blastingforges .bf-crew-header input[type="text"]:not(.bf-name) {
+  font-family: var(--bf-font-title); font-size: 24px; color: var(--bf-purple-pale);
+}
+.blastingforges .bf-crew .bf-pool h4 { color: var(--bf-purple-light); }
+.blastingforges .bf-crew .bf-box.die, .blastingforges .bf-crew .bf-box.kick { background-color: var(--bf-empty-dark); }
+.blastingforges .bf-crew .bf-box.die.filled, .blastingforges .bf-crew .bf-box.kick.filled { background-color: var(--bf-cream); }
+.blastingforges .bf-crew-stats {
+  background: var(--bf-lime); color: var(--bf-black); padding: 16px 20px; margin: 16px 0;
+}
+.blastingforges .bf-crew-stats span { color: var(--bf-black); }
+.blastingforges .bf-crew-stats input { color: var(--bf-black); font-family: var(--bf-font-title); font-size: 28px; border-bottom-color: rgba(0, 0, 0, .3); }
+.blastingforges .bf-crew h3 { color: var(--bf-purple-light); }
+.blastingforges .bf-members img { width: 46px; height: 46px; border: none; border-radius: 50%; }
+.blastingforges .bf-fame-track li { border: none; background: var(--bf-empty-dark); transform: none; width: 30px; height: 30px; color: var(--bf-cream);
+  -webkit-mask: url("../assets/icons/fame.svg") center / contain no-repeat; mask: url("../assets/icons/fame.svg") center / contain no-repeat; font-size: 0; }
+.blastingforges .bf-fame-track li.reached { background: var(--bf-lime); }
+.blastingforges .bf-crew .bf-card { background: transparent; padding: 4px 0; }
+.blastingforges .bf-crew .bf-card strong { color: var(--bf-purple-pale); font-size: 14px; }
+
+/* -------------------------------------------- */
+/*  Chat cards                                  */
+/* -------------------------------------------- */
+
+.bf-action-card { border-radius: 0; font-size: 12.5px; }
+.bf-action-card h3 { font-size: 22px; text-transform: uppercase; line-height: 1; }
+.bf-action-card .bf-card-kind, .bf-disaster-card .bf-card-kind, .bf-action-card .bf-card-label, .bf-disaster-card .bf-card-label {
+  font-family: var(--bf-font-label); letter-spacing: .25em;
+}
+.bf-action-card button, .bf-disaster-card button { border-radius: 0; font-family: var(--bf-font-body); font-weight: 600; }
+.bf-action-card .bf-roll-button {
+  font-family: var(--bf-font-title); font-weight: 400; font-size: 20px; text-transform: uppercase; letter-spacing: .04em;
+}
+.bf-action-card .bf-die, .bf-disaster-card .bf-die { border-radius: 4px; font-weight: 700; }
+.bf-action-card .bf-outcome, .bf-disaster-card .bf-outcome { font-family: var(--bf-font-title); font-size: 30px; font-weight: 400; }
+.bf-action-card .bf-problem-entry {
+  -webkit-mask: url("../assets/icons/stripM.svg") center / 100% 100% no-repeat; mask: url("../assets/icons/stripM.svg") center / 100% 100% no-repeat;
+  padding: 6px 12px;
+}
+.bf-disaster-card { border-radius: 0; font-size: 12.5px; }
+.bf-disaster-card h3 { font-size: 22px; text-transform: uppercase; }
+.bf-disaster-card .bf-roll-button { font-family: var(--bf-font-title); font-weight: 400; font-size: 20px; text-transform: uppercase; }
+
+/* -------------------------------------------- */
+/*  HUD and map                                 */
+/* -------------------------------------------- */
+
+#bf-gm-hud .bf-hud-inner { border-radius: 0; border: none; border-bottom: 3px solid var(--bf-purple); }
+#bf-gm-hud button { border-radius: 0; font-family: var(--bf-font-body); font-weight: 600; }
+#bf-gm-hud .bf-phase > * { font-family: var(--bf-font-title); font-size: 15px; letter-spacing: .04em; border-radius: 0; }
+#bf-gm-hud .bf-card-label { font-family: var(--bf-font-label); letter-spacing: .25em; }
+#bf-gm-hud .bf-track-name { font-family: var(--bf-font-title); font-weight: 400; font-size: 15px; }
+
+.bf-mv-name { font-family: var(--bf-font-title); font-weight: 400; font-size: 19px; }
+.bf-mv-haz { font-family: var(--bf-font-label); }
+.bf-mv-panel h2 { font-size: 30px; text-transform: uppercase; }
+.bf-mv-panel h3 { font-family: var(--bf-font-title); font-weight: 400; font-size: 17px; }
+.bf-mv-panel button { border-radius: 0; }
+
+/* The super toggle stays quiet until a slam is super or hovered. */
+.blastingforges .bf-slam:not(.is-super) .bf-super { opacity: .35; }
+.blastingforges .bf-slam:hover .bf-super { opacity: 1; }

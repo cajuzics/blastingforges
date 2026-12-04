@@ -1,6 +1,6 @@
 <aside class="bf-sidebar">
   <img class="bf-portrait" src="{{document.img}}" alt="{{document.name}}" data-action="editImage" data-edit="img">
-  <button type="button" class="bf-roll-blob" data-action="rollAction" data-tooltip="BLASTING.Card.rollAction" aria-label="{{localize 'BLASTING.Card.rollAction'}}">
+  <button type="button" class="bf-roll-blob" data-tooltip="BLASTING.Card.rollHoldHint" aria-label="{{localize 'BLASTING.Card.rollAction'}}">
     <span class="bf-ico ico-blob"></span><span class="bf-ico ico-die"></span>
   </button>
 
@@ -13,9 +13,6 @@
     {{/if}}
   </div>
 
-  <div class="bf-roll-buttons">
-    <button type="button" class="bf-check-it" data-action="rollAction" data-trick="true"><i class="fa-solid fa-star"></i> {{localize "BLASTING.Card.checkIt"}}</button>
-  </div>
 
   <div class="bf-track bf-style">
     <h4>{{localize "BLASTING.Style"}} {{#if style.overflow}}<span class="bf-overflow">+{{style.overflow}}</span>{{/if}}</h4>

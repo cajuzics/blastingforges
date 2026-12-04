@@ -108,6 +108,58 @@ export default class CharacterSheet extends BlastingActorSheet {
     await createActionCard(this.document, { isTrick: target.dataset.trick === "true" });
   }
 
+  /** How long the roll blob must be held to start the card as a "Check it!" trick. */
+  static HOLD_MS = 2000;
+
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+    this.#wireRollBlob(this.element.querySelector(".bf-roll-blob"));
+  }
+
+  /**
+   * The roll blob: a click opens the action card; holding it for HOLD_MS charges it
+   * (it grows, a "Check it!" shout floats up) and releasing then opens the card as a trick.
+   * Sliding off the button while holding cancels without rolling.
+   */
+  #wireRollBlob(blob) {
+    if (!blob) return;
+    let timer = null;
+    let charged = false;
+    let pressed = false;
+    const reset = () => {
+      clearTimeout(timer);
+      pressed = charged = false;
+      blob.classList.remove("charging", "charged");
+    };
+    const shout = () => {
+      const el = document.createElement("span");
+      el.className = "bf-shout";
+      el.textContent = game.i18n.localize("BLASTING.Card.checkIt");
+      blob.append(el);
+      el.addEventListener("animationend", () => el.remove());
+    };
+    blob.addEventListener("pointerdown", event => {
+      if (event.button !== 0) return;
+      reset();
+      pressed = true;
+      blob.setPointerCapture?.(event.pointerId);
+      blob.classList.add("charging");
+      timer = setTimeout(() => { charged = true; blob.classList.add("charged"); shout(); }, CharacterSheet.HOLD_MS);
+    });
+    blob.addEventListener("pointerup", event => {
+      if (!pressed) return;
+      const isTrick = charged;
+      const inside = blob.contains(document.elementFromPoint(event.clientX, event.clientY));
+      reset();
+      if (inside || isTrick) createActionCard(this.document, { isTrick });
+    });
+    blob.addEventListener("pointercancel", reset);
+    // Keyboard (Enter/Space) still rolls a plain action.
+    blob.addEventListener("click", event => {
+      if (event.detail === 0) createActionCard(this.document, { isTrick: false });
+    });
+  }
+
   static PARTS = {
     sidebar: { template: T("parts/sidebar.hbs") },
     tabs: { template: "templates/generic/tab-navigation.hbs" },

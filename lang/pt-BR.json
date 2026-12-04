@@ -381,13 +381,14 @@
       "spend": "Gastar",
       "help": "Ajudar com seu personagem",
       "dare": "Ousadia (uma por rolagem)",
-      "checkIt": "Olha isso!",
+      "checkIt": "Saca só!",
       "roll": "Rolar",
       "rollAction": "Rolar ação",
       "problem": "Problema: o MJ escolhe uma chateação ou um capote.",
       "worseProblem": "Problema (pior, foi manobra): o MJ escolhe.",
       "useTalent": "Usar talento: marque 1 encrenca para virar 4/5",
-      "talentUsed": "Talento usado: virou 4/5"
+      "talentUsed": "Talento usado: virou 4/5",
+      "rollHoldHint": "Clique para rolar. Segure 2 segundos para rolar um Saca só!"
     },
     "Alert": {
       "TroubleFull": "{name} marcou a última caixa de encrenca: rolagem de desastre!"

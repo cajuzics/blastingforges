@@ -1,6 +1,5 @@
 <section class="tab bf-tab {{tab.cssClass}}" data-group="primary" data-tab="growth">
   <div class="bf-tab-head">
-    <span class="bf-tape">{{localize "BLASTING.Tabs.growth"}}</span>
     <div class="bf-balances">
       <span>{{localize "BLASTING.Style"}} <span class="bf-ico ico-style"></span> <strong>{{system.style.value}}</strong></span>
       <span>{{localize "BLASTING.Trouble"}} <span class="bf-ico ico-trouble"></span> <strong>{{system.trouble.value}}</strong></span>
@@ -11,7 +10,7 @@
   </div>
 
   <h3>{{localize "BLASTING.BeatUI.title"}}</h3>
-  <p class="bf-hint">{{localize "BLASTING.BeatUI.hint"}}</p>
+  <p class="bf-hint">{{localize "BLASTING.BeatUI.hint"}} <a class="bf-add" data-action="addTrait"><i class="fa-solid fa-plus"></i> {{localize "BLASTING.Trait.picker.title"}}</a></p>
   {{#unless beats.unlocked}}<p class="bf-warning"><i class="fa-solid fa-lock"></i> {{localize "BLASTING.BeatUI.lockedByPhase"}}</p>{{/unless}}
 
   <div class="bf-beat-groups">
@@ -43,7 +42,10 @@
     {{/each}}
   </div>
 
-  <h3>{{localize "BLASTING.Chronicle.title"}}</h3>
+  <h3>{{localize "BLASTING.Chronicle.title"}}
+    <a class="bf-chronicle-add legacy" data-action="arrayAdd" data-array="chronicle" data-template='{"kind":"legacy","text":""}' data-tooltip="BLASTING.Chronicle.addLegacy"><span class="bf-ico ico-legacy"></span>+</a>
+    <a class="bf-chronicle-add doom" data-action="arrayAdd" data-array="chronicle" data-template='{"kind":"doom","text":""}' data-tooltip="BLASTING.Chronicle.addDoom"><span class="bf-ico ico-doom"></span>+</a>
+  </h3>
   {{#each chronicle}}
   <div class="bf-chronicle-row">
     <select data-array="chronicle" data-index="{{index}}" data-key="kind">

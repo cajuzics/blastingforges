@@ -17,9 +17,9 @@
   --bf-font-label: "BF Label", monospace;
   /* Sheet type scale: one size for names (h1), one for every other heading or label (h2), one for text. */
   --bf-size-h1: 64px;
-  --bf-size-h2: 12px;
-  --bf-size-text: 10.5px;
-  --bf-size-sm: 9.5px;
+  --bf-size-h2: 16px;
+  --bf-size-text: 12px;
+  --bf-size-sm: 11px;
 }
 
 .blastingforges, .bf-action-card, .bf-disaster-card, #bf-gm-hud, .bf-multiverse {
@@ -455,3 +455,33 @@
 .bf-mv-panel h3 { font-family: var(--bf-font-title); font-weight: 400; font-size: 17px; }
 .bf-mv-panel button { border-radius: 0; }
 
+
+/* Holding the roll blob charges a "Check it!": it grows back to purple, then a shout floats up. */
+.blastingforges .bf-roll-blob .ico-blob, .blastingforges .bf-roll-blob .ico-die { transform-origin: 50% 50%; }
+.blastingforges .bf-roll-blob.charging .ico-blob {
+  transform: rotate(-8deg) scale(1.25); color: var(--bf-purple);
+  transition: transform 2s ease-in, color 2s ease-in;
+}
+.blastingforges .bf-roll-blob.charging .ico-die {
+  transform: rotate(240deg) scale(1.25); color: var(--bf-cream);
+  transition: transform 2s ease-in, color 2s ease-in;
+}
+.blastingforges .bf-roll-blob.charged .ico-blob { animation: bf-wobble .25s ease-in-out infinite alternate; }
+@keyframes bf-wobble { from { transform: rotate(-11deg) scale(1.25); } to { transform: rotate(-5deg) scale(1.28); } }
+.blastingforges .bf-shout {
+  position: absolute; left: 50%; bottom: 100%; z-index: 2; pointer-events: none; white-space: nowrap;
+  font-family: var(--bf-font-title); font-size: 28px; text-transform: uppercase; color: var(--bf-lime);
+  text-shadow: 2px 2px 0 var(--bf-black);
+  animation: bf-shout 1.2s ease-out forwards;
+}
+@keyframes bf-shout {
+  0% { opacity: 0; transform: translate(-50%, 10px) rotate(-6deg) scale(.6); }
+  20% { opacity: 1; transform: translate(-50%, 0) rotate(-6deg) scale(1.1); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -40px) rotate(-6deg) scale(1); }
+}
+
+/* Legacy and doom are added from the chronicle on the Growth tab. */
+.blastingforges .bf-chronicle-add { font-family: var(--bf-font-body); font-size: var(--bf-size-text); color: var(--bf-purple); display: inline-flex; align-items: center; gap: 2px; }
+.blastingforges .bf-chronicle-add:first-of-type { margin-left: auto; }
+.blastingforges .bf-chronicle-add:hover { color: var(--bf-black); text-shadow: none; }

@@ -6,11 +6,8 @@
         <span class="bf-ico {{#if isLegacy}}ico-legacy{{else}}ico-doom{{/if}}"></span>
       </li>
       {{/each}}
-      <li><a data-action="arrayAdd" data-array="chronicle" data-template='{"kind":"legacy","text":""}' data-tooltip="BLASTING.Chronicle.addLegacy"><span class="bf-ico ico-legacy"></span>+</a></li>
-      <li><a data-action="arrayAdd" data-array="chronicle" data-template='{"kind":"doom","text":""}' data-tooltip="BLASTING.Chronicle.addDoom"><span class="bf-ico ico-doom"></span>+</a></li>
     </ol>
     <input class="bf-name" type="text" name="name" value="{{document.name}}" placeholder="{{localize 'Name'}}">
-    {{#if crew}}<div class="bf-crew-tag">{{crew.actor.name}}</div>{{/if}}
   </header>
 
   <div class="bf-details">
@@ -42,7 +39,6 @@
   <div class="bf-columns">
     <section class="bf-traits">
       <h3>{{localize "BLASTING.Traits"}}
-        <a class="bf-add-inline bf-wrench" data-action="addTrait" data-tooltip="BLASTING.Trait.picker.title"><i class="fa-solid fa-plus"></i></a>
       </h3>
       {{#each items.traits}}
       <div class="bf-card bf-trait trait-{{key}} {{#if offPersonality}}off-personality{{/if}}" data-item-id="{{id}}">
@@ -77,7 +73,7 @@
 
     <section class="bf-device">
       {{#each lab.signatures}}
-      <h3>{{name}} <a class="bf-add-inline bf-wrench" data-action="tab" data-tab="lab" data-group="primary" data-tooltip="BLASTING.Tabs.lab"><span class="bf-ico ico-wrench"></span></a></h3>
+      <h3>{{name}}</h3>
       {{#each mods}}
       <div class="bf-device-mod {{#if spent}}is-spent{{/if}}" data-item-id="{{id}}">
         <strong>{{name}}</strong>{{#if universal}} <span class="bf-badge">{{localize "BLASTING.Universal"}}</span>{{/if}}

@@ -413,12 +413,11 @@ async function rollCard(message, { middleFinger = false } = {}) {
   }
 
   let results = [6];
-  const extra = {};
   if (!middleFinger) {
     const roll = await new Roll(`${t.dice}d6`).evaluate();
     if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
     results = roll.dice[0].results.map(r => r.result);
-    extra.rolls = [JSON.stringify(roll.toJSON())];
+    // The dice are shown above; adding the roll to the message would make Dice So Nice roll them again.
   }
 
   const helperPersonalities = Object.fromEntries(
@@ -427,7 +426,7 @@ async function rollCard(message, { middleFinger = false } = {}) {
   const next = Action.resolveAction(state, results, { traitKeys, helperPersonalities, middleFinger });
   // Spend once-per-run uses and Button Masher turbo right away, before anything else.
   for (const key of needs) await spendTraitUse(roller, key);
-  await saveState(message, next, extra);
+  await saveState(message, next);
   await applyEffects(next.result.effects.filter(e => e.resource !== "traitUse"));
 }
 

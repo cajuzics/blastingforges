@@ -1911,6 +1911,31 @@
       "editMode": "Modo de edição",
       "unlock": "Ativar edição da ficha",
       "lock": "Travar edição da ficha"
+    },
+    "Pack": {
+      "label": {
+        "traits": "Traços",
+        "signatures": "Singularidades",
+        "mods": "Mods",
+        "gear": "Equipamento",
+        "perks": "Vantagens da turma",
+        "tables": "Tabelas",
+        "macros": "Macros"
+      },
+      "cost": "Custo",
+      "crewStyleCost": "Custo em estilo de turma",
+      "eventHint": "Role 1d6 + bônus de fama (9+ conta como a última linha); a turma escolhe uma das duas opções.",
+      "portalHint": "Primeiro d6: o tipo de zona de portal. Se vier com \"mas é…\", role a tabela de porém.",
+      "portalCatch": "Descoberta de portal: porém",
+      "labTable": "No Laboratório: componentes",
+      "labHint": "Role 1d6 na batida No Laboratório.",
+      "built": "Compêndios do sistema atualizados.",
+      "macro": {
+        "action": "Rolagem de ação",
+        "trick": "Manobra",
+        "map": "Mapa do multiverso",
+        "hud": "Mostrar/ocultar HUD"
+      }
     }
   }
 }

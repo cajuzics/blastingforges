@@ -35,4 +35,17 @@
       {{/each}}
     </div>
   </div>
+  <section class="bf-slams">
+    <h4>{{localize "BLASTING.Slams"}} <small>{{system.slams.length}}/{{system.slamSlots}}</small></h4>
+    {{#each system.slams}}
+    <div class="bf-slam {{#if super}}is-super{{/if}}">
+      <label class="bf-super" data-tooltip="BLASTING.SuperSlam"><input type="checkbox" data-array="slams" data-index="{{@index}}" data-key="super" {{checked super}}> {{localize "BLASTING.Super"}}</label>
+      <input type="text" data-array="slams" data-index="{{@index}}" data-key="text" value="{{text}}">
+      <a class="bf-slam-down" data-action="slamDown" data-index="{{@index}}" data-tooltip="{{#if super}}BLASTING.SlamUI.unsuper{{else}}BLASTING.SlamUI.remove{{/if}}"><i class="fa-solid fa-xmark"></i></a>
+    </div>
+    {{/each}}
+    {{#unless slamsFull}}
+    <a class="bf-add" data-action="arrayAdd" data-array="slams" data-template='{"text":"","super":false}'><i class="fa-solid fa-plus"></i> {{localize "BLASTING.AddSlam"}}</a>
+    {{/unless}}
+  </section>
 </aside>

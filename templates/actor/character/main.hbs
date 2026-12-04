@@ -75,18 +75,22 @@
       {{/each}}
     </section>
 
-    <section class="bf-slams">
-      <h3>{{localize "BLASTING.Slams"}} <small>({{system.slams.length}}/{{system.slamSlots}})</small></h3>
-      {{#each system.slams}}
-      <div class="bf-slam {{#if super}}is-super{{/if}}">
-        <label class="bf-super" data-tooltip="BLASTING.SuperSlam"><input type="checkbox" data-array="slams" data-index="{{@index}}" data-key="super" {{checked super}}> {{localize "BLASTING.Super"}}</label>
-        <input type="text" data-array="slams" data-index="{{@index}}" data-key="text" value="{{text}}">
-        <a data-action="arrayRemove" data-array="slams" data-index="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
+    <section class="bf-device">
+      {{#each lab.signatures}}
+      <h3>{{name}} <a class="bf-add-inline bf-wrench" data-action="tab" data-tab="lab" data-group="primary" data-tooltip="BLASTING.Tabs.lab"><span class="bf-ico ico-wrench"></span></a></h3>
+      {{#each mods}}
+      <div class="bf-device-mod {{#if spent}}is-spent{{/if}}" data-item-id="{{id}}">
+        <strong>{{name}}</strong>{{#if universal}} <span class="bf-badge">{{localize "BLASTING.Universal"}}</span>{{/if}}
+        <div class="bf-device-summary">{{{summary}}}</div>
+        {{#if actions.length}}<div class="bf-mod-actions">{{#each actions}}<button type="button" data-action="activateMod" data-mod-action="{{id}}">{{label}}</button>{{/each}}</div>{{/if}}
       </div>
+      {{else}}
+      <p class="bf-empty">{{localize "BLASTING.Empty.mods"}}</p>
       {{/each}}
-      {{#unless slamsFull}}
-      <a class="bf-add" data-action="arrayAdd" data-array="slams" data-template='{"text":"","super":false}'><i class="fa-solid fa-plus"></i> {{localize "BLASTING.AddSlam"}}</a>
-      {{/unless}}
+      {{else}}
+      <h3>{{localize "BLASTING.Tabs.lab"}}</h3>
+      <p class="bf-empty">{{localize "BLASTING.Empty.signature"}}</p>
+      {{/each}}
     </section>
   </div>
 </section>

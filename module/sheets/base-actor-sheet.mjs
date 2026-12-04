@@ -22,6 +22,7 @@ export default class BlastingActorSheet extends HandlebarsApplicationMixin(Actor
     actions: {
       arrayAdd: BlastingActorSheet.#onArrayAdd,
       arrayRemove: BlastingActorSheet.#onArrayRemove,
+      slamDown: BlastingActorSheet.#onSlamDown,
       setCounter: BlastingActorSheet.#onSetCounter,
       crewRaiseFame: function () { return CrewUI.raiseFame(this._crewActor); },
       crewBuyPerk: function () { return CrewUI.buyPerk(this._crewActor); },
@@ -141,6 +142,18 @@ export default class BlastingActorSheet extends HandlebarsApplicationMixin(Actor
     const list = foundry.utils.deepClone(foundry.utils.getProperty(doc.system, array));
     list.splice(Number(index), 1);
     await doc.update({ [`system.${array}`]: list });
+  }
+
+  /** The slam's X steps it down: a super slam loses the intensifier first, a plain slam is removed. */
+  static async #onSlamDown(event, target) {
+    const doc = this._targetFor(target);
+    if (!doc?.isOwner) return;
+    const index = Number(target.dataset.index);
+    const list = foundry.utils.deepClone(doc.system.slams);
+    if (!list[index]) return;
+    if (list[index].super) list[index].super = false;
+    else list.splice(index, 1);
+    await doc.update({ "system.slams": list });
   }
 
   /**

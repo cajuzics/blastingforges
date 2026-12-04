@@ -1865,6 +1865,10 @@
         "name": "Quahalia",
         "summary": "Pandemônio bugado na beira do mar de ruído. Segure seus átomos."
       }
+    },
+    "SlamUI": {
+      "unsuper": "Tirar o super",
+      "remove": "Remover capote"
     }
   }
 }

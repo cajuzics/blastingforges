@@ -1865,6 +1865,10 @@
         "name": "Quahalia",
         "summary": "Glitching pandemonium at the edge of the sea of noise. Hold on to your atoms."
       }
+    },
+    "SlamUI": {
+      "unsuper": "Remove super",
+      "remove": "Remove slam"
     }
   }
 }

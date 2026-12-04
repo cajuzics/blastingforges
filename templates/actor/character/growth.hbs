@@ -1,45 +1,61 @@
 <section class="tab bf-tab {{tab.cssClass}}" data-group="primary" data-tab="growth">
-  <div class="bf-tab-head">
-    <div class="bf-balances">
-      <span>{{localize "BLASTING.Style"}} <span class="bf-ico ico-style"></span> <strong>{{system.style.value}}</strong></span>
-      <span>{{localize "BLASTING.Trouble"}} <span class="bf-ico ico-trouble"></span> <strong>{{system.trouble.value}}</strong></span>
-      <span>{{localize "BLASTING.Legacy"}} <span class="bf-ico ico-legacy"></span> <strong>{{system.legacy}}</strong></span>
-      <span>{{localize "BLASTING.Doom"}} <span class="bf-ico ico-doom"></span> <strong>{{system.doom}}</strong></span>
-      {{#if crew}}<span>{{localize "BLASTING.CrewStyle"}} <span class="bf-ico ico-crew-style"></span> <strong>{{crew.system.style.value}}</strong></span>{{/if}}
-    </div>
-  </div>
-
-  <h3>{{localize "BLASTING.BeatUI.title"}}</h3>
-  <p class="bf-hint">{{localize "BLASTING.BeatUI.hint"}} <a class="bf-add" data-action="addTrait"><i class="fa-solid fa-plus"></i> {{localize "BLASTING.Trait.picker.title"}}</a></p>
   {{#unless beats.unlocked}}<p class="bf-warning"><i class="fa-solid fa-lock"></i> {{localize "BLASTING.BeatUI.lockedByPhase"}}</p>{{/unless}}
 
-  <div class="bf-beat-groups">
-    {{#each beats.groups}}
-    <section class="bf-beat-group group-{{id}}">
-      <h4>{{localize label}}
-        {{#if isArc}}<small class="bf-arc-note">{{#if arcDone}}{{localize "BLASTING.BeatUI.arcDone"}}{{else}}{{localize "BLASTING.BeatUI.arcNote"}}{{/if}}</small>{{/if}}
-      </h4>
-      <ol class="bf-beats">
-        {{#each beats}}
-        <li class="bf-beat {{#if bought}}bought{{/if}} {{#if canBuy}}available{{/if}}">
-          <div class="bf-beat-head">
-            <span class="bf-beat-cost {{#if isStyle}}style{{else}}trouble{{/if}}" data-tooltip="{{#if isStyle}}{{localize 'BLASTING.Style'}}{{else}}{{localize 'BLASTING.Trouble'}}{{/if}}">{{cost}} <span class="bf-ico {{#if isStyle}}ico-style{{else}}ico-trouble{{/if}}"></span></span>
-            <strong class="bf-beat-name">{{localize name}}</strong>
-            {{#if bought}}
-            <span class="bf-chip"><span class="bf-ico ico-check"></span> {{localize "BLASTING.BeatUI.bought"}}</span>
-            {{#if @root.beats.isGM}}<a class="bf-beat-forget" data-action="forgetBeat" data-beat="{{key}}" data-tooltip="{{localize 'BLASTING.BeatUI.forget'}}"><i class="fa-solid fa-rotate-left"></i></a>{{/if}}
-            {{else}}
-            <button type="button" class="bf-beat-buy" data-action="buyBeat" data-beat="{{key}}" {{#unless canBuy}}disabled{{/unless}} {{#if reason}}data-tooltip="{{localize reason}}"{{/if}}>{{localize "BLASTING.BeatUI.buy"}}</button>
-            {{/if}}
-          </div>
-          <p class="bf-beat-summary">{{localize summary}}</p>
-          {{#if chips.length}}<div class="bf-beat-chips">{{#each chips}}<span class="bf-chip chip-{{key}}">{{text}}</span>{{/each}}</div>{{/if}}
-          {{#if alts.length}}<div class="bf-beat-chips"><small>{{localize "BLASTING.BeatUI.choose"}}:</small> {{#each alts}}<span class="bf-chip">{{this}}</span>{{/each}}</div>{{/if}}
-        </li>
+  <div class="bf-beat-shop">
+    <nav class="bf-beat-menu">
+      <h3>{{localize "BLASTING.BeatUI.arcs"}}</h3>
+      <ul class="bf-beat-tabs">
+        {{#each beats.arcs}}
+        <li><a class="bf-beat-tab {{#if active}}active{{/if}} {{#unless any}}dim{{/unless}}" data-action="beatTab" data-group="{{id}}">{{localize label}}</a></li>
         {{/each}}
-      </ol>
-    </section>
-    {{/each}}
+      </ul>
+      <h3>{{localize "BLASTING.BeatUI.title"}}</h3>
+      <ul class="bf-beat-tabs">
+        {{#each beats.others}}
+        <li><a class="bf-beat-tab {{#if active}}active{{/if}} {{#unless any}}dim{{/unless}}" data-action="beatTab" data-group="{{id}}">{{localize label}}
+          {{#if showCrewStyle}}<span class="bf-beat-tab-crew" data-tooltip="BLASTING.CrewStyle"><span class="bf-ico ico-crew-style"></span>{{crewStyle}}</span>{{/if}}</a></li>
+        {{/each}}
+      </ul>
+      {{#if beats.extras.length}}
+      <h3>{{localize "BLASTING.BeatUI.extras"}}</h3>
+      <ul class="bf-beat-tabs bf-beat-extras">
+        {{#each beats.extras}}
+        <li><a class="bf-beat-extra {{#unless canBuy}}dim{{/unless}}" {{#if canBuy}}data-action="buyBeat" data-beat="{{key}}"{{/if}} data-tooltip="{{localize summary}}{{#if reason}}<br><em>{{localize reason}}</em>{{/if}}">
+          <span>{{localize name}}</span>
+          <span class="bf-beat-extra-cost"><span class="bf-ico {{#if isStyle}}ico-style{{else}}ico-trouble{{/if}}"></span>{{cost}}</span></a></li>
+        {{/each}}
+      </ul>
+      {{/if}}
+    </nav>
+
+    <div class="bf-beat-panels">
+      {{#each beats.groups}}
+      <section class="bf-beat-panel {{#if active}}active{{/if}}" data-group="{{id}}">
+        <h2 class="bf-beat-title">{{localize label}}</h2>
+        {{#if isArc}}<p class="bf-hint">{{#if arcDone}}{{localize "BLASTING.BeatUI.arcDoneLong"}}{{else}}{{localize "BLASTING.BeatUI.arcNoteLong"}}{{/if}}</p>
+        {{else}}<p class="bf-hint">{{localize "BLASTING.BeatUI.hint"}}</p>{{/if}}
+        {{#if isTrait}}<p><a class="bf-add" data-action="addTrait"><i class="fa-solid fa-plus"></i> {{localize "BLASTING.Trait.picker.title"}}</a></p>{{/if}}
+        <ol class="bf-beats">
+          {{#each beats}}
+          <li class="bf-beat {{#if bought}}bought{{/if}} {{#if canBuy}}available{{/if}}">
+            <div class="bf-beat-head">
+              <strong class="bf-beat-name">{{localize name}}</strong>
+              {{#if bought}}
+              <span class="bf-beat-done" data-tooltip="BLASTING.BeatUI.bought"><span class="bf-ico ico-check"></span></span>
+              {{#if @root.beats.isGM}}<a class="bf-beat-forget" data-action="forgetBeat" data-beat="{{key}}" data-tooltip="{{localize 'BLASTING.BeatUI.forget'}}"><i class="fa-solid fa-rotate-left"></i></a>{{/if}}
+              {{else if canBuy}}
+              <a class="bf-beat-cost" data-action="buyBeat" data-beat="{{key}}" data-tooltip="{{localize 'BLASTING.BeatUI.buy'}}">{{cost}} <span class="bf-ico {{#if isStyle}}ico-style{{else}}ico-trouble{{/if}}"></span></a>
+              {{else}}
+              <span class="bf-beat-cost" {{#if reason}}data-tooltip="{{localize reason}}"{{/if}}>{{cost}} <span class="bf-ico {{#if isStyle}}ico-style{{else}}ico-trouble{{/if}}"></span></span>
+              {{/if}}
+            </div>
+            <p class="bf-beat-summary">{{localize summary}}</p>
+          </li>
+          {{/each}}
+        </ol>
+      </section>
+      {{/each}}
+    </div>
   </div>
 
   <h3>{{localize "BLASTING.Chronicle.title"}}

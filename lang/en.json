@@ -1417,7 +1417,11 @@
         "opportunity": "Roll an opportunity",
         "challenge": "Roll a challenge",
         "portal": "Portal Discovery roll"
-      }
+      },
+      "arcs": "Arcs",
+      "extras": "Others",
+      "arcNoteLong": "One beat per downtime, always in order.",
+      "arcDoneLong": "This arc already advanced this downtime."
     },
     "Portal": {
       "kind": {

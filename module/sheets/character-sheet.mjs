@@ -6,7 +6,7 @@ import * as CrewUI from "../apps/crew.mjs";
 import { SYSTEM_ID, PERSONALITIES, BRANDS, FACTION_KINDS, COMPONENT_TYPES } from "../rules/constants.mjs";
 import { PHASE_TABS } from "../rules/gm.mjs";
 import * as Beats from "../apps/beats.mjs";
-import { BEATS, BEAT_GROUPS, ARC_GROUPS, beatsFor, canBuyBeat, isOneTime } from "../rules/beats.mjs";
+import { BEATS, ARC_GROUPS, beatsFor, canBuyBeat, isOneTime } from "../rules/beats.mjs";
 
 const T = path => `systems/${SYSTEM_ID}/templates/actor/${path}`;
 
@@ -36,6 +36,7 @@ export default class CharacterSheet extends BlastingActorSheet {
       addGear: CharacterSheet.#onAddGear,
       contributeStyle: CharacterSheet.#onContributeStyle,
       buyBeat: function (event, target) { return Beats.buyBeat(this.document, target.dataset.beat); },
+      beatTab: CharacterSheet.#onBeatTab,
       forgetBeat: function (event, target) { return Beats.forgetBeat(this.document, target.dataset.beat); },
       rollEpilogue: function () { return Beats.rollEpilogue(this.document); }
     }
@@ -43,6 +44,14 @@ export default class CharacterSheet extends BlastingActorSheet {
 
   static #onAddSignature() { return Lab.openSignaturePicker(this.document); }
   /** Extra component roll outside the beat: GM only (rewards like Swag, fixes). */
+  /** Switch the beat category without a full render. */
+  static #onBeatTab(event, target) {
+    const id = target.dataset.group;
+    this._beatTab = id;
+    const root = target.closest(".bf-beat-shop");
+    root?.querySelectorAll("[data-group]").forEach(el => el.classList.toggle("active", el.dataset.group === id));
+  }
+
   static #onExchange() { return Lab.exchange(this.document); }
   static #onAddGear() { return Lab.openGearPicker(this.document); }
   static #onContributeStyle() { return CrewUI.contributeStyle(this.document); }
@@ -270,39 +279,65 @@ export default class CharacterSheet extends BlastingActorSheet {
     };
   }
 
-  /** The beat shop on the Growth tab: grouped beats with price, effects and why one can't be bought. */
+  /** Beats that come from elsewhere in the book (signature, map): listed apart as quick buys. */
+  static EXTRA_BEATS = ["inTheLab", "portalDiscovery"];
+
+  /** Selected beat category on the Growth tab (kept across renders). */
+  _beatTab = null;
+
+  /**
+   * The beat shop on the Growth tab: a menu of categories (arcs, beats, extras) and the beats of each,
+   * with price, state and why one can't be bought. A category with nothing to buy shows dimmed.
+   */
   #prepareBeats(actor) {
     const state = Beats.beatState(actor);
     const unlocked = Beats.canBuyBeatsNow();
     const groups = beatsFor(state.personality);
-    return {
-      unlocked,
-      isGM: game.user.isGM,
-      groups: BEAT_GROUPS.filter(g => groups[g].length).map(g => ({
+    const extras = CharacterSheet.EXTRA_BEATS;
+    const beat = key => {
+      const b = BEATS[key];
+      const check = canBuyBeat(key, state);
+      const bought = isOneTime(key) && state.bought.includes(key);
+      return {
+        key,
+        name: `BLASTING.Beat.${key}.name`,
+        summary: `BLASTING.Beat.${key}.summary`,
+        cost: b.cost,
+        isStyle: b.currency === "style",
+        bought,
+        canBuy: unlocked && check.ok,
+        reason: check.ok ? (unlocked ? "" : "BLASTING.BeatUI.lockedByPhase") : `BLASTING.BeatUI.reason.${check.reason}`
+      };
+    };
+    const crewStyle = this._crewActor?.system.style?.value;
+    const group = g => {
+      const beats = groups[g].filter(k => !extras.includes(k)).map(beat);
+      return {
         id: g,
         label: g === "personality" && state.personality
           ? game.i18n.format("BLASTING.BeatUI.group.personalityOf", { name: game.i18n.localize(`BLASTING.Personality.${state.personality}.name`) })
           : `BLASTING.BeatUI.group.${g}`,
         isArc: ARC_GROUPS.includes(g),
+        isTrait: g === "trait",
         arcDone: state.arcsThisDowntime.includes(g),
-        beats: groups[g].map(key => {
-          const b = BEATS[key];
-          const check = canBuyBeat(key, state);
-          const bought = isOneTime(key) && state.bought.includes(key);
-          return {
-            key,
-            name: `BLASTING.Beat.${key}.name`,
-            summary: `BLASTING.Beat.${key}.summary`,
-            cost: b.cost,
-            isStyle: b.currency === "style",
-            chips: Beats.effectChips(b.effects),
-            alts: (b.or ?? []).map(alt => Beats.effectChips(alt).map(c => c.text).join(", ")),
-            bought,
-            canBuy: unlocked && check.ok,
-            reason: check.ok ? (unlocked ? "" : "BLASTING.BeatUI.lockedByPhase") : `BLASTING.BeatUI.reason.${check.reason}`
-          };
-        })
-      }))
+        showCrewStyle: g === "crew" && crewStyle != null,
+        crewStyle,
+        beats,
+        any: beats.some(b => b.canBuy)
+      };
+    };
+    const arcs = ["personality", "family", "angst"].filter(g => groups[g].length).map(group);
+    const others = ["trait", "crew", "other"].filter(g => groups[g].length).map(group);
+    const all = [...arcs, ...others];
+    if (!all.some(g => g.id === this._beatTab)) this._beatTab = (all.find(g => g.any) ?? all[0])?.id ?? null;
+    for (const g of all) g.active = g.id === this._beatTab;
+    return {
+      unlocked,
+      isGM: game.user.isGM,
+      arcs,
+      others,
+      groups: all,
+      extras: extras.filter(k => BEATS[k]).map(beat)
     };
   }
 

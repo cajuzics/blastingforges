@@ -624,3 +624,45 @@
 .bf-award .bf-award-table td:first-child { text-align: left; }
 .bf-award .bf-award-table .bf-ico { font-size: 18px; }
 .bf-award .bf-award-table input[type="number"] { width: 3.2em; text-align: center; }
+
+/* Growth tab: beat shop as a category menu + panel (Caju's screen) */
+.blastingforges .bf-beat-shop { display: grid; grid-template-columns: minmax(200px, 34%) 1fr; gap: 32px; align-items: start; margin-bottom: 20px; }
+.blastingforges .bf-beat-menu h3 { color: var(--bf-black); margin: 14px 0 6px; }
+.blastingforges .bf-beat-menu h3:first-child { margin-top: 0; }
+.blastingforges .bf-beat-tabs { list-style: none; margin: 0; padding: 6px; background: var(--bf-black); }
+.blastingforges .bf-beat-tab, .blastingforges .bf-beat-extra {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px;
+  font-family: var(--bf-font-title); font-size: var(--bf-size-h2); letter-spacing: .03em; text-transform: uppercase;
+  color: var(--bf-cream); line-height: 1.1;
+}
+.blastingforges .bf-beat-tab:hover { color: var(--bf-lime); text-shadow: none; }
+.blastingforges .bf-beat-tab.dim, .blastingforges .bf-beat-extra.dim { color: #4d4d4d; }
+.blastingforges .bf-beat-tab.active { background: var(--bf-purple); color: var(--bf-cream); }
+.blastingforges .bf-beat-tab.active.dim { color: rgba(245, 242, 234, .55); }
+.blastingforges .bf-beat-tab-crew { display: inline-flex; align-items: center; gap: 3px; font-size: var(--bf-size-h2); }
+.blastingforges .bf-beat-tab-crew .bf-ico { width: 8px; height: 14px; }
+.blastingforges .bf-beat-extra { color: var(--bf-lime); }
+.blastingforges .bf-beat-extra:hover:not(.dim) { color: var(--bf-cream); text-shadow: none; }
+.blastingforges .bf-beat-extra.dim { cursor: default; }
+.blastingforges .bf-beat-extra-cost { display: inline-flex; align-items: center; gap: 6px; }
+.blastingforges .bf-beat-extra-cost .bf-ico { font-size: 14px; }
+
+.blastingforges .bf-beat-panel { display: none; }
+.blastingforges .bf-beat-panel.active { display: block; }
+.blastingforges .bf-beat-title { font-size: calc(var(--bf-size-h1) * .6); color: var(--bf-purple); line-height: 1; margin: 0 0 10px; border: none; }
+.blastingforges .bf-beat-panel .bf-beats { list-style: none; margin: 14px 0 0; padding: 0; }
+.blastingforges .bf-beat-panel .bf-beat { padding: 0; margin-bottom: 14px; }
+.blastingforges .bf-beat-panel .bf-beat-head { display: flex; align-items: center; gap: 10px; }
+.blastingforges .bf-beat-panel .bf-beat-name { font-size: var(--bf-size-h2); color: var(--bf-black); }
+.blastingforges .bf-beat-panel .bf-beat.available .bf-beat-name { color: var(--bf-purple); }
+.blastingforges .bf-beat-panel .bf-beat-cost { font-size: 12px; font-weight: 700; padding: 1px 7px; color: #6b6b6b !important; }
+.blastingforges .bf-beat-panel .bf-beat.available .bf-beat-cost { background: var(--bf-purple); color: var(--bf-cream) !important; }
+.blastingforges .bf-beat-panel a.bf-beat-cost:hover { background: var(--bf-black); color: var(--bf-lime) !important; text-shadow: none; }
+.blastingforges .bf-beat-panel .bf-beat-cost .bf-ico { font-size: 12px; }
+.blastingforges .bf-beat-done { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--bf-purple); color: var(--bf-lime); }
+.blastingforges .bf-beat-done .bf-ico { font-size: 11px; }
+.blastingforges .bf-beat-panel .bf-beat-summary { margin: 2px 0 0; max-width: 520px; }
+.blastingforges .bf-tab .bf-beat-menu h3 { color: var(--bf-black); }
+.blastingforges .bf-beat-title { text-transform: uppercase; }
+.blastingforges .bf-beat-panel .bf-beat-head { justify-content: flex-start; }
+.blastingforges .bf-beat-panel .bf-beat-name { flex: 0 1 auto; }

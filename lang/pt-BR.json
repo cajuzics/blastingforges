@@ -1417,7 +1417,11 @@
         "opportunity": "Rolar oportunidade",
         "challenge": "Rolar desafio",
         "portal": "Rolagem de Descoberta de Portal"
-      }
+      },
+      "arcs": "Arcos",
+      "extras": "Outros",
+      "arcNoteLong": "Uma batida por intervalo, sempre na ordem.",
+      "arcDoneLong": "Este arco já avançou neste intervalo."
     },
     "Portal": {
       "kind": {

@@ -600,3 +600,24 @@
 .blastingforges .bf-crew-style-value input[type="number"] {
   field-sizing: content; width: auto; min-width: 1ch; max-width: 4ch; text-align: center; padding: 0 2px;
 }
+
+/* Lab tab, round 4: exchange icon beside the components, mods in the Ficha device structure */
+.blastingforges .bf-exchange {
+  display: inline-grid; place-items: center; width: 30px; height: 30px; margin-left: 6px;
+  background: var(--bf-purple); color: var(--bf-cream); font-size: 18px;
+}
+.blastingforges .bf-exchange:hover { background: var(--bf-black); color: var(--bf-lime); text-shadow: none; }
+.blastingforges .bf-lab-mods { margin: 6px 0 8px; max-width: 560px; }
+.blastingforges .bf-lab-mods .bf-device-mod-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.blastingforges .bf-lab-mods .bf-device-mod strong { font-size: 11px; color: var(--bf-purple); }
+.blastingforges .bf-lab-mods .bf-device-summary { color: var(--bf-black); }
+.blastingforges .bf-lab-mods .bf-mod-x { margin-left: auto; color: var(--bf-purple); font-size: 11px; opacity: 0; transition: opacity .15s; }
+.blastingforges .bf-lab-mods .bf-device-mod:hover .bf-mod-x, .blastingforges .bf-lab-mods .bf-mod-x:focus-visible { opacity: 1; }
+.blastingforges .bf-lab-mods .bf-mod-spent { font-size: var(--bf-size-sm); color: var(--bf-black); }
+
+/* GM award components dialog */
+.bf-award .bf-award-table { width: 100%; border-collapse: collapse; margin: 6px 0; }
+.bf-award .bf-award-table th, .bf-award .bf-award-table td { padding: 3px 6px; text-align: center; }
+.bf-award .bf-award-table td:first-child { text-align: left; }
+.bf-award .bf-award-table .bf-ico { font-size: 18px; }
+.bf-award .bf-award-table input[type="number"] { width: 3.2em; text-align: center; }

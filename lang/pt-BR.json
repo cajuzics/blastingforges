@@ -1107,7 +1107,17 @@
       "nopeTag": "nem! {kind}: 1 encrenca",
       "used": "Usado",
       "chooseRolled": "Você tirou {n}: escolha um componente.",
-      "rollComponentHint": "Componente aleatório extra, fora da batida No Laboratório (só MJ: recompensas, correções)."
+      "rollComponentHint": "Componente aleatório extra, fora da batida No Laboratório (só MJ: recompensas, correções).",
+      "award": {
+        "button": "Premiar componentes",
+        "title": "Premiar componentes",
+        "tip": "Prêmio de rolé, oportunidades, saque: dê componentes específicos ou role um aleatório para cada um.",
+        "hint": "Marque quem recebe. Escolha quantidades de cada componente e/ou marque Rolar para um componente aleatório da tabela do laboratório.",
+        "roll": "Rolar",
+        "rollTip": "Rolar 1 componente aleatório (tabela do laboratório)",
+        "give": "Premiar",
+        "noCharacters": "Nenhum personagem de jogador encontrado."
+      }
     },
     "SlamKind": {
       "physical": "físico",

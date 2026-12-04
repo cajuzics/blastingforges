@@ -337,3 +337,58 @@ export async function openGearPicker(actor) {
     system: { key: result.key, summary: `<p>${esc(L(`BLASTING.GearItem.${result.key}.summary`))}</p>`, cost: g.cost }
   }]);
 }
+
+/* -------------------------------------------- */
+/*  GM: award components (run rewards, opportunities, looting) */
+/* -------------------------------------------- */
+
+/**
+ * GM dialog to hand out components: for each player character, set specific amounts
+ * and/or roll on the lab table (one random component, Diligent reroll still offered).
+ */
+export async function awardComponents() {
+  if (!game.user.isGM) return;
+  const pcs = game.actors.filter(a => a.type === "character" && a.hasPlayerOwner);
+  if (!pcs.length) return ui.notifications.warn("BLASTING.Lab.award.noCharacters", { localize: true });
+  const head = COMPONENT_TYPES.map(k => `<th data-tooltip="${esc(L(`BLASTING.Component.${k}`))}"><span class="bf-ico ico-${k}"></span></th>`).join("");
+  const rows = pcs.map(a => `<tr>
+    <td><label><input type="checkbox" name="pick-${a.id}" checked> ${esc(a.name)}</label></td>
+    ${COMPONENT_TYPES.map(k => `<td><input type="number" name="n-${a.id}-${k}" value="0" min="0" step="1"></td>`).join("")}
+    <td><input type="checkbox" name="roll-${a.id}" data-tooltip="${esc(L("BLASTING.Lab.award.rollTip"))}"></td>
+  </tr>`).join("");
+  const content = `<p class="bf-hint">${esc(L("BLASTING.Lab.award.hint"))}</p>
+    <table class="bf-award-table"><thead><tr><th></th>${head}<th>${esc(L("BLASTING.Lab.award.roll"))}</th></tr></thead><tbody>${rows}</tbody></table>`;
+  const plan = await Dialog().wait({
+    window: { title: L("BLASTING.Lab.award.title") },
+    classes: ["blastingforges", "bf-award"],
+    position: { width: 520 },
+    content,
+    buttons: [
+      {
+        action: "ok", label: L("BLASTING.Lab.award.give"), default: true,
+        callback: (event, button) => {
+          const el = button.form.elements;
+          return pcs.filter(a => el[`pick-${a.id}`]?.checked).map(a => ({
+            actor: a,
+            amounts: Object.fromEntries(COMPONENT_TYPES.map(k => [k, Math.max(0, Math.floor(Number(el[`n-${a.id}-${k}`]?.value) || 0))])),
+            roll: !!el[`roll-${a.id}`]?.checked
+          }));
+        }
+      },
+      { action: "cancel", label: L("Cancel") }
+    ],
+    rejectClose: false
+  });
+  if (!plan?.length) return;
+  for (const { actor, amounts, roll } of plan) {
+    const given = COMPONENT_TYPES.filter(k => amounts[k] > 0);
+    if (given.length) {
+      const comps = { ...actor.system.components };
+      for (const k of given) comps[k] += amounts[k];
+      await actor.update({ "system.components": comps });
+      await announce(actor, L("BLASTING.Lab.award.title"),
+        `<p>+ ${given.map(k => `${amounts[k]} ${esc(L(`BLASTING.Component.${k}`))}`).join(", ")}</p>`);
+    }
+    if (roll) await rollComponent(actor);
+  }
+}

@@ -1107,7 +1107,17 @@
       "nopeTag": "nope {kind}: 1 trouble",
       "used": "Used",
       "chooseRolled": "You rolled {n}: choose a component.",
-      "rollComponentHint": "Extra random component, outside the In the Lab beat (GM only: rewards, fixes)."
+      "rollComponentHint": "Extra random component, outside the In the Lab beat (GM only: rewards, fixes).",
+      "award": {
+        "button": "Award components",
+        "title": "Award components",
+        "tip": "Run prizes, opportunities, looting: give specific components or roll a random one for each character.",
+        "hint": "Tick who gets them. Set amounts of each component and/or tick Roll for one random component from the lab table.",
+        "roll": "Roll",
+        "rollTip": "Roll 1 random component (lab table)",
+        "give": "Award",
+        "noCharacters": "No player characters found."
+      }
     },
     "SlamKind": {
       "physical": "physical",

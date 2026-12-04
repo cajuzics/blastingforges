@@ -32,8 +32,6 @@ export default class CharacterSheet extends BlastingActorSheet {
       installMod: CharacterSheet.#onInstallMod,
       uninstallMod: CharacterSheet.#onUninstallMod,
       activateMod: CharacterSheet.#onActivateMod,
-      labBeat: CharacterSheet.#onLabBeat,
-      rollComponent: CharacterSheet.#onRollComponent,
       exchangeComponents: CharacterSheet.#onExchange,
       addGear: CharacterSheet.#onAddGear,
       contributeStyle: CharacterSheet.#onContributeStyle,
@@ -44,9 +42,7 @@ export default class CharacterSheet extends BlastingActorSheet {
   };
 
   static #onAddSignature() { return Lab.openSignaturePicker(this.document); }
-  static #onLabBeat() { return Lab.labBeat(this.document); }
   /** Extra component roll outside the beat: GM only (rewards like Swag, fixes). */
-  static #onRollComponent() { if (game.user.isGM) return Lab.rollComponent(this.document); }
   static #onExchange() { return Lab.exchange(this.document); }
   static #onAddGear() { return Lab.openGearPicker(this.document); }
   static #onContributeStyle() { return CrewUI.contributeStyle(this.document); }

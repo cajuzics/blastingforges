@@ -17,7 +17,7 @@
   --bf-font-label: "BF Label", monospace;
   /* Sheet type scale: one size for names (h1), one for every other heading or label (h2), one for text. */
   --bf-size-h1: 64px;
-  --bf-size-h2: 16px;
+  --bf-size-h2: 14px;
   --bf-size-text: 12px;
   --bf-size-sm: 11px;
 }
@@ -170,20 +170,21 @@
 
 /* Pools: boost dice and kick bolts */
 .blastingforges .bf-box.die, .blastingforges .bf-box.kick {
-  width: 52px; height: 52px; border-radius: 0; background-color: var(--bf-empty-purple);
+  width: 31px; height: 31px; border-radius: 0; background-color: var(--bf-empty-purple);
 }
 .blastingforges .bf-box.die { --ico: url("../assets/icons/boost-1.svg"); }
 .blastingforges .bf-box.kick { --ico: url("../assets/icons/kick-1.svg"); }
 .blastingforges .bf-box.die.filled, .blastingforges .bf-box.kick.filled { background-color: var(--bf-cream); }
 
-.blastingforges .bf-pools { gap: 28px; align-items: center; margin: 18px 0 8px; }
-.blastingforges .bf-pool { gap: 10px; flex-wrap: nowrap; }
+.blastingforges .bf-pools { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; margin: 18px 0 8px; }
+.blastingforges .bf-pool { display: flex; gap: 8px; align-items: center; flex-wrap: nowrap; min-width: 0; }
+.blastingforges .bf-pool-boxes { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; }
 .blastingforges .bf-pool h4 {
   width: auto; writing-mode: vertical-rl; transform: rotate(180deg); margin: 0;
-  font-family: var(--bf-font-body); font-size: 12px; font-weight: 600; letter-spacing: .12em;
+  font-family: var(--bf-font-body); font-size: 8px; font-weight: 600; letter-spacing: .12em;
   color: var(--bf-purple-pale);
 }
-.blastingforges .bf-pool.turbo { background: var(--bf-black); padding: 10px 16px 10px 10px; margin-right: -20px; flex: 1; }
+.blastingforges .bf-pool.turbo { background: var(--bf-black); padding: 8px 24px 8px 8px; margin-right: -24px; }
 .blastingforges .bf-pool.turbo .bf-box.die, .blastingforges .bf-pool.turbo .bf-box.kick { background-color: var(--bf-empty-dark); }
 .blastingforges .bf-pool.turbo .bf-box.filled { background-color: var(--bf-cream); }
 .blastingforges .bf-infinite { font-family: var(--bf-font-title); font-size: 20px; }
@@ -460,11 +461,11 @@
 .blastingforges .bf-roll-blob .ico-blob, .blastingforges .bf-roll-blob .ico-die { transform-origin: 50% 50%; }
 .blastingforges .bf-roll-blob.charging .ico-blob {
   transform: rotate(-8deg) scale(1.25); color: var(--bf-purple);
-  transition: transform 2s ease-in, color 2s ease-in;
+  transition: transform 1.5s ease-in, color 1.5s ease-in;
 }
 .blastingforges .bf-roll-blob.charging .ico-die {
   transform: rotate(240deg) scale(1.25); color: var(--bf-cream);
-  transition: transform 2s ease-in, color 2s ease-in;
+  transition: transform 1.5s ease-in, color 1.5s ease-in;
 }
 .blastingforges .bf-roll-blob.charged .ico-blob { animation: bf-wobble .25s ease-in-out infinite alternate; }
 @keyframes bf-wobble { from { transform: rotate(-11deg) scale(1.25); } to { transform: rotate(-5deg) scale(1.28); } }
@@ -485,3 +486,13 @@
 .blastingforges .bf-chronicle-add { font-family: var(--bf-font-body); font-size: var(--bf-size-text); color: var(--bf-purple); display: inline-flex; align-items: center; gap: 2px; }
 .blastingforges .bf-chronicle-add:first-of-type { margin-left: auto; }
 .blastingforges .bf-chronicle-add:hover { color: var(--bf-black); text-shadow: none; }
+
+/* The display font has a single weight: never fake a bold on it. */
+.blastingforges :is(h1, h2, h3, h4, nav.tabs a, .bf-personality select, .bf-slam input, .bf-overflow, .bf-infinite, .bf-details label span) { font-weight: 400; }
+
+/* No focus rectangle on the roll blob; keyboard focus lights the blob instead. */
+.blastingforges button.bf-roll-blob:focus, .blastingforges button.bf-roll-blob:focus-visible { outline: none; box-shadow: none; }
+.blastingforges .bf-roll-blob:focus-visible .ico-blob { color: var(--bf-lime); }
+
+/* SUPER only shows on super slams. */
+.blastingforges .bf-slam .bf-super { background: var(--bf-red); color: var(--bf-cream); box-shadow: none; cursor: default; }

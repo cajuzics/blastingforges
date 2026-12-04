@@ -1869,7 +1869,8 @@
     },
     "SlamUI": {
       "unsuper": "Tirar o super",
-      "remove": "Remover capote"
+      "remove": "Remover capote",
+      "placeholder": "ex.: zonzo, ou super zonzo"
     }
   }
 }

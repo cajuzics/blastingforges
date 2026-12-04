@@ -138,7 +138,25 @@ export function nopeCost({ isSuper = false, full = true, discounted = null } = {
  */
 export function addSlam(slams, slam, slots) {
   if (slams.length >= slots) return { slams, triggersDisaster: true };
-  return { slams: [...slams, slam], triggersDisaster: false };
+  return { slams: [...slams, normalizeSlam(slam)], triggersDisaster: false };
+}
+
+/**
+ * Typing "super" in front of a slam makes it a super slam:
+ * "Super bruised", "super-bruised" and "superbruised" all become { text: "bruised", super: true }.
+ * A slam already marked super stays super. "Super" alone is left as text.
+ */
+export function parseSlamText(text = "") {
+  const raw = String(text ?? "").trim();
+  const m = raw.match(/^super[\s\-_:]*(.+)$/i);
+  if (!m) return { text: raw, super: false };
+  return { text: m[1].trim(), super: true };
+}
+
+/** A slam with its "super" prefix turned into the flag. */
+export function normalizeSlam(slam = {}) {
+  const parsed = parseSlamText(slam.text);
+  return { ...slam, text: parsed.text, super: Boolean(slam.super) || parsed.super };
 }
 
 /** Clean-up: super slams lose only the intensifier, normal slams clear. */

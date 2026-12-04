@@ -10,6 +10,7 @@
  */
 import * as CrewUI from "../apps/crew.mjs";
 import { FAME_TIERS, PERKS } from "../rules/crew.mjs";
+import { normalizeSlam } from "../rules/rolls.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -113,7 +114,10 @@ export default class BlastingActorSheet extends HandlebarsApplicationMixin(Actor
     if (!target?.isOwner) return;
     const { array, index, key } = input.dataset;
     const list = foundry.utils.deepClone(foundry.utils.getProperty(target.system, array));
-    foundry.utils.setProperty(list[Number(index)], key, BlastingActorSheet._inputValue(input));
+    const i = Number(index);
+    foundry.utils.setProperty(list[i], key, BlastingActorSheet._inputValue(input));
+    // Typing "super ..." on a slam turns it into a super slam.
+    if (array === "slams" && key === "text") list[i] = normalizeSlam(list[i]);
     await target.update({ [`system.${array}`]: list });
   }
 

@@ -1869,7 +1869,8 @@
     },
     "SlamUI": {
       "unsuper": "Remove super",
-      "remove": "Remove slam"
+      "remove": "Remove slam",
+      "placeholder": "e.g. dizzy, or super dizzy"
     }
   }
 }

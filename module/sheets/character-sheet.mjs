@@ -109,7 +109,7 @@ export default class CharacterSheet extends BlastingActorSheet {
   }
 
   /** How long the roll blob must be held to start the card as a "Check it!" trick. */
-  static HOLD_MS = 2000;
+  static HOLD_MS = 1500;
 
   async _onRender(context, options) {
     await super._onRender(context, options);
@@ -126,10 +126,12 @@ export default class CharacterSheet extends BlastingActorSheet {
     let timer = null;
     let charged = false;
     let pressed = false;
+    const tooltip = blob.dataset.tooltip;
     const reset = () => {
       clearTimeout(timer);
       pressed = charged = false;
       blob.classList.remove("charging", "charged");
+      if (tooltip) blob.dataset.tooltip = tooltip;
     };
     const shout = () => {
       const el = document.createElement("span");
@@ -142,6 +144,10 @@ export default class CharacterSheet extends BlastingActorSheet {
       if (event.button !== 0) return;
       reset();
       pressed = true;
+      event.preventDefault(); // no focus ring from the press
+      // Hide the tooltip while the button is held.
+      delete blob.dataset.tooltip;
+      game.tooltip?.deactivate?.();
       blob.setPointerCapture?.(event.pointerId);
       blob.classList.add("charging");
       timer = setTimeout(() => { charged = true; blob.classList.add("charged"); shout(); }, CharacterSheet.HOLD_MS);

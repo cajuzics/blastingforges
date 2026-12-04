@@ -22,17 +22,21 @@
   <div class="bf-pools">
     <div class="bf-pool attitude">
       <h4>{{localize "BLASTING.Attitude"}}</h4>
+      <div class="bf-pool-boxes">
       {{#if isChill}}
       <span class="bf-infinite" data-tooltip="BLASTING.Personality.chill.attitude">∞ +1d6</span>
       {{else}}
       {{#each attitude.boost}}<a class="bf-box die {{#if filled}}filled{{/if}}" data-action="setCounter" data-path="system.attitude.boost.value" data-value="{{n}}" data-tooltip="BLASTING.Boost"></a>{{/each}}
       {{#each attitude.kick}}<a class="bf-box kick {{#if filled}}filled{{/if}}" data-action="setCounter" data-path="system.attitude.kick.value" data-value="{{n}}" data-tooltip="BLASTING.Kick"></a>{{/each}}
       {{/if}}
+      </div>
     </div>
     <div class="bf-pool turbo">
       <h4>{{localize "BLASTING.Turbo"}}</h4>
+      <div class="bf-pool-boxes">
       {{#each turbo.boost}}<a class="bf-box die {{#if filled}}filled{{/if}}" data-action="setCounter" data-path="system.turbo.boost.value" data-value="{{n}}" data-tooltip="BLASTING.Boost"></a>{{/each}}
       {{#each turbo.kick}}<a class="bf-box kick {{#if filled}}filled{{/if}}" data-action="setCounter" data-path="system.turbo.kick.value" data-value="{{n}}" data-tooltip="BLASTING.Kick"></a>{{/each}}
+      </div>
     </div>
   </div>
 

@@ -89,7 +89,13 @@
     {{#if result.effects.length}}
     <ul class="bf-effects">
       {{#each result.effects}}
-      <li><strong>{{who}}</strong> {{signed}} {{localize label}} <small>({{localize reasonLabel}})</small></li>
+      <li><strong>{{who}}</strong> {{signed}} {{localize label}}{{#if kindLabel}}: {{localize kindLabel}}{{/if}}{{#if full}} <em>{{localize "BLASTING.Refill.full"}}</em>{{/if}} <small>({{localize reasonLabel}})</small>
+        {{#if pending}}<span class="bf-refill-choice" data-refill-owner="{{actorUuid}}">
+          <button type="button" data-card-action="refill" data-index="{{@index}}" data-kind="boost"><span class="bf-ico ico-boost"></span> {{localize "BLASTING.Refill.boost"}}</button>
+          <button type="button" data-card-action="refill" data-index="{{@index}}" data-kind="kick"><span class="bf-ico ico-kick"></span> {{localize "BLASTING.Refill.kick"}}</button>
+          <em class="bf-refill-wait">{{localize "BLASTING.Refill.waiting"}}</em>
+        </span>{{/if}}
+      </li>
       {{/each}}
     </ul>
     {{/if}}

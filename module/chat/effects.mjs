@@ -20,6 +20,42 @@ function dropLatest(chronicle, kind, n) {
 }
 
 const SOCKET = `system.${SYSTEM_ID}`;
+const KINDS = ["boost", "kick"];
+
+/** The kinds (boost/kick) of a pool that are below their maximum. */
+export function refillKinds(pool) {
+  return KINDS.filter(k => pool?.[k] && pool[k].value < pool[k].max);
+}
+
+/**
+ * Ways to split `delta` points of refill between boost and kick without going over the maxima.
+ * More than one way means the players choose.
+ */
+export function refillSplits(pool, delta) {
+  const mb = Math.max(0, (pool?.boost?.max ?? 0) - (pool?.boost?.value ?? 0));
+  const mk = Math.max(0, (pool?.kick?.max ?? 0) - (pool?.kick?.value ?? 0));
+  const total = Math.min(delta, mb + mk);
+  const out = [];
+  for (let boost = Math.min(total, mb); boost >= Math.max(0, total - mk); boost--) out.push({ boost, kick: total - boost });
+  return out.length ? out : [{ boost: 0, kick: 0 }];
+}
+
+/** Ask how to split a refill when there is a real choice; otherwise return the only split. */
+export async function chooseRefillSplit(pool, delta, title) {
+  const splits = refillSplits(pool, delta);
+  if (splits.length === 1) return splits[0];
+  const L = key => game.i18n.localize(key);
+  const label = s => game.i18n.format("BLASTING.Refill.split", s);
+  const rows = splits.map((s, i) => `<label class="bf-pick-row"><input type="radio" name="split" value="${i}" ${i === 0 ? "checked" : ""}><span>${foundry.utils.escapeHTML(label(s))}</span></label>`).join("");
+  const pick = await foundry.applications.api.DialogV2.wait({
+    window: { title },
+    classes: ["blastingforges", "bf-trait-picker"],
+    content: `<p class="bf-hint">${foundry.utils.escapeHTML(L("BLASTING.Refill.chooseHint"))}</p><div class="bf-pick-list">${rows}</div>`,
+    buttons: [{ action: "ok", label: L("BLASTING.Refill.confirm"), default: true, callback: (event, button) => Number(button.form.elements.split.value) }],
+    rejectClose: false
+  });
+  return splits[pick ?? 0];
+}
 
 export async function applyEffects(effects) {
   const relay = [];
@@ -61,11 +97,11 @@ async function applyResource(actor, e) {
     }
 
     case "attitude": {
-      // Refill one point: boost first, then kick, never above the maximum.
+      // Refill one point of the chosen kind (or the only one that can go up), never above the maximum.
       const a = s.attitude;
-      if (a.boost.value < a.boost.max) return actor.update({ "system.attitude.boost.value": a.boost.value + 1 });
-      if (a.kick.value < a.kick.max) return actor.update({ "system.attitude.kick.value": a.kick.value + 1 });
-      return;
+      const kind = e.kind ?? refillKinds(a)[0];
+      if (!kind || a[kind].value >= a[kind].max) return;
+      return actor.update({ [`system.attitude.${kind}.value`]: a[kind].value + 1 });
     }
 
     case "slam": {
@@ -83,16 +119,14 @@ async function applyResource(actor, e) {
     }
 
     case "hype": {
-      // Refill crew hype: boost first, then kick, never above the maximum.
+      // Refill crew hype with the split the players chose (or the only possible one), never above the maxima.
       const h = s.hype;
       if (!h) return;
-      let boost = h.boost.value;
-      let kick = h.kick.value;
-      for (let n = 0; n < e.delta; n++) {
-        if (boost < h.boost.max) boost++;
-        else if (kick < h.kick.max) kick++;
-      }
-      return actor.update({ "system.hype.boost.value": boost, "system.hype.kick.value": kick });
+      const split = e.split ?? refillSplits(h, e.delta)[0];
+      return actor.update({
+        "system.hype.boost.value": Math.min(h.boost.max, h.boost.value + split.boost),
+        "system.hype.kick.value": Math.min(h.kick.max, h.kick.value + split.kick)
+      });
     }
 
     case "traitUse": {

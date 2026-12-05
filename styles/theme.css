@@ -830,3 +830,8 @@ li.chat-message.bf-chat-card:has(.bf-msg-cream, .bf-msg-lime, .bf-msg-mustard, .
   background: var(--m-chip); color: var(--m-chip-text); cursor: pointer;
 }
 .bf-roll-msg button.bf-roll-button:hover { background: var(--m-title); color: var(--m-bg); }
+
+/* Attitude refill choice on the roll card */
+.bf-action-card .bf-refill-choice { display: inline-flex; gap: 4px; margin-left: 4px; align-items: center; }
+.bf-action-card .bf-refill-choice button { width: auto; height: 22px; line-height: 20px; padding: 0 8px; font-size: 11px; display: inline-flex; align-items: center; gap: 4px; }
+.bf-action-card .bf-refill-choice .bf-ico { width: 12px; height: 12px; }

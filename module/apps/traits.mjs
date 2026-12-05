@@ -4,7 +4,7 @@
  */
 import { PERSONALITIES } from "../rules/constants.mjs";
 import { TRAITS, traitsByPersonality, canTakeTrait } from "../rules/traits.mjs";
-import { applyEffects } from "../chat/effects.mjs";
+import { applyEffects, chooseRefillSplit } from "../chat/effects.mjs";
 
 const { DialogV2 } = foundry.applications.api;
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
@@ -138,8 +138,9 @@ async function usePepTalk(actor) {
   const effects = [{ actorUuid: actor.uuid, resource: "traitUse", key: "pepTalk", reason: "pepTalk" }];
   let text;
   if (choice === "hype") {
-    effects.push({ actorUuid: crew.uuid, resource: "hype", delta: 3, reason: "pepTalk" });
-    text = game.i18n.format("BLASTING.Trait.use.pepHype", { crew: crew.name });
+    const split = await chooseRefillSplit(crew.system.hype, 3, L("BLASTING.Trait.pepTalk.name"));
+    effects.push({ actorUuid: crew.uuid, resource: "hype", delta: 3, split, reason: "pepTalk" });
+    text = `${game.i18n.format("BLASTING.Trait.use.pepHype", { crew: crew.name })} ${game.i18n.format("BLASTING.Refill.split", split)}`;
   } else {
     const [, uuid, index] = choice.split("|");
     const mate = fromUuidSync(uuid);

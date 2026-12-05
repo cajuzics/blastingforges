@@ -7,7 +7,7 @@ import {
   SIGNATURES, MODS, GEAR, modsFor, canAfford, applyCost, exchangeComponents, labComponent,
   canInstall, turboSplits, canTinker, isKitbashed
 } from "../rules/devices.mjs";
-import { applyEffects } from "../chat/effects.mjs";
+import { applyEffects, chooseRefillSplit } from "../chat/effects.mjs";
 import { phaseAllows } from "../rules/gm.mjs";
 
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
@@ -103,6 +103,22 @@ export async function spendTurbo(actor, amount) {
   return true;
 }
 
+/**
+ * A mod's summary for a given signature. A few mods appear under two signatures with
+ * different wording (Heavy-Duty Servos on the robot vs. the armour): those carry
+ * `BLASTING.Mod.<key>.bySignature.<signature>`.
+ */
+export function modSummary(key, signatureKey) {
+  const own = `BLASTING.Mod.${key}.bySignature.${signatureKey}`;
+  return signatureKey && game.i18n.has(own) ? L(own) : L(`BLASTING.Mod.${key}.summary`);
+}
+
+/** The signature whose wording a mod uses when installed on `signatureKey` (its own list, else its first). */
+function modSource(modKey, signatureKey) {
+  const sigs = MODS[modKey]?.signatures ?? [];
+  return sigs.includes(signatureKey) || sigs.includes("universal") ? signatureKey : sigs[0];
+}
+
 /* -------------------------------------------- */
 /*  Signatures                                  */
 /* -------------------------------------------- */
@@ -151,19 +167,19 @@ export async function openModInstaller(actor, signature) {
   const free = !signature.system.startingModTaken && !signature.system.secondary;
   if (!free && !labOpen(actor)) return ui.notifications.warn("BLASTING.Lab.needLabBeat", { localize: true });
   const comps = actor.system.components;
-  const row = k => {
+  const row = (k, from = sigKey) => {
     const m = MODS[k];
     const check = canInstall({ signatureKey: sigKey, modKey: k, installedOnSignature: installed, secondary: signature.system.secondary });
     const affordable = free || canAfford(comps, m.cost);
     const why = !check.ok ? L(`BLASTING.Lab.why.${check.reason}`) : (!affordable ? L("BLASTING.Lab.why.cost") : "");
     return radio(k, `<strong>${esc(L(`BLASTING.Mod.${k}.name`))}</strong>
       <span class="bf-cost">${esc(costLabel(m.cost))}</span>${why ? ` <small class="bf-why">${esc(why)}</small>` : ""}<br>
-      <small>${esc(L(`BLASTING.Mod.${k}.summary`))}</small>`, { disabled: !check.ok || !affordable });
+      <small>${esc(modSummary(k, modSource(k, from)))}</small>`, { disabled: !check.ok || !affordable });
   };
   const { own, universal } = modsFor(sigKey);
   const others = Object.keys(SIGNATURES).filter(s => s !== sigKey).map(s => {
     const list = modsFor(s).own.filter(k => isKitbashed(sigKey, k));
-    return list.length ? `<details class="bf-pick-group"><summary>${esc(L(`BLASTING.Signature.${s}.name`))}</summary>${list.map(row).join("")}</details>` : "";
+    return list.length ? `<details class="bf-pick-group"><summary>${esc(L(`BLASTING.Signature.${s}.name`))}</summary>${list.map(k => row(k, s)).join("")}</details>` : "";
   }).join("");
   const rows = `<h4>${esc(signature.name)}</h4>${own.map(row).join("")}
     <h4>${esc(L("BLASTING.Lab.universal"))}</h4>${universal.map(row).join("")}
@@ -194,7 +210,7 @@ export async function installMod(actor, signature, modKey, { free = false } = {}
   await actor.createEmbeddedDocuments("Item", [{
     name, type: "mod", img: MOD_ICON,
     system: {
-      key: modKey, summary: `<p>${esc(L(`BLASTING.Mod.${modKey}.summary`))}</p>`, cost: paid,
+      key: modKey, summary: `<p>${esc(modSummary(modKey, modSource(modKey, signature.system.key)))}</p>`, cost: paid,
       universal: m.signatures.includes("universal"), installed: true, signatureId: signature.id, kitbashed: check.kitbashed
     }
   }]);
@@ -221,11 +237,16 @@ export async function activateMod(actor, mod, actionId) {
   if (!action) return;
   if (!(await spendTurbo(actor, action.turbo ?? 0))) return;
   const effects = [];
-  if (action.trouble) effects.push({ actorUuid: actor.uuid, resource: "trouble", delta: action.trouble, reason: "mod" });
-  if (action.hype && actor.crew) effects.push({ actorUuid: actor.crew.uuid, resource: "hype", delta: action.hype, reason: "mod" });
-  if (effects.length) await applyEffects(effects);
   const label = L(`BLASTING.Mod.${mod.system.key}.${actionId === "activate" ? "name" : actionId}`);
-  await announce(actor, label, `<p>${esc(L(`BLASTING.Mod.${mod.system.key}.summary`))}</p>`);
+  let extra = "";
+  if (action.trouble) effects.push({ actorUuid: actor.uuid, resource: "trouble", delta: action.trouble, reason: "mod" });
+  if (action.hype && actor.crew) {
+    const split = await chooseRefillSplit(actor.crew.system.hype, action.hype, label);
+    effects.push({ actorUuid: actor.crew.uuid, resource: "hype", delta: action.hype, split, reason: "mod" });
+    extra = `<p>${esc(F("BLASTING.Refill.split", split))}</p>`;
+  }
+  if (effects.length) await applyEffects(effects);
+  await announce(actor, label, (mod.system.summary || `<p>${esc(L(`BLASTING.Mod.${mod.system.key}.summary`))}</p>`) + extra);
 }
 
 /* -------------------------------------------- */

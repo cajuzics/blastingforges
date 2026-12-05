@@ -737,11 +737,17 @@
       },
       "heavyDutyServos": {
         "name": "Heavy-Duty Servos",
-        "summary": "Roll to lift very heavy things, crush things slowly or jump great distances."
+        "summary": "Roll to lift very heavy things, crush things slowly or jump great distances.",
+        "bySignature": {
+          "roboticCompanion": "Roll to have your robot lift very heavy things, crush things slowly or jump great distances."
+        }
       },
       "mobilityBoosters": {
         "name": "Mobility Boosters",
-        "summary": "Roll to go really fast over solid ground, with room for a passenger."
+        "summary": "Roll to go really fast over solid ground, with room for a passenger.",
+        "bySignature": {
+          "roboticCompanion": "Roll to have your robot go really fast, carrying one or two passengers."
+        }
       },
       "weaponsSystem": {
         "name": "Weapons System",
@@ -1936,6 +1942,15 @@
         "map": "Multiverse map",
         "hud": "Toggle HUD"
       }
+    },
+    "Refill": {
+      "boost": "boost",
+      "kick": "kick",
+      "full": "(already full)",
+      "waiting": "choosing…",
+      "split": "+{boost} boost, +{kick} kick",
+      "chooseHint": "Both can go up. How do you want to split it?",
+      "confirm": "Confirm"
     }
   }
 }

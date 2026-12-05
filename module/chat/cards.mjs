@@ -134,6 +134,7 @@ export function displayEffects(effects = []) {
     label: `BLASTING.Resource.${e.resource}`,
     reasonLabel: `BLASTING.Reason.${e.reason}`,
     signed: e.delta === undefined ? "" : (e.delta > 0 ? `+${e.delta}` : `${e.delta}`),
-    detail: e.text ? `“${e.text}”` : ""
+    detail: e.text ? `“${e.text}”` : "",
+    kindLabel: e.kind ? `BLASTING.Refill.${e.kind}` : ""
   }));
 }

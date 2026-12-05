@@ -12,10 +12,10 @@ import { SIGNATURES, MODS, GEAR, labComponent } from "./rules/devices.mjs";
 import { PERKS } from "./rules/crew.mjs";
 import * as B from "./rules/beats.mjs";
 import { traitItemData } from "./apps/traits.mjs";
-import { signatureItemData } from "./apps/lab.mjs";
+import { signatureItemData, modSummary } from "./apps/lab.mjs";
 
 /** Bump when the generated content changes, so worlds rebuild their compendiums. */
-export const CONTENT_VERSION = 1;
+export const CONTENT_VERSION = 2;
 
 const L = key => game.i18n.localize(key);
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
@@ -79,18 +79,19 @@ function modsPack() {
   const groups = ["universal", ...Object.keys(SIGNATURES)];
   const folders = groups.map((g, i) => folder("mods", g,
     g === "universal" ? L("BLASTING.Lab.universal") : L(`BLASTING.Signature.${g}.name`), "Item", i));
-  const docs = Object.entries(MODS).map(([key, m]) => {
+  // A mod listed under two signatures gets one entry in each folder, with that signature's wording.
+  const docs = Object.entries(MODS).flatMap(([key, m]) => {
     const universal = m.signatures.includes("universal");
-    const group = universal ? "universal" : m.signatures[0];
-    return {
-      _id: stableId(`mod.${key}`),
+    const groups = universal ? ["universal"] : m.signatures;
+    return groups.map((group, i) => ({
+      _id: stableId(i ? `mod.${key}.${group}` : `mod.${key}`),
       name: L(`BLASTING.Mod.${key}.name`), type: "mod", img: MOD_ICON,
       folder: stableId(`mods.folder.${group}`),
       system: {
         key, cost: m.cost, universal, installed: false,
-        summary: p(L(`BLASTING.Mod.${key}.summary`)) + p(`${L("BLASTING.Pack.cost")}: ${costText(m.cost)}`)
+        summary: p(universal ? L(`BLASTING.Mod.${key}.summary`) : modSummary(key, group)) + p(`${L("BLASTING.Pack.cost")}: ${costText(m.cost)}`)
       }
-    };
+    }));
   });
   return { folders, docs };
 }

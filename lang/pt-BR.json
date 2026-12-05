@@ -737,11 +737,17 @@
       },
       "heavyDutyServos": {
         "name": "Servomotores de Serviço Pesado",
-        "summary": "Role para erguer coisas muito pesadas, esmagar devagar ou saltar grandes distâncias."
+        "summary": "Role para erguer coisas muito pesadas, esmagar devagar ou saltar grandes distâncias.",
+        "bySignature": {
+          "roboticCompanion": "Role para seu robô erguer coisas muito pesadas, esmagar devagar ou saltar grandes distâncias."
+        }
       },
       "mobilityBoosters": {
         "name": "Amplificador de Mobilidade",
-        "summary": "Role para ir muito rápido em terreno sólido, com lugar para um passageiro."
+        "summary": "Role para ir muito rápido em terreno sólido, com lugar para um passageiro.",
+        "bySignature": {
+          "roboticCompanion": "Role para seu robô ir muito rápido, levando um ou dois passageiros."
+        }
       },
       "weaponsSystem": {
         "name": "Sistema de Armas",
@@ -1936,6 +1942,15 @@
         "map": "Mapa do multiverso",
         "hud": "Mostrar/ocultar HUD"
       }
+    },
+    "Refill": {
+      "boost": "impulso",
+      "kick": "estímulo",
+      "full": "(já estava cheia)",
+      "waiting": "escolhendo…",
+      "split": "+{boost} impulso, +{kick} estímulo",
+      "chooseHint": "Os dois lados podem subir. Como vocês querem dividir?",
+      "confirm": "Confirmar"
     }
   }
 }

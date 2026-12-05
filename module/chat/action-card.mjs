@@ -16,7 +16,7 @@ import { SYSTEM_ID } from "../rules/constants.mjs";
 import {
   registerCardType, createCard, getState, saveState, enqueue, mutate, displayEffects
 } from "./cards.mjs";
-import { applyEffects } from "./effects.mjs";
+import { applyEffects, refillKinds } from "./effects.mjs";
 import { usesPerRun } from "../rules/traits.mjs";
 import { turboSplits } from "../rules/devices.mjs";
 import { spendTurbo } from "../apps/lab.mjs";
@@ -39,7 +39,12 @@ export function registerActionCard() {
       takeSlamFor: (s, d) => Consequences.takeSlamFor(s, d.problemId, d.byUuid),
       answerSlam: (s, d) => Consequences.answerSlam(s, d.problemId, d.choice, {
         discounted: d.discounted ?? null, traitKeys: d.traitKeys ?? []
-      })
+      }),
+      chooseRefill: (s, d) => {
+        const effects = s.result?.effects;
+        if (!effects?.[d.index]?.pending) return s;
+        return { ...s, result: { ...s.result, effects: effects.map((e, i) => (i === d.index ? { ...e, pending: false, kind: d.kind } : e)) } };
+      }
     }
   });
 }
@@ -318,6 +323,17 @@ async function onCardAction(event, message) {
         return await enqueue(message.id, () => rollCard(message));
       case "middleFinger":
         return await enqueue(message.id, () => rollCard(message, { middleFinger: true }));
+      case "refill": {
+        const index = Number(button.dataset.index);
+        const effect = state.result?.effects?.[index];
+        const actor = effect && fromUuidSync(effect.actorUuid);
+        const key = `${message.id}.${index}`;
+        if (!effect?.pending || !actor?.isOwner || REFILLING.has(key)) return;
+        REFILLING.add(key);
+        const kind = button.dataset.kind === "kick" ? "kick" : "boost";
+        if (await mutate(message, "chooseRefill", { index, kind })) await applyEffects([{ ...effect, pending: false, kind }]);
+        return;
+      }
       case "talent":
         return await enqueue(message.id, () => useTalentOnCard(message));
       case "problem": {
@@ -423,11 +439,18 @@ async function rollCard(message, { middleFinger = false } = {}) {
   const helperPersonalities = Object.fromEntries(
     t.helpers.map(u => [u, fromUuidSync(u)?.system?.personality ?? ""])
   );
-  const next = Action.resolveAction(state, results, { traitKeys, helperPersonalities, middleFinger });
+  const resolved = Action.resolveAction(state, results, { traitKeys, helperPersonalities, middleFinger });
+  // Attitude refills: automatic when only one kind can go up, a choice on the card when both can.
+  const next = { ...resolved, result: { ...resolved.result, effects: resolved.result.effects.map(e => {
+    if (e.resource !== "attitude") return e;
+    const kinds = refillKinds(fromUuidSync(e.actorUuid)?.system?.attitude);
+    if (kinds.length === 1) return { ...e, kind: kinds[0] };
+    return kinds.length ? { ...e, pending: true } : { ...e, full: true };
+  }) } };
   // Spend once-per-run uses and Button Masher turbo right away, before anything else.
   for (const key of needs) await spendTraitUse(roller, key);
   await saveState(message, next);
-  await applyEffects(next.result.effects.filter(e => e.resource !== "traitUse"));
+  await applyEffects(next.result.effects.filter(e => e.resource !== "traitUse" && !e.pending && !e.full));
 }
 
 function usesLeft(actor, key) {
@@ -451,6 +474,9 @@ async function useTalentOnCard(message) {
 }
 
 /** Bind listeners and hide controls the current user can't use. */
+/** Refill choices already sent from this client (message id + effect index). */
+const REFILLING = new Set();
+
 function bindCard(message, html, state) {
   const card = html.querySelector(".bf-action-card");
   if (!card || !state) return;
@@ -467,6 +493,11 @@ function bindCard(message, html, state) {
   card.querySelectorAll("[data-card-action=remove]").forEach(el => {
     const c = state.contributions.find(x => x.id === el.dataset.id);
     if (!fromUuidSync(c?.poolOwnerUuid)?.isOwner) el.remove();
+  });
+  // Attitude refill choice: only the refilled character's owner picks; everyone else sees a note.
+  card.querySelectorAll("[data-refill-owner]").forEach(el => {
+    if (!fromUuidSync(el.dataset.refillOwner)?.isOwner) el.querySelectorAll("button").forEach(b => b.remove());
+    else el.querySelector(".bf-refill-wait")?.remove();
   });
   card.querySelectorAll("[data-card-action=answer]").forEach(el => {
     const p = state.problems?.find(x => x.id === el.dataset.id);

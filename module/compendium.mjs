@@ -194,8 +194,10 @@ export const PACKS = {
 /*  Building                                    */
 /* -------------------------------------------- */
 
+/** Changes with the system, the content, the language and any module that overrides our texts. */
 function stamp() {
-  return `${game.system.version}|${CONTENT_VERSION}|${game.i18n.lang}`;
+  const texts = stableId(JSON.stringify(game.i18n.translations.BLASTING ?? {}));
+  return `${game.system.version}|${CONTENT_VERSION}|${game.i18n.lang}|${texts}`;
 }
 
 /** Fill (or refill) the system compendiums. Only the active GM writes them. */
